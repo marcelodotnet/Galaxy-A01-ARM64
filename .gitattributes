@@ -1,0 +1,22 @@
+# Normalize text in Git and use LF across Windows and Linux.
+* text=auto eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+VERSION text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+
+# Windows batch scripts use CRLF in the working tree.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Preserve byte contents if an image format is ever reviewed and allowed.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
