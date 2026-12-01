@@ -59,6 +59,8 @@
 *.vdex
 *.dex
 *.mbn
+*.[Ff][Ww]
+*.[Ff][Ww]2
 *.elf
 *.so
 *.so.*

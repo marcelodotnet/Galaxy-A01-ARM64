@@ -1,0 +1,21 @@
+{
+  "device": "SM-A015M/DS",
+  "stock_build": "A015MUBS5CWI3",
+  "file": "/firmware/a530_pfp.fw",
+  "filesystem_bytes": 613957632,
+  "block_size": 4096,
+  "inode": 989,
+  "blocks": [16482, 16483, 16484, 16485, 16486],
+  "base_ext4_sha256": "44d5cd05e4522f74b264b063ed317684122a60822f7bae37b7b4e36bfb3aa0e8",
+  "result_ext4_sha256": "1d21c5d8d110897f62d8f793b6d899b8d0caf52652cc200953dc83fa1243a0dc",
+  "donor_pfp": {
+    "version": "0x5FF112",
+    "bytes": 16820,
+    "sha256": "cc4f2b1cd6b3a9401592e2498ec43b87ba926a23848fa231f417ab08df9c47ba"
+  },
+  "stock_pfp": {
+    "version": "0x5FF114",
+    "bytes": 17108,
+    "sha256": "072cbbb67eeb67689fd3ba2c11708e0778ae873b42d79cac030821e12fbcd126"
+  }
+}

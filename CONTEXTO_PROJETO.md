@@ -1,11 +1,11 @@
 # Galaxy A01 ARM64 — relatório de contexto técnico
 
-- **Data de referência do diagnóstico histórico** — 27/11/2026
-- **Estado** — fundação pública v0.0.1. O ambiente Windows/WSL e os backups migrados foram verificados. O estado do aparelho foi herdado dos diagnósticos históricos.
+- **Data de referência** — diagnóstico histórico em 27/11/2026; reinstalação e validação em 01/12/2026.
+- **Estado** — v0.0.1 publicada. O candidato local da v0.1.0 completou o primeiro boot em 01/12/2026 com crDroid ARM64, SELinux Enforcing, FBE CE disponível e aceleração Adreno 505. O candidato funcional foi mantido em cópia privada com SHA-256 verificado. Um reboot normal subsequente passou no teste de estabilidade curta.
 - **Finalidade** — contexto técnico público e sanitizado para desenvolvimento incremental.
 - **Escopo** — Samsung Galaxy A01 SM-A015M/DS, smartphone + minicomputador Linux + microservidor.
 
-> O contexto do aparelho deriva de diagnósticos fornecidos pelo operador. Nesta etapa, a validação foi realizada no PC, sem interação com o aparelho. Nenhuma ROM ARM64, vendor alternativo ou kernel de contêiner foi instalado ou validado até o último registro. Links comunitários são referências históricas e devem ser revalidados antes de qualquer uso.
+> As evidências combinam diagnósticos históricos, engenharia offline e leitura autorizada via ADB/TWRP. A instalação autorizada gravou somente boot/super e limpou userdata/metadata, com readback e verificações de preservação. As seções 5.7 e 5.8 distinguem os resultados históricos da validação do primeiro boot completo.
 
 ## 1. Resumo executivo
 
@@ -13,7 +13,7 @@ O projeto pretende reaproveitar um Galaxy A01 brasileiro de 32 GB e 2 GB de RAM,
 
 O Android original é de 32 bits, embora o processador e o kernel sejam de 64 bits. Uma GSI ARM64 não é substituição direta para o ambiente stock: precisamos de um vendor e de uma cadeia de inicialização compatíveis. O kernel stock também não possui recursos essenciais para o Droidspaces, como PID namespaces. A estratégia é estudar o vendor original e uma base ARM64 comunitária, reconstruir a imagem lógica `super` quando possível e desenvolver um kernel compatível com o modelo exato.
 
-**Ponto de retomada:** após a fundação v0.0.1, preparar as ferramentas AOSP e analisar uma cópia de trabalho da imagem stock offline. A seleção do donor ARM64 permanece aberta porque os links do Custom Vendor de 7 GB não forneceram um download funcional confirmado.
+**Ponto de retomada:** investigar o impacto por cliente das negações `sysfs_kgsl`, validar telefonia com SIMs presentes e completar os testes de hardware e estabilidade prolongada. O [registro da v0.1.0](docs/arm64-bring-up-v0.1.0.md) documenta o estado observado e o patch textual.
 
 ## 2. Requisitos e decisões
 
@@ -67,7 +67,7 @@ Dados obtidos do diagnóstico ADB inicial, antes do desbloqueio, e dos logs subs
 | Partições dinâmicas | `true` |
 | SELinux stock | `Enforcing` |
 | Recovery no último registro | TWRP `3.7.0_12-smiley` |
-| Último estado físico confirmado do aparelho | TWRP, ADB `recovery`, root `uid=0` |
+| Último estado validado | crDroid ARM64 por ADB com boot completo e Enforcing na primeira rodada de reboot |
 
 **Interpretação:** `armv8l` é a visão do ambiente de 32 bits e não contradiz `CONFIG_ARM64=y`. O kernel é ARM64; o userspace Android stock é ARM32. Um Android ARM64 exige compatibilidade de HALs, linker, VNDK, SELinux, init, módulos e firmware. A disponibilidade de uma GSI ARM64 não comprova compatibilidade com o A01.
 
@@ -85,7 +85,11 @@ ro.boot.kg                   = (sem retorno)
 
 O Odin 3.14.1 gravou com `PASS!` o pacote `twrp_3.7_a01q_m01q.tar`, contendo `recovery.img` (47.702.032 bytes) e `vbmeta.img` (8.640 bytes). O TAR tinha 47.713.280 bytes. Foi usado o campo AP, Auto Reboot desmarcado e sem reparticionamento. A inicialização do TWRP foi confirmada visualmente e o ADB no recovery confirmou `uid=0(root)`.
 
-O root do recovery **não significa que o Android instalado tenha root**. A condição atual do Knox Warranty Bit, o estado atual de KG e a configuração exata de AVB do `vbmeta.img` não foram inspecionados. O desbloqueio causou restauração de fábrica. Não presumir que os dados pessoais anteriores estejam recuperáveis.
+O root do recovery **não significa que o Android instalado tenha root**. Knox Warranty Bit e KG permanecem sem confirmação. O desbloqueio causou restauração de fábrica. Não presumir que os dados pessoais anteriores estejam recuperáveis.
+
+Na leitura de 30/11/2026, ADB confirmou `recovery`, TWRP 3.7.0_12-smiley e acesso `uid=0`. O boot informa SM-A015M e `A015MUBS5CWI3`; o recovery anuncia propriedades SM-M015G/m01q. O recovery executa SELinux Permissive, com essa opção na sua linha de comando. Isso não descreve o boot stock preparado, cuja linha de comando não contém essa opção. O estado AVB ativo é `orange`; as propriedades específicas de lock não retornam valor nesse recovery.
+
+O operador confirmou conexão direta à porta USB do PC. `usb/present=1` e `pc_port/online=1` confirmam conexão elétrica apesar de `usb/online=0`. Em 13 amostras durante leitura integral da super, a bateria variou de 3,911 a 3,998 V, a temperatura de 28,0 a 28,2 °C e VBUS de 4,114 a 5,070 V. Houve uma interrupção ADB no primeiro ensaio e retorno com uptime contínuo. SOC QG permanece 0%, com OCV salvo de 3 V divergindo da tensão instantânea. Falta de atualização do estimador em recovery é hipótese; não se concluiu bateria descarregada nem reserva de energia suficiente. Estabilizar cabo/porta/alimentação antes de gravar, sem falsificar SOC ou alterar proteções. Repetição de leitura após a reconexão: 19 amostras em 100,3 segundos, incluindo uma leitura integral da super concluída em aproximadamente 18 segundos (não carga contínua por 100 segundos), VBUS de 4,236 a 5,086 V, bateria de 3,916 a 4,001 V e 27,5 a 27,6 °C. Não houve interrupção ADB nesse ensaio e o hash integral da super coincidiu com o backup. O transporte passou no intervalo observado; reserva da bateria e alimentação suficiente continuam sem comprovação. Esse diagnóstico antecedeu a autorização expressa para instalar, formatar e reiniciar, com aceite do risco da leitura inconclusiva da bateria. Não foram alteradas proteções térmicas ou elétricas.
 
 ### 3.2 Recursos do kernel stock
 
@@ -109,7 +113,7 @@ O arquivo `kernel-stock-config.gz` foi exportado integralmente. Usá-lo como fon
 
 ### 4.1 Layout stock
 
-A `super` física aponta para `/dev/block/mmcblk0p72`. O `lpdump` original foi executado com sucesso e reportou:
+A `super` física aponta para `/dev/block/mmcblk0p72`. O diagnóstico histórico e a leitura offline da cópia stock com `lpdump` confirmaram:
 
 | Campo | Valor |
 |---|---|
@@ -117,14 +121,15 @@ A `super` física aponta para `/dev/block/mmcblk0p72`. O `lpdump` original foi e
 | Metadata max size | 65.536 bytes |
 | Metadata slot count | 2 |
 | Header flags | none |
-| Primeiro setor utilizável indicado | 2048 |
+| Primeiro setor lógico na `super` | 2048 |
+| Alinhamento, deslocamento e bloco lógico | 1.048.576 bytes, 0 bytes e 4.096 bytes |
 | Tamanho físico `super` | 3.949.985.792 bytes (3.767 MiB) |
 | Grupo | `qti_dynamic_partitions` |
 | Limite do grupo | 3.945.791.488 bytes |
 | Partições lógicas | `system`, `vendor`, `product`, `odm` |
 | Atributos | `readonly` |
 
-Os metadados com dois slots não comprovam que o telefone seja um dispositivo A/B com slots de boot físicos. O mapa original apresenta partições `boot`, `recovery`, `super` e `vbmeta` sem sufixos de slot. Confirmar o esquema com os metadados e o fastbootd antes de construir imagens. A designação `b` em nomes de GSIs costuma se referir ao layout system-as-root do projeto; não inferir capacidade de OTA A/B a partir dela.
+Os slots 0 e 1 da imagem stock têm mapas de extents distintos. O mapa físico apresenta `boot`, `recovery`, `super` e `vbmeta` sem sufixos. A quantidade de slots LP, por si só, é insuficiente para determinar a seleção no boot ou o suporte a OTA A/B. O sufixo `b` em nomes de GSIs pode indicar system-as-root, conforme a convenção do projeto que publicou a imagem.
 
 A `super.img` stock é uma cópia binária integral da partição física e deve permanecer intacta. Ela contém as partições lógicas stock, mas não a tabela GPT da eMMC.
 
@@ -148,18 +153,39 @@ O script PowerShell usou `adb exec-out cat` com redirecionamento binário por `c
 
 Os dumps permanecem fora do checkout. Na migração para D:, a inspeção local confirmou a presença e os tamanhos das 11 imagens e recalculou seus SHA-256. Os 11 resultados coincidiram com os pares de hashes local e remoto do registro histórico. Os arquivos e os hashes individuais permanecem privados. A restauração ainda não foi testada.
 
+Em 30/11/2026, os estados ativos de `boot`, `dtbo`, `super`, `vbmeta`, `vbmetabak`, `recovery` e `metadata` foram conferidos por tamanho e SHA-256 remoto antes e depois da leitura, com igualdade local. Os três primeiros reutilizam backups de identidade binária comprovada; os quatro restantes têm novas cópias privadas. Esse conjunto não inclui backup consistente de `userdata` nem prova de restauração.
+
+Na preparação limpa, o operador dispensou preservação/migração dos dados pessoais. A limpeza autorizada de userdata/metadata foi executada. Os hashes de 15 partições críticas, incluindo EFS/NV/persist, keydata, keyrefuge, keystore e vbmeta, e das duas cópias da GPT permaneceram iguais antes do reboot e após o primeiro retorno ao recovery. Esse resultado refere-se à sessão de 30/11; não representa identidade binária entre todas as sessões posteriores.
+
 A inspeção local confirmou a presença dos diagnósticos originais de configuração do kernel, propriedades Android, partições e saída de `lpdump`. As exportações brutas permanecem privadas.
 
 Os backups de EFS, NV, persist e logs brutos podem conter identificadores e dados exclusivos do aparelho. Armazenar privadamente, de preferência com uma segunda cópia offline criptografada. Não enviar para GitHub, Codex Cloud ou serviços externos. Não restaurar EFS de outro aparelho.
 
-### 4.3 Pendências antes de reparticionar
+### 4.3 GPT original e firmware de recuperação
 
-- Confirmar o pacote de recuperação completo do firmware `A015MUBS5CWI3` (AP, BL, CP, CSC) e sua integridade. A conversa não comprovou que esse download foi concluído.
-- Confirmar a disponibilidade de `sgdisk` ou outra ferramenta confiável no TWRP; obter geometria física e tamanho de setor da eMMC.
-- Salvar GPT primária e secundária/backup com uma ferramenta adequada; registrar a tabela e validar CRCs/layout. Se usar leitura bruta, derivar offsets e tamanhos do cabeçalho GPT real, sem assumir valores fixos.
-- Confirmar fastbootd (`fastboot getvar is-userspace` deve indicar `yes` quando disponível). Nenhum resultado desse teste foi fornecido até agora.
-- Não usar o backup de `super` como se fosse uma imagem integral do disco. `recovery` e `vbmeta` stock não foram salvos antes da gravação do TWRP; procurar as versões originais no firmware. A restauração dos backups ainda não foi testada.
-- Não executar reparticionadores, `flash`, `erase`, `delete-logical-partition`, format data ou scripts que gravem blocos até análise, plano de rollback e aprovação explícita do operador.
+| Campo | Resultado |
+|---|---|
+| Dispositivo físico | `/dev/block/mmcblk0` |
+| Contagem e tamanho de setores | 61.071.360 setores. Setores lógicos e físicos de 512 bytes conforme o diagnóstico do operador. |
+| Partições físicas | 78 |
+| `super` | setores 2.017.280–9.732.095, inclusive |
+| `userdata` | setores 10.530.816–61.071.319, inclusive |
+
+O operador verificou os SHA-256 entre a origem e a cópia dos três backups GPT. No PC, os CRC32 dos dois cabeçalhos e das tabelas de entradas passaram. Os bytes do backup do `sgdisk` corresponderam ao MBR protetor, aos dois cabeçalhos e à tabela. `sgdisk --verify` retornou `No problems found` sobre uma reconstrução esparsa offline. Os hashes locais foram recalculados e guardados junto às evidências privadas.
+
+O pacote de recuperação `A015MUBS5CWI3` / `A015MOWO5CWI3`, ZTO, Binary 5, está no acervo privado. O ZIP coincide com o SHA-256 do catálogo FWAtlas. Os cinco arquivos Odin (`AP`, `BL`, `CP`, `CSC` e `HOME_CSC`) passaram na verificação de CRC do ZIP e de MD5 dos TARs.
+
+O `AP` forneceu `recovery` e `vbmeta` stock. `boot`, `dtbo` e as quatro partições lógicas do slot 0 coincidem byte a byte com os backups. A `super` do pacote usa extents contíguos e repete o mapa nos dois slots. O dump do aparelho preserva os mapas distintos observados no diagnóstico.
+
+A verificação AVB com a chave embutida passou para o `vbmeta` principal e seus descritores de `boot`, `system`, `vendor`, `product` e `odm`. `recovery` e `dtbo` também passaram na verificação encadeada. Em `prism` e `optics`, a divergência do `avbtool` nos arquivos originais ficou restrita ao bloco zero. Normalizar a área de assinatura Samsung (bytes 0 a 255) apenas em memória reproduziu toda a árvore armazenada e a raiz assinada de ambas as imagens. Os payloads CSC/HOME_CSC coincidem e estão intactos. A autenticação independente da assinatura Samsung, FEC e o uso do pacote no aparelho seguem sem validação.
+
+A restauração e o fastbootd seguem por validar. Quando houver autorização para verificar o aparelho, `fastboot getvar is-userspace` pode confirmar o modo fastbootd com a resposta `yes`. Antes de qualquer gravação, confirmar o plano de reversão, o estado do boot/recovery e a cópia independente dos backups. Preserve os dumps originais. Qualquer gravação ou reparticionamento exige autorização explícita.
+
+### 4.4 Baseline stock offline
+
+A `super.img` original e sua cópia no ext4 coincidiram com o SHA-256 histórico. `lpdump` leu os dois slots. `lpunpack` extraiu as quatro partições do slot 0, e `e2fsck -f -n` passou em todas. `avbtool verify_image` passou nos quatro rodapés com as chaves embutidas (`SHA256_RSA4096`). Esses testes verificam as imagens extraídas e deixam a cadeia de confiança no aparelho por validar.
+
+O sistema stock lê como Android 12/SDK 31, com `linker` e `app_process32` ARM32 na amostra. O vendor identifica `a01q` e `SM-A015M`, declara SDK/VNDK 31 e não anuncia ABI64. As bibliotecas e os binários ARM amostrados são ELF32, com contratos VINTF para telefonia, câmera, áudio, sensores, GNSS, Wi-Fi e outros subsistemas.
 
 ## 5. Estratégia ARM64 e engenharia do vendor
 
@@ -167,11 +193,11 @@ Os backups de EFS, NV, persist e logs brutos podem conter identificadores e dado
 
 | Base | Evidência anterior / característica | Estado para o projeto |
 |---|---|---|
-| A03CoreRooted Custom Vendor / Super 7 GB | Relatos comunitários de ARM64, Enforcing, correção de baseband em imagens posteriores e limitação de segundo SIM | Links de download reportados indisponíveis; binários não obtidos/inspecionados; manter como referência, não instalar |
-| Atul VNDK 30 / Super 5 GB | Relatos de vendor Android 11, ARM64, uso de boot correspondente | Compatibilidade com SM-A015M Binary 5 não demonstrada |
-| Projeto de TI / Super Vendor ARM64 | Vídeo em português apontado como compatível com SM-A015M/DS e Android 14 | Links da descrição não foram recuperados/verificados; prioridade de busca pelo modelo exato |
+| A03CoreRooted Custom Vendor / Super 7 GB | Relatos de ARM64, Enforcing, correção posterior de baseband e limitação no segundo SIM | A publicação requer reparticionamento. Binários não inspecionados e compatibilidade Binary 5 em aberto. |
+| Atul VNDK 30 / Super 5 GB | Referência histórica a vendor Android 11 ARM64 com boot correspondente | O link atual descreve um port para A11/M11 SDM450. Compatibilidade com SM-A015M Binary 5 em aberto. |
+| Projeto de TI / Super Vendor ARM64 | Publicação para A015M/DS com suporte anunciado ao Android 14 | Imagem disponível e inspecionada offline. A seção 5.3 registra o conteúdo e as lacunas de compatibilidade. |
 | Smiley / vendor ARM64 A015M/F/G | Referências em fórum | Arquivo e compatibilidade precisam de verificação |
-| Device tree / ROM builder A01/M01 | Repositórios de desenvolvimento comunitário para investigar configuração e fontes do donor | Não validados; não executar scripts sem revisão |
+| Device tree / ROM builder A01/M01 | Referências de configuração e fontes do donor | A árvore depende de vendor proprietário. O arquivo de entrada do builder e o upstream referenciado pelo workflow ficaram indisponíveis nesta verificação. |
 
 Os nomes dos arquivos de 7 GB reportados anteriormente são `super7gb.zip`, `repartitioner-A01-7gbsuper.zip` e `repartitioner-A01-StockGPT.zip`. Não há mirror funcional confirmado. O projeto **não depende** de recuperar exatamente esses arquivos: podemos obter uma ROM ARM64 funcional para `a01q`, extrair suas partições e estudar uma base compatível, respeitando a procedência e licenças dos componentes.
 
@@ -186,7 +212,77 @@ Os nomes dos arquivos de 7 GB reportados anteriormente são `super7gb.zip`, `rep
 7. Reconstruir uma `super` experimental em diretório de build, validar novamente com `lpdump`/`lpunpack`, checar tamanhos, hashes e compatibilidade, documentar alterações e rollback. Não gravar diretamente a partir de uma etapa de build.
 8. Testar uma configuração de referência conhecida antes de adicionar kernel, root, otimizações ou GApps. Não combinar vários componentes desconhecidos na primeira gravação.
 
-**Bloqueador fundamental:** um donor ARM64 funcional ainda não está em mãos. A inspeção stock pode começar sem ele, mas a construção de um vendor ARM64 completo não pode ser dada como resolvida. Propriedades `ro.product.cpu.abilist`, ajustes de VNDK e patches de SELinux não transformam bibliotecas ARM32 em ARM64.
+### 5.3 Candidato inspecionado e capacidade sem reparticionar
+
+O arquivo do Projeto de TI tem formato Android sparse (3.125.411.136 bytes) e expande para a capacidade física stock. A metadata LP 10.0 do candidato tem um slot e usa o grupo `main`, ocupado exatamente pelas quatro partições. Os quatro ext4 passaram em `e2fsck -f -n`.
+
+| Partição | Stock slot 0 (bytes) | Candidato (bytes) |
+|---|---:|---:|
+| `system` | 2.554.777.600 | 3.250.585.600 |
+| `vendor` | 458.797.056 | 613.957.632 |
+| `product` | 870.879.232 | 1.294.336 |
+| `odm` | 4.349.952 | 4.349.952 |
+| Total lógico | 3.888.803.840 | 3.870.187.520 |
+
+O `system` do candidato é Android 12/SDK 32, com runtime `linker64` e `app_process64` AArch64. O vendor declara modelo/dispositivo genérico SDM439, SDK/VNDK 29 e ABI64 vazia na propriedade dedicada, embora contenha 591 bibliotecas em `lib64` e sete binários em `bin/hw` AArch64. A comparação estática encontrou versões VINTF de áudio 5.0 e Wi-Fi 1.3, ante 6.0 e 1.5 no stock. Os 28 módulos `.ko` do candidato declaram kernel `4.9.186-21117856`, ante `4.9.227-24347433` nos 28 módulos stock. As imagens lógicas do candidato carecem dos rodapés AVB observados no stock, e seu `fstab` contém opções AVB. Permanecem sem comprovação a procedência dos componentes, a cadeia de boot/AVB e a compatibilidade de HALs no SM-A015M/DS Binary 5.
+
+Com `lpmake`, imagens esparsas sintéticas com payload vazio preservaram a capacidade física, o alinhamento, o limite do grupo stock e dois slots legíveis por `lpdump`. O conjunto candidato coube com 75.603.968 bytes de folga no grupo stock. A troca isolada do vendor foi rejeitada e excede o grupo em 98.172.928 bytes. As provas repetem a mesma estrutura nos dois slots gerados. Os dois mapas originais distintos permanecem no backup, e o resultado prova apenas alocação.
+
+### 5.4 Primeiro empacotamento da v0.1.0 (histórico)
+
+A imagem esparsa reúne o [crDroid 10.13 ARM64 Vanilla](https://github.com/naz664/crDroid_gsi/releases/tag/v2025.03.08) (Android 14, SDK 34) e as partições `vendor`, `product` e `odm` do candidato. Os 3.494.436.864 bytes de payload deixam 451.354.624 bytes no limite do grupo stock. A imagem expandida preserva 3.949.985.792 bytes de tamanho físico, parâmetros de alinhamento stock, LP 10.0 e dois slots. As cópias primárias e secundárias dos slots contêm o mesmo mapa gerado. A extração dos dois slots reproduziu as quatro entradas byte a byte, e todos os sistemas de arquivos passaram em `e2fsck -f -n`.
+
+- **Kernel e init.** Os 28 pares de módulos AArch64 têm `vermagic` diferente, CRC incompatível para `module_layout` e chaves de assinatura divergentes. Onze pares mudam as dependências declaradas. `CONFIG_MODVERSIONS` e `CONFIG_MODULE_SIG_FORCE` estão ativos no config stock. Preservar o kernel exige testar os módulos stock assinados e adaptar a integração; módulos novos exigem ABI e assinatura aceitas. O donor tenta importar `init.SDM439.rc`, ausente na imagem, e solicita módulos em `/system/lib/modules` que o crDroid redireciona a `/system_dlkm/lib/modules`.
+- **VNDK, HALs e SELinux.** O crDroid inclui o snapshot VNDK 29 para ARM32 e ARM64. A amostra de dependências ELF cobre áudio, câmera, composição gráfica, sensores, Wi-Fi e rádio, com os SONAMEs encontrados. Símbolos, namespaces, VINTF completo e HALs em execução continuam por validar. O vendor é FCM 4, e o exame das matrizes do crDroid não estabelece sozinho uma falha de compatibilidade. O `secilc` encontrou conflitos `genfscon` para `iso9660` e `udf`. Uma cópia CIL diagnóstica compilou sem as duas definições duplicadas. A política original ainda está na imagem empacotada.
+- **AVB e recuperação.** O crDroid passou na verificação individual de assinatura e hashtree com a chave embutida. A raiz não coincide com `vbmeta` stock. As três imagens do donor não têm rodapés AVB, e o fstab ainda solicita AVB. O procedimento privado de instalação e reversão descreve as verificações e os limites para eventual teste autorizado.
+
+### 5.5 Correções offline para a primeira tentativa de boot
+
+A nova imagem inclui os 28 módulos assinados stock, com 754 CRCs de símbolos coerentes, arquivos de dependência stock e ordem resolvida. O `init` usa os caminhos e o import de `a01q`. ADSPRPC, QCE e QCEDEV são integrados ao kernel stock. A correção mantém ICE e F2FS e retira `formattable` de `metadata` no vendor e no ramdisk de boot. A comparação independente das 18 entradas CPIO confirma a preservação dos demais conteúdos e metadados, kernel e DTB. A limpeza será explícita, antes do primeiro Android; não se tentará abrir ou migrar o userdata antigo.
+
+O formatter F2FS 1.14.0, mesma versão do recovery, foi compilado de fonte upstream e testado offline em arquivo de 25.876.738.048 bytes, com somente a feature `encrypt`. `fsck.f2fs --dry-run --no-kernel-check` passou. A metadata limpa de 33.554.432 bytes tem as mesmas features ext4 do estado ativo e passou em `e2fsck -f -n`. A reserva de footer FDE do fstab TWRP não é requisito do fstab Android ICE; o plano usa a capacidade integral de p78 e limpa seu footer antigo. Não inclui formato em keydata/keyrefuge/keystore. A análise do binário exato do vold confirmou o parser ICE/modo 127, seu consumidor em `/data` e policy v1 para API 29. A inicialização e instalação das novas chaves no TEE permanecem testes do primeiro boot, sem requisito de preservar dados anteriores.
+
+A matriz FCM 4 stock corresponde aos sete HALs obrigatórios e a 229 requisitos aplicáveis do kernel. A análise estática de símbolos e namespaces não encontrou ausências nos fechamentos examinados. O `checkvintf --check-compat` oficial AOSP, build 16968706, retornou `COMPATIBLE`, código zero, com as extrações finais, configuração do kernel stock e 39 APEX reais, tanto com product físico quanto embarcado. Os 30 arquivos VINTF e 39 payloads APEX foram conferidos contra as imagens finais. Somente a matriz 4 stock foi adicionada; matrizes 5 e posteriores coincidem com o crDroid original. O checker não recebeu nível FCM do kernel e pula a etapa opcional de HALs não utilizados. O resultado não comprova execução dos HALs.
+
+A política CIL corrigida compila com as opções do init e não contém domínios explicitamente permissivos no conjunto auditado. Foi retirada somente a permissão `phhsu_daemon → kernel:security setenforce`, preservando `compute_av` e os demais grants. A consulta ao binário confirma a negação e sete outras consultas sem mudança; CIL e digest foram integrados à imagem, preservando atributos/xattrs. O inventário de 8.906 entradas mostrou somente esses dois conteúdos alterados. Nenhum `neverallow` foi modificado. A verificação estrita ainda falha com 1.447 assertions, duas a menos e nenhuma nova; todas as restantes coincidem com a base anterior. A fonte oficial Android 14 confirma `-N` no init e aplicação de Enforcing em função separada. Esse resultado não impede por si só o ensaio, mas tampouco aprova a política estrita ou privilégios mínimos.
+
+Foram desativados pontualmente quatro arquivos de init opcionais: controle remoto PHH, OTA que executava `delete-other-slot`, startup TWRP e `adb_root`. O script TWRP continha `setenforce 0`. Os consumidores PHH de hardware foram preservados; não se deve alegar que toda capacidade privilegiada herdada foi eliminada. Não foram adicionados GApps, root ou Droidspaces.
+
+As quatro imagens lógicas foram assinadas com hashtrees SHA-256. A raiz experimental RSA4096 flags 0 é usada somente para integridade offline dos novos payloads; não é candidata ao flash deste plano. A imagem ocupa 3.507.707.904 bytes lógicos, deixando 438.083.584 bytes no grupo. A GPT não mudou, e as quatro entradas foram reextraídas e verificadas nos dois slots, com `e2fsck -f -n` bem-sucedido nas oito extrações.
+
+O `vbmeta` ativo usa `flags=3`: sua assinatura só valida após normalização dos flags para zero em memória. Sua identidade binária foi reconfirmada via ADB e o operador o selecionou como candidato temporário, mantendo o arquivo ativo sem regravação. Isso desabilita verificação e hashtrees e evita introduzir uma raiz customizada no primeiro ensaio. O fluxo AOSP ignora descritores/chains nesse modo. A análise da libfs_mgr exata do GSI confirmou o reconhecimento de `orange`, a aceitação de erro AVB nesse estado sem o override `/metadata/gsi/dsu/avb_enforce` e o retorno disabled sem dm-verity. A metadata limpa elimina esse override. Essas evidências sustentam o candidato, sem comprovar o boot experimental Samsung. O `vbmetabak` zerado não é substituto de recuperação. Não relockar o bootloader nem instalar a raiz flags 0 das entregas anteriores.
+
+Os artefatos, hashes, comandos de instalação, captura e rollback permanecem privados. Após autorização expressa, o staging foi criado em uma pasta nova na raiz do userdata: o caminho original em local/tmp retornou ENOKEY por depender das chaves anteriores. Boot p62 e super p72 foram gravados com código zero; SHA-256 integral de readback coincidiu e lpdump leu os dois slots LP. Após desmontagem dos aliases/MTP, somente userdata p78 foi formatado em F2FS com encrypt e metadata p71 recebeu o ext4 limpo. Fsck dry-run de userdata, e2fsck de metadata e hash integral de metadata passaram. Vbmeta não foi regravado.
+
+A primeira reinicialização retornou ao TWRP. Last_kmsg e LK mostram o motivo reboot,shell seguido de seleção direta da partição recovery, com teclas de volume não pressionadas no registro; BCB estava vazio. Isso não prova falha do kernel crDroid. Dmesg, last_kmsg e os dois arquivos pstore disponíveis foram capturados. Os hashes de boot/super, metadata, vbmeta, 15 partições críticas e GPT permaneceram iguais nesse retorno. A [fonte de referência Samsung](https://github.com/Kernels-by-ravindu644/samsung_kernel_a015f/blob/32eae68b744b67696bcf5072816021c4ea801394/drivers/samsung/debug/sec_debug.c) sugere retenção do motivo PON para comandos não reconhecidos; ela não foi comprovada idêntica ao kernel recovery. O [caminho normal do TeamWin](https://github.com/TeamWin/android_bootable_recovery/blob/android-12.1/twrp-functions.cpp) usa motivo vazio.
+
+O TWRP remontou userdata e recriou pastas; antes da segunda tentativa, p78 foi novamente formatado e verificado, sem remontagem posterior. Metadata limpa e boot/super idênticos foram reutilizados. O pedido explícito de reboot normal com motivo vazio foi aceito. **Boot do crDroid ainda não confirmado**: o segundo monitor encerrou cerca de 12 minutos sem detectar ADB; o inventário sem filtro também retornou zero dispositivos. A tela do aparelho ainda não foi informada. Logcat do Android, execução ARM64 e Enforcing permanecem sem verificação. ARM64 e Permissive observados no primeiro retorno pertencem ao recovery; não comprovam arquitetura ou SELinux do crDroid.
+
+### 5.6 Reinstalação autorizada em 01/12/2026
+
+Antes de qualquer nova gravação, a leitura confirmou ADB recovery, SM-A015M e Binary 5. EFS, SEC_EFS, persist, keydata e keyrefuge já diferiam dos hashes de 30/11; a causa permanece indeterminada. Cópias privadas do estado atual conferiram com a origem antes e depois da leitura e os cinco ext4 passaram em e2fsck somente leitura. Isso prova consistência estrutural, não integridade semântica de NV/chaves. Os originais foram preservados; essas cinco partições não foram restauradas nem modificadas por comandos desta instalação.
+
+Os oito hashes da entrega e os três arquivos transferidos ao celular conferiram. Os quatro mappings LP estavam sem mounts, holders ou arquivos abertos nos destinos, incluindo namespaces dos processos. Somente boot p62 e super p72 receberam as imagens aprovadas. O readback SHA-256 integral passou e ambos os slots LP foram lidos diretamente da super física. Depois da desmontagem normal de userdata/MTP e confirmação de ausência de uso de p78/p71, userdata recebeu F2FS encrypt na capacidade integral, com fsck dry-run sem erros, e metadata recebeu o ext4 limpo, com e2fsck e SHA-256 integral aprovados.
+
+Antes do reboot, boot/super/metadata e vbmeta foram novamente conferidos integralmente, userdata/metadata permaneciam desmontados, e as 15 partições críticas e ambas as GPTs eram idênticas ao baseline do início desta sessão. Essa comparação não abrange todas as outras partições. Os comandos de escrita registrados atingem somente p62/p72/p78/p71; vbmeta flags 3, recovery, dtbo e as partições críticas não foram alvos de gravação. O BCB lido não solicitava recovery. Não foram adicionados GApps, root ou Droidspaces nem alteradas proteções de energia.
+
+Foi emitido um único comando de reboot normal com motivo vazio. O operador confirmou repetição automática dos avisos de software não oficial, bootloader desbloqueado e logo Samsung; depois retornou manualmente ao TWRP. O ADB Android não respondeu. Last_kmsg, dmesg e os dois pstore disponíveis foram capturados. Os registros retidos mostram init Android e execução do netbpfload ELF64/AArch64, cuja identidade foi conferida diretamente no system verificado, além de compilação/carregamento de SELinux e AVCs com permissive=0; isso demonstra aplicação efetiva da política, sem consulta getenforce do Android completo. O vold aplicou política CE ICE v1 em /data/data.new e verificou DE após o conflito inicial em /data/data; esse conflito não demonstrou falha fatal de FBE. Desbloqueio CE posterior, boot completo e hardware permanecem sem validação.
+
+O bloqueador imediato está registrado: netbpfload retorna ENOENT ao executar /apex/com.android.tethering/bin/netbpfload e init reinicia com bpfloader-failed. ART/odrefresh e outros módulos CAPEX também estão ausentes do ambiente ativo, enquanto APEX não comprimidos foram ativados. A causa exata dessa diferença de ativação ainda não foi comprovada; FBE e requisitos BPF do kernel não devem ser declarados responsáveis sem evidência. Um candidato privado foi reconstruído usando os original_apex intactos dos 20 CAPEX, sem alterar os executáveis, suas assinaturas, FBE, SELinux, serviços críticos ou kernel. Os 19 outros APEX e os demais conteúdos permaneceram iguais; 8.906 entradas e seus metadados foram conferidos. AVB/hashtree e assinaturas APK passaram nos 20 pacotes. O system lógico cresceu 121.307.136 bytes, restando 316.776.448 bytes no grupo, sem mudar a super física. Oito extrações/fsck e checkvintf completo nos dois layouts passaram. O candidato foi mantido como entrega separada para o teste registrado abaixo. Isso usa o [caminho normal de APEX pré-instalado na referência AOSP](https://android.googlesource.com/platform/system/apex/+/refs/tags/android-14.0.0_r75/apexd/apexd.cpp); com vbmeta flags 3, a proteção de leitura não deve ser descrita como idêntica à de CAPEX descomprimido em data com dm-verity.
+
+No retorno, boot/super/vbmeta continuavam byte a byte iguais aos artefatos e ambas as GPTs permaneciam idênticas. Dez das 15 partições críticas mantiveram o baseline; EFS, SEC_EFS, persist, keydata e keyrefuge mudaram durante as tentativas de boot/entrada no recovery. Novas cópias privadas ficaram estáveis em duas leituras e passaram em e2fsck somente leitura. Serviços registraram escrita em persist, mas isso não explica comprovadamente todos os deltas. Nenhuma dessas partições foi destino de comando de gravação; não houve restauração automática nem novas gravações/formatações/reboots após o retorno. Não afirmar preservação binária de todas as partições através do boot.
+
+### 5.7 Gravação da super com APEX pré-instalados em 01/12/2026
+
+A autorização deste teste abrangeu a nova super. Os hashes da entrega sparse e raw conferiram. O envio da imagem raw foi direto ao bloco p72, com contagem limitada ao tamanho da partição e fsync. O readback integral e os dois slots LP conferiram. Boot, vbmeta, ambas as cópias GPT e as 15 partições críticas mantiveram seus hashes. Userdata e metadata mantiveram os hashes integrais medidos após desmontagem normal no TWRP, antes da gravação. As cinco partições com diferenças históricas permaneceram no estado do baseline atual.
+
+O operador pediu para carregar e reiniciar manualmente. O aparelho ficou no TWRP com BCB sem pedido de recovery. A captura por ADB está preparada para a reconexão após o reboot. O operador relatou retorno direto ao TWRP. Nos registros recentes, o recovery pediu Fastboot uma vez e desligamento duas vezes. O bootloader carregou recovery em cada caso, com BCB vazio na leitura posterior. Boot, super e vbmeta passaram em nova conferência integral. Naquele ponto, ainda faltava observar a ativação dos APEX, bpfloader, framework e SELinux em um boot normal.
+
+### 5.8 Primeiro boot completo em 01/12/2026
+
+O candidato que corrigiu os rótulos do vendor eliminou a antiga negação de acesso ao EGL nos logs e revelou a falha de inicialização KGSL/IOMMU. Substituir o `a530_pfp.fw` do doador pelos bytes do firmware de recuperação stock permitiu completar o boot no mesmo kernel, com `sys.boot_completed=1`, Enforcing e Adreno 505/GLES 3.2. O readback integral de super e a comparação independente sustentam o delta. Um reboot normal subsequente retomou o Android com CE disponível e System Server estável durante 60 segundos. O segundo reboot foi solicitado antes do encerramento das rodadas. O resultado desse reboot ficou fora da janela observada.
+
+O shell recebeu AVC ao ler `bpf.progs_loaded`. O consumidor de rede registrou os programas BPF carregados e a inicialização dos mapas. Permanecem negações de busca em `sysfs_kgsl` para quatro domínios, mesmo no boot funcional. Telefonia e Dual SIM ficaram sem teste por ausência de SIMs. O [registro da v0.1.0](docs/arm64-bring-up-v0.1.0.md) contém a matriz observada, limites e instruções para a correção offline.
 
 ## 6. Android e experiência visual
 
@@ -200,7 +296,7 @@ A comparação anterior incluiu cinco famílias com imagens GSI ARM64 reportadas
 | PixelOS ARM64 | Alternativa visual Pixel | GApps integradas em variantes reportadas; avaliar Slim e manutenção |
 | Project Elixir ARM64 | Alternativa secundária | Disponibilidade de versões e condições de acesso precisam ser revistas |
 
-Arquivo inicialmente escolhido em conversa: `crDroid-10.13-arm64_bvN-Unofficial.img.xz`. Não há confirmação de download ou hash local. `arm64` é obrigatório; `a64`/`arm_binder64` corresponde a userspace de 32 bits e não atende à meta final.
+Arquivo escolhido: `crDroid-10.13-arm64_bvN-Unofficial.img.xz`, obtido, conferido localmente e integrado à imagem experimental descrita nas seções 5.4 e 5.5. O arquivo e seus hashes permanecem no acervo privado. `arm64` é obrigatório; `a64`/`arm_binder64` corresponde a userspace de 32 bits e não atende à meta final.
 
 **GApps:** preferência por NikGapps Core ARM64 ou GApps Slim integradas, se compatíveis com a ROM. Começar com Vanilla para medir a base é desejável, mas instalação independente de GApps em uma GSI não é garantida: verificar recovery, filesystem gravável, espaço, formato de pacote, procedimento suportado e momento de instalação. Play Integrity, certificação Google e apps bancários podem falhar em um aparelho desbloqueado/com root. Não prometer certificação ou tentar mascarar incompatibilidades como parte do baseline.
 
@@ -287,9 +383,9 @@ O aparelho desbloqueado e o kernel antigo ampliam a superfície de risco. Não h
 | Disco virtual | Registro da distribuição e `ext4.vhdx` confirmados em `D:\Galaxy-A01\WSL\Ubuntu-24.04` |
 | Distribuição escolhida pelo WSL sem argumento | `docker-desktop`, que estava parada na verificação; selecionar `Ubuntu-24.04` explicitamente |
 | Ferramentas disponíveis no Ubuntu | Git 2.43.0, Python 3.12.3, `nano`, `file`, `readelf`, `debugfs`, `e2fsck`, `resize2fs` e `gdisk` |
-| Ferramentas ausentes dessa checagem | `parted`, `simg2img`, `img2simg`, `lpdump`, `lpunpack`, `lpmake`, `avbtool`, `unpack_bootimg`, `mkbootimg`, `dtc`, `clang`, `llvm-config` e `lld` |
-| Ferramentas Android no Windows | Executáveis ADB e Fastboot presentes; nenhum comando foi enviado ao telefone |
-| Backups e recuperação | 11/11 imagens no D: conferidas por tamanho e SHA-256; diretório local reservado ao firmware sem arquivos na verificação; restauração pendente |
+| Ferramentas instaladas para a v0.1.0 | `simg2img`/`img2simg` do `android-sdk-libsparse-utils` 34.0.4, LZ4 e unzip do Ubuntu. `lpdump`, `lpunpack`, `lpmake` e `avbtool` 1.4.0 do pacote-fonte `android-tools` 37.0.0p1, compilados ou instalados no ext4 e testados nas cópias. |
+| Ferramentas Android no Windows | ADB operacional no TWRP e no Android. A captura de boot confirmou ARM64, Enforcing e desbloqueio CE. |
+| Backups e recuperação | 11 imagens no D: conferidas por tamanho e SHA-256. GPT e firmware de recuperação na seção 4.3. |
 
 O Ubuntu x86_64 é o ambiente de engenharia no PC. A meta ARM64 se refere ao aparelho. Para usar ferramentas no Ubuntu a partir do PowerShell, selecione a distribuição:
 
@@ -314,7 +410,7 @@ O operador prefere Nano no Linux e scripts PowerShell com saída ASCII detalhada
 
 ## 10. Versionamento e colaboração
 
-O repositório oficial é [marcelodotnet/Galaxy-A01-ARM64](https://github.com/marcelodotnet/Galaxy-A01-ARM64), público, com `main` como branch principal. Na abertura desta etapa, o checkout local e a `main` pública apontavam ao mesmo commit inicial.
+O repositório oficial é [marcelodotnet/Galaxy-A01-ARM64](https://github.com/marcelodotnet/Galaxy-A01-ARM64), público, com `main` como branch principal. A engenharia offline da v0.1.0 parte da fundação publicada como `v0.0.1`.
 
 - Trabalhar em mudanças focadas e manter `main` revisada. Usar branches por objetivo como `feat/stock-image-inspection`, `feat/arm64-vendor-analysis` e `docs/decisions`.
 - Aplicar Conventional Commits e Semantic Versioning conforme [CONTRIBUTING.md](CONTRIBUTING.md). A configuração de CI verifica os títulos de pull requests e a consistência das tags com a versão e o changelog.
@@ -322,21 +418,17 @@ O repositório oficial é [marcelodotnet/Galaxy-A01-ARM64](https://github.com/ma
 - Revisar o diff, o índice e os commits candidatos antes de publicar. A [política de segurança](SECURITY.md) rege a divulgação e o tratamento de informações privadas.
 - Separar produção de artefatos e aplicação no aparelho. Mudanças de risco exigem verificação prévia, confirmação específica e simulação quando viável.
 
-`VERSION` identifica a v0.0.1, registrada com data no [changelog](CHANGELOG.md). A [licença MIT](LICENSE) cobre o material original. A [política de licenciamento](LICENSING.md) explica a preservação das licenças upstream e as restrições de redistribuição.
+`VERSION` identifica a v0.1.0. O [changelog](CHANGELOG.md) registra as datas da v0.0.1 e da v0.1.0. A [licença MIT](LICENSE) cobre o material original. A [política de licenciamento](LICENSING.md) explica a preservação das licenças upstream e as restrições de redistribuição.
 
 ## 11. Ordem de retomada
 
-### Validação de publicação da v0.0.1
+### Próxima etapa — hardware e estabilidade
 
-Revisar a documentação e o conteúdo do índice, executar os testes offline e confirmar o CI da `main` antes da tag anotada. Após a publicação da tag, conferir o workflow correspondente. O procedimento está em [CONTRIBUTING.md](CONTRIBUTING.md).
-
-### Etapa seguinte — baseline stock offline
-
-Verificar origem e versões das ferramentas AOSP. Preparar uma cópia de trabalho da imagem stock em ext4 e analisar metadados e partições sem alterar a imagem original. Registrar um inventário sanitizado de layout, ABI ELF, VNDK, HAL/VINTF e SELinux em `docs/hardware/`, com manifesto de ferramentas. Essa análise pode avançar enquanto a aquisição de um donor verificável permanece pendente.
+O primeiro boot completo e um reboot normal foram confirmados com ADB. A próxima etapa mede estabilidade prolongada, chamadas e dados por SIM, e confirma as funções físicas por item. Investigar negações de `sysfs_kgsl` e o conflito observado de FBE sem alterar a imagem funcional durante o diagnóstico.
 
 ### Antes de qualquer trabalho que altere o aparelho
 
-Confirmar disponibilidade e integridade do firmware de recuperação, geometria e backup da GPT, cópia independente dos backups e plano de reversão. O estado do aparelho, recovery e fastbootd precisa ser reconfirmado quando houver uma tarefa específica autorizada. A [matriz de validação](#13-matriz-de-validação-proposta) registra as evidências necessárias para as fases seguintes.
+Confirmar disponibilidade e integridade do firmware de recuperação, geometria e backup da GPT, cópia independente dos backups e plano de reversão. Reconfirmar o estado do aparelho e recovery imediatamente antes de uma operação autorizada; fastbootd ainda não foi comprovado. A [matriz de validação](#13-matriz-de-validação-proposta) registra as evidências necessárias para as fases seguintes.
 
 ## 12. Roadmap com critérios de avanço
 
@@ -344,13 +436,13 @@ Confirmar disponibilidade e integridade do firmware de recuperação, geometria 
 |---|---|---|
 | 0 | Diagnóstico, desbloqueio, TWRP | Concluído conforme logs |
 | 1 | Backups de 11 partições com hash | 11 imagens migradas e conferidas no D:; redundância e restauração pendentes |
-| 2 | Ambiente WSL 2, Git e ferramentas | Ubuntu, ext4 e checkout verificados; ferramentas AOSP pendentes |
-| 3 | GPT original e plano de recuperação | Pendente; obrigatório antes de alteração física |
-| 4 | Extração stock e inventário | Pendente; somente leitura offline |
-| 5 | Obtenção e engenharia de donor ARM64 | Bloqueado até adquirir artefato verificável |
-| 6 | Imagens ARM64 coerentes e dimensionamento | Pendente; validar AVB/layout/rollback |
-| 7 | Boot Android ARM64 e teste de hardware | Pendente; primeiro sem otimizações concorrentes |
-| 8 | crDroid/GApps e escolha definitiva de interface | Pendente; baseline comparativo com alternativas se necessário |
+| 2 | Ambiente WSL 2, Git e ferramentas | Ubuntu, ext4, checkout e ferramentas AOSP de imagem verificados |
+| 3 | GPT original e plano de recuperação | GPT validada, firmware obtido e divergência AVB explicada. Plano privado preparado. Restauração no aparelho pendente. |
+| 4 | Extração stock e inventário | Extração, ext4, ABI e AVB local verificados na cópia |
+| 5 | Obtenção e engenharia de donor ARM64 | Candidato baixado e ABI AArch64 observada. Compatibilidade Binary 5 pendente. |
+| 6 | Imagens ARM64 coerentes e dimensionamento | Boot/super gravados e readback verificado; userdata/metadata limpos; vbmeta ativo preservado. Operador aceitou risco de bateria inconclusiva. Runtime ICE/TEE e hardware pendentes. |
+| 7 | Boot Android ARM64 e teste de hardware | Primeiro boot completo, Adreno 505 e um reboot normal verificados. Telefonia, hardware detalhado e estabilidade prolongada pendentes. |
+| 8 | crDroid/GApps e escolha definitiva de interface | crDroid 10.13 Vanilla com primeiro boot confirmado. GApps pendentes. |
 | 9 | Kernel personalizado, root, Droidspaces | Pendente; validar progressivamente |
 | 10 | Alpine AArch64, SSH e serviços básicos | Pendente |
 | 11 | Desktop, X11, periféricos e perfis | Pendente |
@@ -408,14 +500,14 @@ Esses critérios são propostas de engenharia, não resultados já obtidos. Os c
 - Diagnóstico energético via `dumpsys battery` e `/sys/class/power_supply`.
 - Diagnósticos Windows/WSL anteriores e verificação em execução do Ubuntu, registro do VHDX e montagem do checkout nesta etapa.
 
-### 15.2 Referências externas levantadas anteriormente (revalidar)
+### 15.2 Referências externas
 
-Estas URLs foram discutidas na conversa. Não foram reconsultadas para produzir este handoff. Disponibilidade, conteúdo, versões, arquivos, licenças e compatibilidade podem mudar. Não tratar links comunitários como fontes confiáveis de binários sem inspeção.
+As seções 4 e 5 registram as fontes reconsultadas para a v0.1.0. As demais referências são históricas. Disponibilidade, conteúdo, versões, licenças e compatibilidade devem ser verificados antes de qualquer uso.
 
 | Tema | Referência |
 |---|---|
 | Guia GSI/TWRP A01 | https://github.com/TrebleDroid/treble_experimentations/wiki/Samsung-Galaxy-A01 |
-| Firmware stock ZTO Binary 5 | https://samfw.com/firmware/SM-A015M/ZTO/A015MUBS5CWI3 |
+| Firmware stock ZTO Binary 5 | [Catálogo FWAtlas](https://fwatlas.com/samsung/galaxy-a01-sm-a015m/a015mubs5cwi3), [referência SamFW](https://samfw.com/firmware/SM-A015M/ZTO/A015MUBS5CWI3) |
 | Custom Vendor 7 GB (publicações indexadas, download não confirmado) | https://t.me/s/samsung_galaxy_m01_a01_m11_a11?before=325 |
 | VNDK 30 / 5 GB | https://t.me/samsung_galaxy_m01_a01_m11_a11/224 |
 | Projeto de TI, referência Super Vendor | https://www.youtube.com/watch?v=tw4nBkavZCM |
@@ -432,7 +524,7 @@ Estas URLs foram discutidas na conversa. Não foram reconsultadas para produzir 
 | Kernel comunitário A015F/G | https://github.com/Kernels-by-ravindu644/samsung_kernel_a015f |
 | Droidspaces | https://github.com/ravindu644/Droidspaces-OSS ; https://www.droidspaces.org/docs/kernel-configuration.html |
 | Partições dinâmicas AOSP | https://source.android.com/docs/core/ota/dynamic_partitions/implement |
-| Ferramentas AOSP | https://android.googlesource.com/platform/system/extras/+/master/partition_tools/README.md |
+| Ferramentas AOSP | [Código upstream](https://android.googlesource.com/platform/system/extras/+/master/partition_tools/README.md), [pacote-fonte verificado 37.0.0p1](https://github.com/nmeum/android-tools/releases/tag/37.0.0p1) |
 | NikGapps | https://nikgapps.com/ |
 | ACC | https://github.com/VR-25/acc |
 | AutoBoot (investigação) | https://github.com/anasfanani/magisk-autoboot |

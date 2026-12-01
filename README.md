@@ -6,7 +6,7 @@ A research and engineering project for the Samsung Galaxy A01 SM-A015M/DS (`a01q
 
 ## Status
 
-**v0.0.1 establishes the repository foundation.** It contains documentation, repository checks, and CI configuration. No flashable build or supported installation procedure is available.
+**The v0.1.0 candidate reached the first crDroid ARM64 boot with SELinux Enforcing, the stock kernel, and Adreno 505 acceleration.** One subsequent normal reboot and CE unlock were verified. The experimental boot milestone is described in the [v0.1.0 bring-up report](docs/arm64-bring-up-v0.1.0.md).
 
 The stock baseline pairs a 64-bit kernel with a 32-bit Android userspace. Booting ARM64 Android requires a compatible vendor and boot stack. The target functionality, including telephony, Google Play, and native Linux containers, still needs on-device validation.
 
