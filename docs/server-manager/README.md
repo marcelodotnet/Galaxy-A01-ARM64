@@ -20,13 +20,29 @@ The phone must retain its smartphone functions. Wi-Fi is mandatory for the proje
 
 The intended workloads are light services on constrained hardware. RAM use, storage growth and service exposure must be measured on the 2 GB reference device. Docker, additional runtimes, ACC and AutoBoot are optional capabilities with their own acceptance tests.
 
-The planned ROM integration preinstalls the app as a system package, with packaging, updates and administrative removal managed by the ROM integration. These procedures must be documented per ROM. The app's service lifecycle must be independent of whether an Activity is visible.
+The planned ROM integration preinstalls the app as a system package, with packaging, updates and administrative removal managed by the ROM integration. Conventional Android uninstall is intended to be unavailable for the ROM-integrated package. Root and recovery can still bypass packaging restrictions; this is not an administrative security boundary. Packaging, updates and removal procedures must be documented per ROM. The app's service lifecycle must be independent of whether an Activity is visible.
+
+## Interface and service plan
+
+All features in this section are planned. Navigation comprises Home, Server, Network, System and More, with a dashboard and guided initial configuration. Planned tools include a terminal, configuration editor, service management, notifications, widgets and Quick Settings Tiles, with light/dark themes and Portuguese/English localization. The terminal is an explicitly authorized administrative session with a defined identity and audit boundary; it must not become a generic arbitrary-root-shell endpoint in the app contract.
+
+Initial integration targets are Droidspaces, Alpine Linux AArch64, OpenRC and BusyBox. Administrative SSH/SFTP, Tailscale and WireGuard need explicit network and credential configuration. Docker requires separate technical qualification on each kernel. ACC and AutoBoot are optional; charge limiting and genuine charging bypass are exposed only when hardware support and control semantics are demonstrated.
+
+Planned management covers CPU, memory, ZRAM, battery, charging, temperature, storage, IPv4/IPv6, firewall, Linux services, watchdogs, automation, logs, configuration backups and recovery. Readable telemetry does not authorize tuning. Each write operation needs a qualified adapter, an operator-authorized scope and a recovery action.
+
+Prioritize AdGuard Home, Unbound, dnsmasq, Kea DHCP, radvd, Chrony, Nginx, Mosquitto, scripts/webhooks, small applications, SQLite, monitoring and network services. DHCP and Router Advertisement require explicit authorized configuration for the affected network. RAID, NAS, Nextcloud, Kubernetes, heavy databases, media servers and large application hosting are outside the central workload goals.
+
+## Resource budgets and startup
+
+Before enabling a profile, measure idle and peak app/daemon/runtime RSS, CPU, storage growth, service memory and thermal behavior against the 2 GB reference device. Publish budgets per qualified profile; no unmeasured numerical budget is claimed here. Limit log retention, concurrent tasks and background polling, and reject a workload whose measured headroom is insufficient.
+
+Keep Device Encrypted (DE) boot configuration minimal and free of Credential Encrypted (CE) secrets. Only explicitly qualified Direct Boot services may start before unlock. CE-dependent services wait for unlock and report their blocked state. Startup, restart/backoff and watchdog actions must be bounded and must preserve FBE. AutoBoot does not authorize bypassing credential unlock.
 
 ## Technical architecture
 
 | Component | Responsibility |
 | --- | --- |
-| Android app | Planned Kotlin, Jetpack Compose and Material 3 interface. Presents state and requests typed operations. |
+| Android app | Planned Kotlin, Jetpack Compose, Material 3 and Material You interface. Presents state and requests typed operations. |
 | Galaxy Server Core, `galaxyd` | Planned native daemon that validates authorization, owns privileged operations and calls platform adapters. |
 | `galaxyctl` | Planned administrative CLI using the same service contract as the app, suitable for authorized ADB and local scripts. |
 | Binder/AIDL contract | Versioned interface for capability queries, bounded operations, progress, cancellation and structured results. |
@@ -47,24 +63,31 @@ Initial discovery should use read-only probes. A probe that creates namespaces, 
 
 | Adapter | Capabilities to determine |
 | --- | --- |
-| ROM | Android API and service availability, permissions, package integration and lifecycle behavior. |
-| Kernel | Namespace and cgroup support, networking, filesystems and other interfaces required by the selected runtime. |
-| Root | Availability, authorization result and the permitted operations of the selected root backend. |
-| Power | Readable telemetry and separately validated control semantics, units, limits and error behavior. |
-| Network | Wi-Fi modes, interface ownership, routing and firewall support, VPN integration and relevant RF limitations. |
-| Linux runtime | Installed runtime and version, start/stop behavior, isolation, resource controls, networking and service management. |
+| RomAdapter | Android services, package integration, permissions and lifecycle. |
+| KernelAdapter | Namespaces, cgroups, filesystems, backports and supported interfaces. |
+| PrivilegeAdapter | Provider availability, caller authorization results and permitted operations of the selected privilege backend. |
+| RuntimeAdapter | Installed runtime/version, start/stop, isolation, resources, networking and service management. |
+| InitAdapter | Android/OpenRC service ownership, startup ordering and restart behavior. |
+| NetworkAdapter | Wi-Fi modes, interface ownership, routes, firewall, VPN integration and mode-specific RF limitations. |
+| HardwareAdapter | Device/HAL facts and separately qualified hardware functions. |
+| EnergyAdapter | Readable telemetry and validated controls, units, thermal/charging limits and error behavior. |
+| BootAdapter | Boot state, Direct Boot dependencies and authorized recovery integration. |
+| DockerAdapter | Docker prerequisites, daemon isolation and limits, only after qualification. |
+| DesktopAdapter | On-demand display, input, graphics, audio and resource prerequisites. |
 
 Profiles carry hardware-specific knowledge. Generic code must avoid hardcoded partition names, sysfs nodes or assumptions about a particular vendor implementation. Profile selection must be checked against the running platform and the result of capability detection.
 
 ## Portability and compatibility
 
-Other ARM64 ROMs are future adapter targets. Examples include crDroid, LineageOS, Evolution X, PixelOS, Project Elixir and AOSP/TrebleDroid-based systems. Compatibility must be established for the exact ROM, Android release, vendor and device combination.
+Other ARM64 ROMs are future adapter targets. The reference is crDroid ARM64. Future examples include LineageOS, LineageOS Light, Evolution X, PixelOS, Project Elixir and AOSP/TrebleDroid-based systems. Compatibility must be established for the exact ROM, Android release, vendor and device combination.
 
-The architecture must accommodate non-GKI and GKI kernels and different kernel families, including the reference Linux 4.9 and possible 4.14/4.19, 5.4/5.10/5.15 and 6.x targets. These families are design targets. Each adapter must account for the interfaces actually present, including cgroup variants and backports.
+The architecture must accommodate non-GKI and GKI kernels and different kernel families, including the reference Linux 4.9 and possible 4.14/4.19, 5.4/5.10/5.15 and 6.x targets. These families are portability targets, not promises to upgrade the Galaxy A01 kernel. Each adapter must account for the interfaces actually present, including cgroup variants and backports.
 
-Root is provided through an adapter. The design must support replacing a root backend without coupling the UI or runtime abstraction to that implementation. Use one root mechanism at a time. A ROM-provided privileged service is another possible integration, subject to its own authorization and policy review.
+Root is provided through an adapter. The design must support replacing a root backend without coupling the UI or runtime abstraction to that implementation. BakaSU is the development reference; KernelSU, Magisk, APatch and restricted native privileged services are future alternatives requiring separate qualification. Use one root mechanism at a time. A ROM-provided privileged service is another possible integration, subject to its own authorization and policy review.
 
 A failed optional adapter must produce an unavailable feature with a reason. The rest of the application may continue when its own dependencies are satisfied. Missing or unreliable Wi-Fi blocks acceptance of the project as a connected light server.
+
+The compatibility matrix must identify each device profile, ROM/Android/vendor revision, kernel/configuration, privilege provider, adapter version, tested capability, evidence and qualification state. Deny operations that lack required qualification. ARM64 and Wi-Fi remain mandatory project requirements. App versioning and contracts remain independent of a particular ROM or root implementation.
 
 ## Security, data and operating limits
 
@@ -93,10 +116,14 @@ The gates below organize future evidence. Passing a gate requires a record of th
 | G0 — Offline build | Traceable sources and inputs, reproducible build checks, artifact hashes and relevant automated tests. Review module signatures, versions, dependencies and ABI when a kernel or vendor changes. |
 | G1 — Installation and recovery | Authorized installation passes identity and preservation checks, integrity verification and the documented recovery procedure. Interruption handling is tested within its stated scope. |
 | G2 — Smartphone core | ARM64 boot completes with Enforcing and CE storage available. Wi-Fi, graphics and the required smartphone hardware have itemized runtime evidence, including telephony with SIMs. |
-| G3 — Stability | Repeatable boots, screen-off connectivity, Doze, reconnection, memory and storage behavior, charging and thermal observations. Run 24-hour and then 72-hour observation where required for sustained service. |
+| G3 — Stability | Repeatable boots, screen-off connectivity, Doze, reconnection, memory and storage behavior, charging and thermal observations. Assess stability during normal use and preserve observed uptime and failures. Publication has no mandatory 24–72-hour waiting period; functional and security checks still apply. Historical test records remain in the development chronology. |
 | G4 — Light server | Linux runtime isolation, cgroup limits, IPv4/IPv6 networking, service lifecycle, administrative access and recovery after restart are demonstrated on the reference platform. |
 | G5 — Optional features | Each optional runtime, Docker, charging controller, AutoBoot or additional integration passes its own prerequisites and functional tests. Record failures per feature. |
 
 Wi-Fi belongs to G2 for function, G3 for sustained connectivity and G4 for server traffic. Any added radio mode requires its own functional and RF assessment. These gates do not assign certification or test results to the current implementation.
 
 The platform evidence for the v0.2.0 baseline is recorded in the [hardware and Google Apps validation record](../v0.2.0-hardware-gapps.md). The [technical context](../../CONTEXTO_PROJETO.md) records the reference device and recovery constraints.
+
+## Related plans and chronology
+
+[Galaxy Security Core](../security-core/README.md) owns the planned security integration and S0–S7 stages; [Galaxy Trust Protocol](../trust-protocol/README.md) defines the planned manifest and compatibility trust model. These plans add no deployed daemon, key infrastructure or protocol. The [development chronology](../development-history/README.md) preserves earlier decisions and test history.
