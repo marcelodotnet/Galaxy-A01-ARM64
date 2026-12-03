@@ -2,6 +2,7 @@
 
 - **Data de referência** — diagnóstico histórico em 27/11/2026; reinstalação e validação em 01/12/2026.
 - **Estado** — v0.2.0 funcional com homologação parcial no Galaxy A01 de referência. O crDroid 10.13 ARM64 usa kernel stock e integra NikGapps Core. O primeiro boot ARM64 da v0.1.0 ocorreu em 01/12/2026. Os artefatos funcionais e registros detalhados ficam em armazenamento privado.
+- **Snapshot público** — v0.3.0-r3c (03/12/2026), DS Full validado offline, experimental e sem uso no aparelho. A r3d está em desenvolvimento e a v0.3.0 final depende de homologação funcional.
 - **Finalidade** — contexto técnico público e sanitizado para desenvolvimento incremental.
 - **Escopo** — Samsung Galaxy A01 SM-A015M/DS, smartphone + minicomputador Linux + microservidor.
 
@@ -13,7 +14,9 @@ O projeto pretende reaproveitar um Galaxy A01 brasileiro de 32 GB e 2 GB de RAM,
 
 O Android original é de 32 bits, embora o processador e o kernel sejam de 64 bits. Uma GSI ARM64 não é substituição direta para o ambiente stock: precisamos de um vendor e de uma cadeia de inicialização compatíveis. O kernel stock também não possui recursos essenciais para o Droidspaces, como PID namespaces. A estratégia é estudar o vendor original e uma base ARM64 comunitária, reconstruir a imagem lógica `super` quando possível e desenvolver um kernel compatível com o modelo exato.
 
-**Ponto de retomada.** A v0.1.0 reiniciava por kernel panic a cada ~21 minutos porque a compactação de apps do Android 14 recorre a `/proc/<pid>/reclaim` no kernel 4.9. Na v0.2.0, a mitigação temporária `activity_manager/use_compaction=false` permaneceu ativa após a instalação. A gravação exclusiva da `super` passou pelo readback integral e pela comparação das partições protegidas antes do reboot. Login Google, Play Store, FBE com CE desbloqueado, Wi-Fi em 2,4 GHz, Adreno 505 e SELinux Enforcing foram observados. A Play Store informa aparelho não certificado. Telefonia com SIMs, homologação de FRP e estabilidade por 24 horas seguem em aberto. Consulte os registros da [v0.1.0](docs/arm64-bring-up-v0.1.0.md) e da [v0.2.0](docs/v0.2.0-hardware-gapps.md).
+**Ponto de retomada.** A v0.1.0 reiniciava por kernel panic a cada ~21 minutos porque a compactação de apps do Android 14 recorre a `/proc/<pid>/reclaim` no kernel 4.9. Na v0.2.0, a mitigação temporária `activity_manager/use_compaction=false` permaneceu ativa após a instalação. A gravação exclusiva da `super` passou pelo readback integral e pela comparação das partições protegidas antes do reboot. Login Google, Play Store, FBE com CE desbloqueado, Wi-Fi em 2,4 GHz, Adreno 505 e SELinux Enforcing foram observados. A Play Store informa aparelho não certificado. Telefonia com SIMs, homologação de FRP e estabilidade em uso seguem em aberto. Consulte os registros da [v0.1.0](docs/arm64-bring-up-v0.1.0.md) e da [v0.2.0](docs/v0.2.0-hardware-gapps.md).
+
+**Trilha do kernel.** O [histórico técnico](docs/development-history/README.md) cobre a correção do reclaim, a preservação da ABI dos módulos assinados e os limites de RF/SAR, cgroups e root. A r3c altera apenas o boot no plano de implantação, preservando a super da v0.2.0. Continuam pendentes a prova de transporte real, o teste de boot e a homologação no aparelho. A compactação permanece desativada. O acompanhamento em uso continua sem um prazo mínimo fixo para publicação.
 
 ## 2. Requisitos e decisões
 
@@ -410,7 +413,7 @@ O operador prefere Nano no Linux e scripts PowerShell com saída ASCII detalhada
 
 ## 10. Versionamento e colaboração
 
-O repositório oficial é [marcelodotnet/Galaxy-A01-ARM64](https://github.com/marcelodotnet/Galaxy-A01-ARM64), público, com `main` como branch principal. A engenharia offline da v0.1.0 parte da fundação publicada como `v0.0.1`.
+O repositório oficial é [marcelodotnet/Galaxy-A01-ARM64](https://github.com/marcelodotnet/Galaxy-A01-ARM64), público, com `main` como branch principal. A engenharia offline da v0.1.0 partiu da fundação publicada como `v0.0.1`.
 
 - Trabalhar em mudanças focadas e manter `main` revisada. Usar branches por objetivo como `feat/stock-image-inspection`, `feat/arm64-vendor-analysis` e `docs/decisions`.
 - Aplicar Conventional Commits e Semantic Versioning conforme [CONTRIBUTING.md](CONTRIBUTING.md). A configuração de CI verifica os títulos de pull requests e a consistência das tags com a versão e o changelog.
@@ -418,13 +421,13 @@ O repositório oficial é [marcelodotnet/Galaxy-A01-ARM64](https://github.com/ma
 - Revisar o diff, o índice e os commits candidatos antes de publicar. A [política de segurança](SECURITY.md) rege a divulgação e o tratamento de informações privadas.
 - Separar produção de artefatos e aplicação no aparelho. Mudanças de risco exigem verificação prévia, confirmação específica e simulação quando viável.
 
-`VERSION` identifica a v0.2.0. O [changelog](CHANGELOG.md) registra os marcos versionados e suas datas. A [licença MIT](LICENSE) cobre o material original. A [política de licenciamento](LICENSING.md) explica a preservação das licenças upstream e as restrições de redistribuição.
+`VERSION` identifica o snapshot público 0.3.0-r3c. O [changelog](CHANGELOG.md) registra os marcos versionados e suas datas. A [licença MIT](LICENSE) cobre o material original. A [política de licenciamento](LICENSING.md) explica a preservação das licenças upstream e as restrições de redistribuição.
 
 ## 11. Ordem de retomada
 
 ### Próxima etapa — hardware e estabilidade
 
-A v0.2.0 completou o boot e confirmou as funções descritas no [registro de validação](docs/v0.2.0-hardware-gapps.md). Em futuras rodadas autorizadas, medir estabilidade por 24 horas, chamadas e dados por SIM e os itens físicos ainda em aberto. Preservar a mitigação temporária do kernel enquanto ela for necessária. Tratar avisos de GPU, FBE, FRP e certificação como diagnósticos separados das funções já observadas.
+A v0.2.0 completou o boot e confirmou as funções descritas no [registro de validação](docs/v0.2.0-hardware-gapps.md). Em futuras rodadas autorizadas, observar estabilidade no uso normal e verificar chamadas, dados por SIM e os demais itens físicos em aberto. Preservar a mitigação temporária do kernel enquanto ela for necessária. Tratar avisos de GPU, FBE, FRP e certificação como diagnósticos separados das funções já observadas.
 
 ### Antes de qualquer trabalho que altere o aparelho
 

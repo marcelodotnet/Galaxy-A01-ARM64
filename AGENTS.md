@@ -6,6 +6,8 @@ Desenvolver um smartphone Android ARM64 com interface visual completa, Play Stor
 
 Estado histórico observado no aparelho: firmware stock `A015MUBS5CWI3`, Binary 5, kernel ARM64 4.9.227, Android stock ARM32, bootloader desbloqueado e TWRP 3.7.0_12-smiley. Root foi verificado no recovery. As 11 imagens de backup migradas foram conferidas no PC. A v0.2.0 executa crDroid 10.13 ARM64 com vendor adaptado, kernel stock e integração NikGapps Core. Consulte o [registro de validação parcial](docs/v0.2.0-hardware-gapps.md) ao tratar de hardware, segurança ou estabilidade. Kernel para contêineres e cargas Linux ainda exigem homologação. Reconfirme o estado do aparelho quando houver trabalho aprovado que exija interação.
 
+O snapshot público v0.3.0-r3c registra a fonte DS Full congelada, o instalador exclusivo de boot e as evidências offline em [docs/development-history](docs/development-history/README.md). O aparelho de referência permanece na v0.2.0. Não incorpore material de árvores paralelas sem autorização e inspeção da revisão. Use a [documentação canônica do kernel](docs/kernel/README.md) para build e a [referência de implantação](docs/deployment/README.md) para avaliar preservação e recuperação.
+
 ## Prioridades de engenharia
 
 - Trabalhar incrementalmente: baseline stock, donor ARM64, vendor/layout, boot Android, hardware, GApps, kernel, Droidspaces, Alpine, desktop, energia, segurança.
@@ -13,6 +15,7 @@ Estado histórico observado no aparelho: firmware stock `A015MUBS5CWI3`, Binary 
 - Preservar funções de smartphone e SELinux Enforcing. Não desativar mecanismos de segurança/energia indiscriminadamente para fazer uma build funcionar.
 - Maximizar espaço em `/data`; evitar mudar GPT física se as imagens lógicas couberem. Não assumir necessidade de super de 5 ou 7 GB sem medições reais.
 - Wi-Fi é obrigatório para homologar a plataforma de referência. O [Galaxy Server Manager](docs/server-manager/README.md) terá versão independente da ROM e deve detectar capacidades por meio de adaptadores para ROM, kernel e provedor de root. Registre resultados por combinação nos gates G0–G5.
+- [Galaxy Security Core](docs/security-core/README.md) e [Galaxy Trust Protocol](docs/trust-protocol/README.md) são trilhas planejadas. Acompanhe estabilidade em uso e preserve as verificações funcionais e de segurança dos gates.
 - Docker e aceleração gráfica de desktop são condicionais. Alpine AArch64/OpenRC e desktop XFCE/LXQt sob demanda são escolhas iniciais, a medir. Kernel 4.9 limita recursos modernos.
 
 ## Ambiente, caminhos e estilo

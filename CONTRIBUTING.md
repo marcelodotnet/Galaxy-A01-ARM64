@@ -11,7 +11,7 @@ python3 scripts/check_repository.py
 python3 -B -m unittest discover -s tests -v
 ```
 
-The repository check examines tracked paths and Git-visible untracked files, rejects tracked paths covered by repository ignore rules, and verifies UTF-8 text and release metadata. The tests use temporary synthetic files and require no phone, images, or third-party Python packages.
+The repository check examines tracked paths and Git-visible untracked files, rejects tracked paths covered by repository ignore rules, and verifies release metadata, project UTF-8 text, kernel source, internal symlinks and hash-pinned upstream exceptions. The tests use temporary synthetic files and require no phone, images, or third-party Python packages.
 
 ## Commit and pull request messages
 
@@ -27,7 +27,7 @@ python3 scripts/check_repository.py --commit-header 'docs(repo): clarify reporti
 
 [Semantic Versioning 2.0.0](https://semver.org/) applies to the project's public interfaces and documented behavior. During initial development (`0.y.z`), interfaces can change. Use patch increments for compatible corrections and minor increments for new capabilities or breaking changes in the `0.y.z` series. Document breaking changes in the changelog. After `1.0.0`, breaking changes require a major increment.
 
-Keep the planned `MAJOR.MINOR.PATCH` value in [VERSION](VERSION). The project currently uses numeric versions only. Before an approved publication, move its changes from `Unreleased` to a dated `## [MAJOR.MINOR.PATCH] - YYYY-MM-DD` heading. After CI succeeds on `main`, create an annotated `vMAJOR.MINOR.PATCH` tag for that commit. The tag must match `VERSION` and the dated entry. Verify the tag workflow after pushing the tag.
+Record the planned or published `MAJOR.MINOR.PATCH` value in [VERSION](VERSION). Development snapshots may use a SemVer suffix such as 0.3.0-r3c. Before an approved publication, move its changes from `Unreleased` to a dated `## [MAJOR.MINOR.PATCH] - YYYY-MM-DD` heading. For a separately approved tagged release, after CI succeeds on `main`, create an annotated `vMAJOR.MINOR.PATCH` tag for that commit. The tag must match `VERSION` and the dated entry. Verify the tag workflow after pushing the tag.
 
 ## Public content review
 

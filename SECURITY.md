@@ -2,7 +2,7 @@
 
 ## Scope
 
-The v0.0.1 foundation covers repository documentation, validation scripts, and GitHub Actions. The project currently provides no supported device builds. Report vulnerabilities in upstream Android, kernels, recoveries, or tools to their respective maintainers.
+This project maintains an experimental ARM64 bring-up for the Galaxy A01. The v0.3.0-r3c source snapshot has offline evidence and remains unqualified for production. The [findings register](docs/development-history/04-findings-and-limitations.md) records the remaining BakaSU administrative-authority and policy error-path findings. The device reference has an unlocked bootloader, incomplete AVB enforcement and a legacy kernel. SELinux Enforcing is an independent protection and does not demonstrate least privilege for root administration. Report vulnerabilities in upstream Android, kernels, recoveries, or tools to their respective maintainers.
 
 ## Private reporting
 
