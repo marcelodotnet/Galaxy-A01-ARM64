@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Disable the Play services operating-system update components on this GSI.
+     Android 14 SystemConfig reads <component-override> from /product/etc/sysconfig and
+     prefixes class names that start with "." with the package name.
+     Only OS-update components are listed: Play Store app updates, Play services module
+     downloads and the Play Store itself stay untouched. -->
+<config>
+    <component-override package="com.google.android.gms">
+        <component class=".update.SystemUpdateService" enabled="false" />
+        <component class=".update.SystemUpdateGcmTaskService" enabled="false" />
+        <component class=".update.SystemUpdatePersistentListenerService" enabled="false" />
+        <component class=".update.SystemUpdateActivity" enabled="false" />
+        <component class=".update.SystemUpdateV2Activity" enabled="false" />
+        <component class=".update.phone.PopupDialog" enabled="false" />
+        <component class=".update.UpdateFromSdCardService" enabled="false" />
+        <component class=".update.UpdateFromSdCardActivity" enabled="false" />
+    </component-override>
+</config>

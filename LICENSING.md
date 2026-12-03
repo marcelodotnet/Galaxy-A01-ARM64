@@ -6,7 +6,7 @@ The [MIT License](LICENSE) applies to the project's original code, scripts, test
 
 ## Upstream and third-party material
 
-Upstream projects retain their own licenses and copyright notices. A link, tool invocation, or workflow reference leaves the referenced project's terms in place. This release references upstream projects and uses external tools without bundling their source or binaries.
+Upstream projects retain their own licenses and copyright notices. A link, tool invocation, or workflow reference leaves the referenced project's terms in place. The repository references upstream projects and uses external tools without bundling their source or binaries. The v0.2.0 builders use a local crDroid-derived image and the [NikGapps archive identified in the manifest](patches/a01q-gapps-core-v0.2.0.json). The manifest records the input source, file paths and SHA-256 digests for local verification. The archive, extracted APKs, upstream allowlists and generated images remain local. The overlay and sysconfig source checked into this repository are project-authored material.
 
 Before adding third-party material, verify redistribution rights for the exact files and revision. Record the source URL, revision, affected paths, and license identifier where available. Preserve the applicable license text, copyright and attribution notices, and any required notices about modifications. Meet source-distribution obligations where applicable. For patches against upstream code, review the terms of the affected files and preserve applicable notices in any copied portions.
 

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Static framework overlay for the Google Play candidate. It replaces the NikGapps GmsCoreOverlay
+     with only Android 14 resources that this GSI defines. See docs/v0.2.0-hardware-gapps.md. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="a01q.arm64.overlay.gmsconfig"
+    android:versionCode="1"
+    android:versionName="0.2.0">
+    <application android:hasCode="false" />
+    <overlay
+        android:targetPackage="android"
+        android:isStatic="true"
+        android:priority="100" />
+</manifest>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every name below exists in framework-res.apk of the v0.1.0 GSI (Android 14, SDK 34).
+     tests/test_gapps_v020.py keeps this list in sync with the patch manifest. -->
+<resources>
+    <!-- Package visibility: the GSI default lists only Settings and SettingsProvider. -->
+    <string-array name="config_forceQueryablePackages" translatable="false">
+        <item>com.android.settings</item>
+        <item>com.android.providers.settings</item>
+        <item>com.android.vending</item>
+        <item>com.google.android.gms</item>
+    </string-array>
+
+    <!-- Play Store and Play services may provide app-integrity rules; the GSI default is empty. -->
+    <string-array name="config_integrityRuleProviderPackages" translatable="false">
+        <item>com.android.vending</item>
+        <item>com.google.android.gms</item>
+    </string-array>
+
+    <!-- Lets the Play Store use accounts shared with restricted profiles. -->
+    <string name="config_appsAuthorizedForSharedAccounts" translatable="false">;com.android.vending;com.android.settings;</string>
+
+    <!-- Activity recognition for apps comes from Play services; the GSI default is empty. -->
+    <string name="config_systemActivityRecognizer" translatable="false">com.google.android.gms</string>
+
+    <!-- The donor vendor overlay names Play services as the factory-reset-protection client.
+         Google Play does not need it and no Google setup wizard is installed, so keep the
+         persistent partition unauthorized for apps, as in v0.1.0 without Play services. -->
+    <string name="config_persistentDataPackageName" translatable="false"></string>
+</resources>

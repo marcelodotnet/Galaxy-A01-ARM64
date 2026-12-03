@@ -1,0 +1,218 @@
+{
+  "device": "SM-A015M/DS",
+  "base": {
+    "name": "v0.1.0-kgsl-pfp-stock",
+    "super_raw_sha256": "3c1baaf36c1840c2604cd018b4dbddab60b3edb6c40cf0bc2274d1328c30946f",
+    "system_ext4_with_avb_sha256": "f0a46239181824e314bbcb19dbd5136e59b46a584d460c8e1d0182573054382d"
+  },
+  "source": {
+    "package": "NikGapps core arm64 Android 14",
+    "file": "NikGapps-core-arm64-14-20260204-signed.zip",
+    "url": "https://sourceforge.net/projects/nikgapps/files/Releases/Android-14/04-Feb-2026/NikGapps-core-arm64-14-20260204-signed.zip/download",
+    "bytes": 125456701,
+    "sha256": "f9f950284c452e2d9aab76ce79ce842a97c96c3099205d13afd02402da970ba8",
+    "installer_scripts_executed": false
+  },
+  "install_root": "/system/product (mounted as /product by the GSI)",
+  "file_metadata": {
+    "uid": 0,
+    "gid": 0,
+    "file_mode": "0644",
+    "dir_mode": "0755",
+    "selinux": "u:object_r:system_file:s0",
+    "timestamps_utc": "2026-02-04T22:41:00Z"
+  },
+  "new_directories": [
+    "/system/product/app/GoogleCalendarSyncAdapter",
+    "/system/product/app/GoogleContactsSyncAdapter",
+    "/system/product/priv-app/GoogleServicesFramework",
+    "/system/product/priv-app/Phonesky",
+    "/system/product/priv-app/PrebuiltGmsCore",
+    "/system/product/priv-app/PrebuiltGmsCore/app_chimera",
+    "/system/product/priv-app/PrebuiltGmsCore/m",
+    "/system/product/priv-app/PrebuiltGmsCore/app_chimera/m",
+    "/system/product/priv-app/PrebuiltGmsCore/m/independent"
+  ],
+  "files": [
+    {
+      "dest": "/system/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCoreSc.apk",
+      "source": "AppSet/Core/GmsCore.zip!___priv-app___PrebuiltGmsCore/PrebuiltGmsCoreSc.apk",
+      "bytes": 146571162,
+      "sha256": "b136e57b0d15b1d8edb69948d513cfa03d2b70f60666871dc37503e050a58923"
+    },
+    {
+      "dest": "/system/product/priv-app/PrebuiltGmsCore/app_chimera/m/PrebuiltGmsCoreSc_AdsDynamite.apk",
+      "source": "AppSet/Core/GmsCore.zip!___priv-app___PrebuiltGmsCore___app_chimera___m/PrebuiltGmsCoreSc_AdsDynamite.apk",
+      "bytes": 3860392,
+      "sha256": "a5b83853de79c757abb382fe4a0d8f67c7495c9021dd15e45fe9db094d8c5b2d"
+    },
+    {
+      "dest": "/system/product/priv-app/PrebuiltGmsCore/app_chimera/m/PrebuiltGmsCoreSc_CronetDynamite.apk",
+      "source": "AppSet/Core/GmsCore.zip!___priv-app___PrebuiltGmsCore___app_chimera___m/PrebuiltGmsCoreSc_CronetDynamite.apk",
+      "bytes": 8358647,
+      "sha256": "b5f03519f68a48b0024c1ab0ecd9ff6bc2b264288aa4a0fccb59ce283a456fb7"
+    },
+    {
+      "dest": "/system/product/priv-app/PrebuiltGmsCore/app_chimera/m/PrebuiltGmsCoreSc_DynamiteLoader.apk",
+      "source": "AppSet/Core/GmsCore.zip!___priv-app___PrebuiltGmsCore___app_chimera___m/PrebuiltGmsCoreSc_DynamiteLoader.apk",
+      "bytes": 193631,
+      "sha256": "eae600cd9767f2952cf1041f8b673401021b351acd6952ad1e7197048b5db224"
+    },
+    {
+      "dest": "/system/product/priv-app/PrebuiltGmsCore/app_chimera/m/PrebuiltGmsCoreSc_DynamiteModulesA.apk",
+      "source": "AppSet/Core/GmsCore.zip!___priv-app___PrebuiltGmsCore___app_chimera___m/PrebuiltGmsCoreSc_DynamiteModulesA.apk",
+      "bytes": 912190,
+      "sha256": "f558eb187bb6ed8327d8bd852ac29ff335330f93a08736f4eaa39f438ec85871"
+    },
+    {
+      "dest": "/system/product/priv-app/PrebuiltGmsCore/app_chimera/m/PrebuiltGmsCoreSc_DynamiteModulesC.apk",
+      "source": "AppSet/Core/GmsCore.zip!___priv-app___PrebuiltGmsCore___app_chimera___m/PrebuiltGmsCoreSc_DynamiteModulesC.apk",
+      "bytes": 2392752,
+      "sha256": "5026295d25286751b8c706228f27f350131b4c3e72d57ecf3dddd560e6a25293"
+    },
+    {
+      "dest": "/system/product/priv-app/PrebuiltGmsCore/app_chimera/m/PrebuiltGmsCoreSc_GoogleCertificates.apk",
+      "source": "AppSet/Core/GmsCore.zip!___priv-app___PrebuiltGmsCore___app_chimera___m/PrebuiltGmsCoreSc_GoogleCertificates.apk",
+      "bytes": 263199,
+      "sha256": "0c62f6e858a596305b4255cccd49c3c3387cd5fbb4d82a2f4f94b2a677fe9464"
+    },
+    {
+      "dest": "/system/product/priv-app/PrebuiltGmsCore/app_chimera/m/PrebuiltGmsCoreSc_MapsDynamite.apk",
+      "source": "AppSet/Core/GmsCore.zip!___priv-app___PrebuiltGmsCore___app_chimera___m/PrebuiltGmsCoreSc_MapsDynamite.apk",
+      "bytes": 2242233,
+      "sha256": "32d2a63ea627c14cec5528c7075bf3aba98ae25726bcee3d818036b23111276c"
+    },
+    {
+      "dest": "/system/product/priv-app/PrebuiltGmsCore/app_chimera/m/PrebuiltGmsCoreSc_MeasurementDynamite.apk",
+      "source": "AppSet/Core/GmsCore.zip!___priv-app___PrebuiltGmsCore___app_chimera___m/PrebuiltGmsCoreSc_MeasurementDynamite.apk",
+      "bytes": 550154,
+      "sha256": "02168afa9c4062d45dc97a257678dbdebeb4a77dba55fe4424e4a4d272c2bd97"
+    },
+    {
+      "dest": "/system/product/priv-app/PrebuiltGmsCore/m/independent/AndroidPlatformServices.apk",
+      "source": "AppSet/Core/GmsCore.zip!___priv-app___PrebuiltGmsCore___m___independent/AndroidPlatformServices.apk",
+      "bytes": 13841872,
+      "sha256": "e41c84c7981babf0338b61b4dcf406c9e274318f5ddda5b78f73fb0f4fe41f2e"
+    },
+    {
+      "dest": "/system/product/etc/permissions/com.google.android.gms.xml",
+      "source": "AppSet/Core/GmsCore.zip!___etc___permissions/com.google.android.gms.xml",
+      "bytes": 24716,
+      "sha256": "144c11b49e7e3f2d1247eb2d03fb891e02d216dcf4c0165617ea687828cbed0f"
+    },
+    {
+      "dest": "/system/product/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk",
+      "source": "AppSet/Core/GoogleServicesFramework.zip!___priv-app___GoogleServicesFramework/GoogleServicesFramework.apk",
+      "bytes": 5290870,
+      "sha256": "d1df6f6892b371ab22eabceffa48d2782188a1f016c974dac3f22497cc80593a"
+    },
+    {
+      "dest": "/system/product/etc/permissions/com.google.android.gsf.xml",
+      "source": "AppSet/Core/GoogleServicesFramework.zip!___etc___permissions/com.google.android.gsf.xml",
+      "bytes": 8805,
+      "sha256": "f34cd98bffee9328f9ed3052daed8c7ea83efcbcc2bda8bba9483c085e32fb0f"
+    },
+    {
+      "dest": "/system/product/priv-app/Phonesky/Phonesky.apk",
+      "source": "AppSet/Core/GooglePlayStore.zip!___priv-app___Phonesky/Phonesky.apk",
+      "bytes": 75130440,
+      "sha256": "db6386f21f2ca0d182348a3cec6f10c0a935e27389cfc6d0ea5f4075140bd05a"
+    },
+    {
+      "dest": "/system/product/etc/permissions/com.android.vending.xml",
+      "source": "AppSet/Core/GooglePlayStore.zip!___etc___permissions/com.android.vending.xml",
+      "bytes": 9415,
+      "sha256": "27ec24a87d92f22ef9f7f5d17ae45e4d3eb0a2123b8aab244bfe7e5f413acd9f"
+    },
+    {
+      "dest": "/system/product/app/GoogleContactsSyncAdapter/GoogleContactsSyncAdapter.apk",
+      "source": "AppSet/Core/GoogleContactsSyncAdapter.zip!___app___GoogleContactsSyncAdapter/GoogleContactsSyncAdapter.apk",
+      "bytes": 1571497,
+      "sha256": "b680052da895d9a198b856162148de78bc5ad550e46d92239ee9c9308c86ee04"
+    },
+    {
+      "dest": "/system/product/app/GoogleCalendarSyncAdapter/GoogleCalendarSyncAdapter.apk",
+      "source": "AppSet/Core/GoogleCalendarSyncAdapter.zip!___app___GoogleCalendarSyncAdapter/GoogleCalendarSyncAdapter.apk",
+      "bytes": 2484539,
+      "sha256": "044cc57bce2f6ae3930c28fd784ae12a1781ff09d204db50e775093ecef12661"
+    },
+    {
+      "dest": "/system/product/overlay/A01GmsConfigOverlay.apk",
+      "source": "local:overlay-apk",
+      "bytes": 8339,
+      "sha256": "88474edaf6b6bc38d3225917110e47d7df30bb55967e6f573d1e3a7d254b451d"
+    },
+    {
+      "dest": "/system/product/etc/sysconfig/a01q-gms-system-update.xml",
+      "source": "repo:config/gapps/a01q-gms-system-update.xml",
+      "bytes": 1155,
+      "sha256": "9ad4d3fa2084c605bc17fc05282dd32237ce26ce9f58346d2defc880d856a742"
+    }
+  ],
+  "excluded_from_package": {
+    "ExtraFiles sysconfig (google.xml, google_build.xml, nexus.xml, pixel_experience_*, quick_tap, adaptivecharging, dreamliner, nga, contextual_search, d2d_cable_migration, GoogleCamera_6gb_or_more_ram)": "The GSI already ships its own google.xml/google_build.xml/nexus.xml and hidden-API allowlist; the remaining files declare Pixel-only features. Not overwritten or added.",
+    "ExtraFiles NikGapps-privapp-permissions-google*.xml": "The three per-package allowlists cover every platform-privileged permission requested by GmsCore, GSF and Play Store; the extra files also target system apps outside /product.",
+    "ExtraFiles default-permissions, staged-installer and install-constraints allowlists": "Default grants target packages that are not installed; the staged-installer and install-constraints entries enable Google mainline APEX installs, which this AOSP-signed APEX set cannot accept.",
+    "ExtraFiles framework jars, libjni_latinimegoogle, libgdx, music_detector firmware, fs-verity certificates": "Used by optional Google apps or features not installed; kernel 4.9 has no fs-verity.",
+    "GmsCore m/optional (MlkitBarcodeUIPrebuilt, VisionBarcodePrebuilt)": "Optional modules; GMS can obtain them on demand.",
+    "GmsCore ___overlay/GmsCoreOverlay.apk (NikGapps)": "Replaced by overlays/A01GmsConfigOverlay. 12 of its 46 resources do not exist in this Android 14 framework (config_globallyDisabledComponents, config_accessibility_allowed_install_source, vvm3_enabled, def_backup_transport and 8 newer-platform names). It also named Play services as the factory-reset-protection client and changed defaults (autofill, wallet, nearby, supervision, DND, cloud search) that Google Play does not need."
+  },
+  "result": {
+    "vendor_product_odm_unchanged": true,
+    "system_partition_bytes": {
+      "before": 2984247296,
+      "after": 3250585600,
+      "growth": 266338304
+    },
+    "system_ext4_with_avb_sha256": "0d5b8914ff829960fcb8bf172b521a5b158811a0bd0cebc2b42537c201fc4d8b",
+    "super_raw_sha256": "b8a15295e1105a8c44e79c9af1e9d3f90a937621f4887239010a450e7711af09",
+    "super_sparse_sha256": "f6d830ca79bacc3640d0b53135e3fff694b4ef507c054bbbe648a40768766451",
+    "group_headroom_bytes": 50438144,
+    "lp_partition_bytes": {
+      "system": 3250585600,
+      "vendor": 622346240,
+      "product": 9682944,
+      "odm": 12738560
+    }
+  },
+  "reproducibility": "E2FSPROGS_FAKE_TIME is fixed to the file timestamp; two independent builds produced identical system, super.raw and super.img; the overlay build is also deterministic.",
+  "overlay": {
+    "source": "overlays/A01GmsConfigOverlay",
+    "build_script": "scripts/build_gms_overlay.py",
+    "package": "a01q.arm64.overlay.gmsconfig",
+    "signer": "private local key (not in Git)",
+    "signer_cert_sha256": "cefb54ef4f32514f98bc52af501ffb1d2aecdd971eae9d17b41a482e9ec63771",
+    "framework_res_sha256": "9e219246b24773c43128c3f8431ef74560ed0279b8977b2505a450bd49b0565d",
+    "resources_verified_in_framework": [
+      "array/config_forceQueryablePackages",
+      "array/config_integrityRuleProviderPackages",
+      "string/config_appsAuthorizedForSharedAccounts",
+      "string/config_systemActivityRecognizer",
+      "string/config_persistentDataPackageName"
+    ],
+    "nikgapps_resources_absent_from_framework": [
+      "array/config_accessibility_allowed_install_source",
+      "array/config_globallyDisabledComponents",
+      "bool/vvm3_enabled",
+      "string/config_help_url_action_disabled_by_advanced_protection",
+      "string/config_intrusionDetectionEventTransport",
+      "string/config_remoteCopyPackage",
+      "string/config_systemDependencyInstaller",
+      "string/def_backup_transport",
+      "string/identity_check_settings_action",
+      "string/identity_check_settings_package_name",
+      "string/metadata_sync_pacakge",
+      "string/platform_number_verification_package"
+    ],
+    "effective_before_v0_2_0": {
+      "string/config_persistentDataPackageName": "com.google.android.gms (donor vendor overlay framework-res__auto_generated_rro_vendor)",
+      "array/config_locationProviderPackageNames": "com.google.android.gms, com.android.location.fused, org.microg.nlp (GSI product overlay; unchanged)",
+      "bool/config_enableAutoPowerModes": "true (unchanged)"
+    }
+  },
+  "gms_system_update_components": {
+    "mechanism": "SystemConfig <component-override> in /product/etc/sysconfig (Android 14 reads it from every partition)",
+    "file": "config/gapps/a01q-gms-system-update.xml",
+    "play_store_untouched": true
+  }
+}
