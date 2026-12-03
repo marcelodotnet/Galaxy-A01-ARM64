@@ -2,6 +2,8 @@
 
 import argparse
 from datetime import date
+from hashlib import sha256
+import json
 from pathlib import Path
 import re
 import stat
@@ -9,7 +11,9 @@ import subprocess
 
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = re.compile(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}")
+VERSION_NUMBER = r"(?:0|[1-9][0-9]*)"
+PRERELEASE_ID = rf"(?:{VERSION_NUMBER}|[0-9]*[a-zA-Z-][a-zA-Z0-9-]*)"
+VERSION = re.compile(rf"{VERSION_NUMBER}(?:\.{VERSION_NUMBER}){{2}}(?:-{PRERELEASE_ID}(?:\.{PRERELEASE_ID})*)?")
 COMMIT_HEADER = re.compile(
     r"(?:build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)"
     r"(?:\([a-z0-9][a-z0-9./_-]*\))?!?: \S.*"
@@ -26,7 +30,7 @@ def check_version(root, tag=None):
     version_file = (root / "VERSION").read_text(encoding="utf-8")
     version = version_file.removesuffix("\n")
     if not VERSION.fullmatch(version):
-        return ["VERSION must contain a numeric MAJOR.MINOR.PATCH without leading zeros."]
+        return ["VERSION must contain MAJOR.MINOR.PATCH with an optional SemVer snapshot suffix."]
 
     changelog = (root / "CHANGELOG.md").read_text(encoding="utf-8")
     planned_entries = 0
@@ -66,16 +70,53 @@ def git_paths(root, *args):
     return [Path(name.decode("utf-8")) for name in output.split(b"\0") if name]
 
 
+def check_kernel_path(path, relative, kernel, exceptions, excluded):
+    """Allow regular source and internal symlinks, and pin reviewed upstream exceptions."""
+    name = relative.relative_to("kernel").as_posix()
+    if name in excluded or not path.resolve(strict=True).is_relative_to(kernel):
+        return False
+    if path.is_symlink():
+        return not path.readlink().is_absolute()
+    if not stat.S_ISREG(path.lstat().st_mode):
+        return False
+    contents = path.read_bytes()
+    if name in exceptions:
+        return sha256(contents).hexdigest() == exceptions[name]
+    if contents.startswith((b"\x7fELF", b"PK\x03\x04", b"!<arch>\n", b"MZ")):
+        return False
+    try:
+        text = contents.decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    return all(ord(value) >= 32 or value in "\t\r\n\v\f" for value in text)
+
+
 def check_files(root):
-    """Reject ignored tracked paths and files outside the text-only foundation."""
+    """Reject ignored tracked paths and unreviewed source, assets or binary data."""
     ignored = git_paths(root, "--cached", "--ignored", "--exclude-per-directory=.gitignore")
     if ignored:
         return [f"{len(ignored)} tracked path(s) match repository ignore rules."]
 
+    kernel = root / "kernel"
+    exceptions = {}
+    excluded = set()
+    if kernel.is_dir():
+        profile = root / "profiles/a01q"
+        classes = json.loads((profile / "upstream-text-and-assets.json").read_text(encoding="utf-8"))
+        for paths in classes.values():
+            exceptions.update(paths)
+        excluded = {
+            entry["path"] for entry in json.loads((profile / "local-inputs.json").read_text(encoding="utf-8"))
+        }
+    invalid_kernel = []
     non_text = 0
     for relative in git_paths(root, "--cached", "--others", "--exclude-standard"):
         path = root / relative
         try:
+            if relative.parts[0] == "kernel":
+                if not check_kernel_path(path, relative, kernel, exceptions, excluded):
+                    invalid_kernel.append(relative)
+                continue
             if not path.resolve().is_relative_to(root) or not stat.S_ISREG(path.lstat().st_mode):
                 non_text += 1
                 continue
@@ -83,7 +124,14 @@ def check_files(root):
             if any(ord(char) < 32 and char not in "\t\n" for char in contents):
                 non_text += 1
         except (OSError, UnicodeError, RuntimeError):
-            non_text += 1
+            if relative.parts[0] == "kernel":
+                invalid_kernel.append(relative)
+            else:
+                non_text += 1
+
+    if invalid_kernel:
+        examples = ", ".join(str(path) for path in invalid_kernel[:12])
+        return [f"{len(invalid_kernel)} unreviewed or invalid kernel path(s): {examples}"]
 
     if non_text:
         return [f"{non_text} path(s) are missing, unreadable, or not regular UTF-8 text."]

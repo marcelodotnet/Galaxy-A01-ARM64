@@ -1,0 +1,2012 @@
+[
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/ILI7807G_LongH_INX639_QL1871_Test0x00000100_20191002.ili",
+    "sha256": "07a8bf688390424a617cbc0e2cc4a3a99543f936e5e2123c9b96dbb626ed48d5",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_INX_639_LongH_V0xCD.0x04.0x00_AP_0x04.0x00_MP_20191116.ili",
+    "sha256": "005bb4f675b7c838e738b21322ad3b43bbeada7a0bf648e05c9843189444a373",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_INX_639_LongH_V0xCD.0x04.0x01_AP_0x04.0x00_MP_20191122.ili",
+    "sha256": "80eccb1edbef52ca844beba657046265df139cec8b7301e74bc9ea868304c242",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_INX_639_LongH_V0xCD.0x04.0x02_AP_0x04.0x00_MP_20191126.ili",
+    "sha256": "a0918612cc1808aa47da1075d3473d5f6be23093a48a68889586f3691c6e7e3b",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_INX_639_LongH_V0xCD.0x04.0x03_AP_0x04.0x00_MP_20191129.ili",
+    "sha256": "b193830b82d4c3d63c41d2b32643d469f6b30932ce796d91fd1d87771086b510",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_INX_639_LongH_V0xCD.0x04.0x04_AP_0x04.0x00_MP_20191129.ili",
+    "sha256": "b4c1cd7fedb65e58545c8409bf70794a2679e3cf07197f4950d12d64fde15100",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_INX_639_LongH_V0xCD.ili",
+    "sha256": "8c63532b3bd459c8d1cdfa2313c321751f218c346f4e3ea932174dae910b6b5d",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_INX_639_LongH_V2.0.ili",
+    "sha256": "1aff1ec96948b0fd57284abf7b7ef52b15f6003eb4b8a054b2b3a68ade5167d7",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_INX_639_LongH_V3.1_20191029.ili",
+    "sha256": "32603918642e1a3ed889a69c3e44e8acc422c7097e888282e2c8885521101f20",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TM_639_LongH_V0x2D.0x02.0x00_AP_0x02.0x00_MP_20191130.ili",
+    "sha256": "1e65ae08fcf56c5f8ba12e6032e9e6f5a73ee8008af9ddb2a04092b147038056",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TM_639_LongH_V0x2D.0x03.0x00_AP_0x03.0x00_MP_20191206.ili",
+    "sha256": "5972f74948eaf8041176dab3bfe301baddacf5a8691e92b482e0dbc0ffe6f5ad",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TM_639_LongH_V0x2D.0x03.0x01_AP_0x03.0x00_MP_20191213.ili",
+    "sha256": "c385b2dbae0f786e6ec1f8e515dd0e3a8078a3bb31ad0d1011e9e0ecc2df7092",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TM_639_LongH_V0x2D.0x04.0x00_AP_0x03.0x00_MP_20191230.ili",
+    "sha256": "55eb2e9ee09995b39839038c87b8e2f1a642672f2f2af4cf774cf87dde25d5b5",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TM_639_LongH_V0x2D.0x05.0x00_AP_0x03.0x00_MP_20200106.ili",
+    "sha256": "9e65e4c76caddc59dfce1ac9bfcac339eb6b42e25bd53d3dc11999db72f3c4a1",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TM_639_LongH_V0x2D.0x06.0x00_AP_0x03.0x00_MP_20200115.ili",
+    "sha256": "b61d62d79c90cc8e5a965b62ded7ab120acabea18723389b4658a8ed75408336",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TM_639_LongH_V0x2D.0x07.0x00_AP_0x03.0x00_MP_20200212.ili",
+    "sha256": "1834cd1329da582c3a287c1524c8a8c709c9fef121ec242691cc26611b76a03a",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TM_639_LongH_V0x2D.0x08.0x00_AP_0x03.0x00_MP_20200214.ili",
+    "sha256": "cf3fbb8a5a1e3bef5d0f1a9f1ee78340e755ab05e9dabe7b25e11513a70ee6c9",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TM_639_LongH_V0x2D.0x09.0x00_AP_0x03.0x00_MP_20200324.ili",
+    "sha256": "c350379fe2af57f5f266847fa03917379d73d3ace7664e32be6b24b779bd7a5e",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TM_639_LongH_V0x2D.0x0A.0x00_AP_0x03.0x00_MP_20200408.ili",
+    "sha256": "4c04d389ac73681856151ad07be73c56ee3c0ffb8223fc68e30b0e544b5ac1bb",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TXD-CD_639_LongH_V0xCD.0x10.0x00_AP_0x04.0x00_MP_20200331.ili",
+    "sha256": "19af550066074b85aa0704523e172d2244ecfa84777fb60daba1e4128b4655a0",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TXD-CD_639_LongH_V0xCD.0x12.0x00_AP_0x04.0x00_MP_20200414.ili",
+    "sha256": "8f55f8a439ccaaee7edfbd1fac1b647ba5208e3992330d193e2cd13fd9d3d4fa",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TXD-CD_639_LongH_V0xCD.0x13.0x00_AP_0x05.0x00_MP_20200617.ili",
+    "sha256": "199e648829d5a52bb0b8ec3cd410bd2377e4c783f37d41cd808ce7ea32d6b617",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TXD12_BOE_639_LongH_V0xCD.0x02.0x00_AP_0x01.0x00_MP_20200618.ili",
+    "sha256": "bb3ccd64fa01729811588f10fd6f2dbccd7faa040d188b701537a436ee922866",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TXD_639_LongH_V0xCD.0x04.0x04_AP_0x04.0x00_MP_20191129.ili",
+    "sha256": "b4c1cd7fedb65e58545c8409bf70794a2679e3cf07197f4950d12d64fde15100",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TXD_639_LongH_V0xCD.0x04.0x05_AP_0x04.0x00_MP_20191203.ili",
+    "sha256": "5164895eac93672c23377a299d905133ecbcc4e3cbee31674a9d81904faf7f27",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TXD_639_LongH_V0xCD.0x04.0x06_AP_0x04.0x00_MP_20191211.ili",
+    "sha256": "f962a0f2d0815fc743d9df3a95a0128b577ab666c295680fe0907df593997c0e",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TXD_639_LongH_V0xCD.0x06.0x00_AP_0x04.0x00_MP_20191230.ili",
+    "sha256": "9cbf1ae8b36d8e46fcf2fed2f855b1e15f7852c8a32602d779678763da562acf",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TXD_639_LongH_V0xCD.0x08.0x00_AP_0x04.0x00_MP_20200113_1.ili",
+    "sha256": "dbb46523663a9323806670a37199de7a239f52f5e8044cce6a6f39a3bbfcee15",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TXD_639_LongH_V0xCD.0x09.0x00_AP_0x04.0x00_MP_20200116.ili",
+    "sha256": "45defca9e94245cf8ad737901cc736553d12a9bd40e0071353e6815f459b0c82",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TXD_639_LongH_V0xCD.0x0A.0x00_AP_0x04.0x00_MP_20200203.ili",
+    "sha256": "45b195914529760ffc6bcbd756e3f76d70c8158ed3aa53cd7a0a6df97cb163f8",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TXD_639_LongH_V0xCD.0x0B.0x00_AP_0x04.0x00_MP_20200210.ili",
+    "sha256": "836bee20a669d146cf2b58a0a79c2783d2eccc66cf69c9c717c969d59692280f",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TXD_639_LongH_V0xCD.0x0B.0x00_AP_0x04.0x00_MP_20200210_1.ili",
+    "sha256": "9cfefceb42396e1f3171e52b26737aeaaa6222150b41855c831b2bf0b193a53e",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TXD_639_LongH_V0xCD.0x0C.0x00_AP_0x04.0x00_MP_20200213.ili",
+    "sha256": "50eda528ebde07ef918a762cbf9416c3473db58c2680ef22b6df993b536f5a6c",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TXD_639_LongH_V0xCD.0x0D.0x00_AP_0x04.0x00_MP_20200219.ili",
+    "sha256": "95e5d0811c95ebe446192cb6277faeaf18c2f499e446676ad3f9ed26ad30e7bf",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TXD_639_LongH_V0xCD.0x0E.0x00_AP_0x04.0x00_MP_20200224.ili",
+    "sha256": "c9b5df12d8bb857888c9ab608248befe8c08a0f8bfcc2cdc1d7d112d42fb3553",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TXD_639_LongH_V0xCD.0x0F.0x00_AP_0x04.0x00_MP_20200226.ili",
+    "sha256": "c83d8276d037e1c01a29c3bf28b5d458fe8d930489f989959e8c94d1759c6290",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TXD_639_LongH_V0xCD.0x11.0x00_AP_0x04.0x00_MP_20200414.ili",
+    "sha256": "461bf76757fceed49254456db82bccf6f2767d2ae6ee359dec7578e66c40abe9",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TXD_639_LongH_V0xCD.0x12.0x00_AP_0x05.0x00_MP_20200617.ili",
+    "sha256": "6d3e6976da2ee54c03cb6586efbf3285315407f00690cb28e90376765c974d8e",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/SMS1871_TXD_CD_639_LongH_V0xCD.0x0F.0x00_AP_0x04.0x00_MP_20200226.ili",
+    "sha256": "c83d8276d037e1c01a29c3bf28b5d458fe8d930489f989959e8c94d1759c6290",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch/firmware/Samsung_INX_639_LongH_V0xCD.ili",
+    "sha256": "212ecb39c6e38f3d803288c7a30cefdb00754ade3690af6bd765eb0e3de3ee52",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/9882FLH_V0x00.0x00_AP_0x01_MP_0x00_20201030.ili",
+    "sha256": "8c9b6d77a48bdcd43dc2146e2ccb876d8ad6c7b14afd41a4ebe8b4ad55c62857",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/9882FLH_V0x00.0x00_AP_0x02_MP_0x00_20201110.ili",
+    "sha256": "e6dc87396c60b09cf99a0a4f593d38ff3fc5f5cdf309252a0e07a18e66402bf3",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/9882FLH_V0x00.0x00_AP_0x03_MP_0x00_20201211.ili",
+    "sha256": "5871e5425baa1e902db871bcbf71b40fcbab716e517efefedbc0609cf3d35cbc",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/9882FLH_V0x00.0x00_AP_0x04_MP_0x01_20201225.ili",
+    "sha256": "d0e2f23ef30fe9c142938b2633c6204d861a17c0622a365e621094d67eae38fd",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/FW_TDDI_TRUNK_FB.ili",
+    "sha256": "c798e9eba3f0f502640af452ee7a6c136803f76399c23f5f1fd00bd7b36d0dba",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI7807S_O3_LH_AP_0x02_MP_0x02_20201224.ili",
+    "sha256": "0648cb8e535819161a8858619ae70a77b140f4829d096301485adffcdfda5abb",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI7807S_O3_LH_AP_0x03_MP_0x03_20201229.ili",
+    "sha256": "2a06a16e9ace13c642992eaa887ae1de79a6be33cac6c2cb5eae1cce87b6e5e5",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI7807S_O3_LH_AP_0x04_MP_0x04_20210121.ili",
+    "sha256": "278a6e25e72df75e783a445e7efa9c6468ef0f35f43aef546e46e145ddd558c5",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_JDD_PANDA_6517_0x01_AP_0x01_MP_20201125.ili",
+    "sha256": "40a9013013467a1ffc811bbab5911a4ea561a7bd67139d0c0548837d242126e0",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_JDD_PANDA_6517_0x02_AP_0x01_MP_20201215.ili",
+    "sha256": "9ce7014abe59c7c0de75b6cc0b8863095d666c0f895448380f3a68855fe003f0",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_JDD_PANDA_6517_0x03_AP_0x01_MP_20201224.ili",
+    "sha256": "c491c0506c3a5a5746c4d7ca79717f6ee2f6fe67204cbb146da45c760b0b62d5",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_JDD_PANDA_6517_0x04_AP_0x01_MP_20210118.ili",
+    "sha256": "af91bc7dda2136a598dd7c85e77fb8cdecf5cdef32056da3524bb75130d5974f",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_LS_PANDA_6517_0x02_AP_0x02_MP_20200724_SVN20909.ili",
+    "sha256": "47052482b5eec0a8b663738bff734b66b6d0c764ec94e25c06b1212e356a68e2",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_LS_PANDA_6517_0x04_AP_0x01_MP_20200820.ili",
+    "sha256": "89ca1d50f6b2321f7ede4ecedc2b1905c3086d5d1cb5d167acaee62d256aa260",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_LS_PANDA_6517_0x05_AP_0x01_MP_20200831.ili",
+    "sha256": "94e68bce303974324aa24a792447c14db1759effa2e046df9ce87748f910bdca",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_LS_PANDA_6517_0x07_AP_0x01_MP_20200911.ili",
+    "sha256": "a8ab7f07c8cd8af3c9d5b293cc242b621a8e281027d48f7d1658e115552481b6",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_LS_PANDA_6517_0x08_AP_0x01_MP_20200916.ili",
+    "sha256": "78de58c14d2116f0b70c4b6ff82dcc8a71fd784f62d22df4125d1645b35e2301",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_LS_PANDA_6517_0x09_AP_0x01_MP_20200917.ili",
+    "sha256": "c2998c198f89e5796e4d9774a8bd85a545aca0fa91b2e1442d03b7ff03dafee3",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_LS_PANDA_6517_0x0B_AP_0x01_MP_20200923.ili",
+    "sha256": "73da83d790c6c7fe52c276f220faab9a91a24e74acf66c0ea34049b5c3ea8767",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_LS_PANDA_6517_0x0C_AP_0x01_MP_20201005.ili",
+    "sha256": "6724d8481c025abbaeffc5d43ddec997b8b57034a0c74f4c4f44fc416a0f59bd",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_LS_PANDA_6517_0x0D_AP_0x01_MP_20201016.ili",
+    "sha256": "61126746bc927f86a544676fba984e2fba8565cf7fc2c1f248b59440b913eff7",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_LS_PANDA_6517_0x0E_AP_0x01_MP_20201022.ili",
+    "sha256": "b6d8ee3ab613fce1cf7bf53991f9adbbefb839ef784f882e01502dcdcc938764",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_LS_PANDA_6517_0x0F_AP_0x01_MP_20201026.ili",
+    "sha256": "95e0f5623a69a5d4be49f19ec783737cb7a4210d8351b786db1d4ba329980d22",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_LS_PANDA_6517_0x10_AP_0x01_MP_20201029.ili",
+    "sha256": "daeb0cb5cc4cd5838422b15578c7ad90587d0d8ed4547b433853307797d662bf",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_LS_PANDA_6517_0x11_AP_0x01_MP_20201117.ili",
+    "sha256": "9128f324196ab4bac2d009648613110cd4800fd511760f897f77b5e79dc6d30d",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_LS_PANDA_6517_0x12_AP_0x02_MP_20201230.ili",
+    "sha256": "fd1f449becbf52b88eb6470fa7ade6fdf776c6ec1a3fe043e7673a640f56a9ee",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_LS_PANDA_6517_0x14_AP_0x01_MP_20210401.ili",
+    "sha256": "f470f53281205d2d7d05503b058b90e3bd7deb73aefe236b79bf920516ed1d66",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_LS_PANDA_LRPOL_6517_0x07_AP_0x01_MP_20200914.ili",
+    "sha256": "a8ab7f07c8cd8af3c9d5b293cc242b621a8e281027d48f7d1658e115552481b6",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_SKW_PANDA_6517_0x02_AP_0x02_MP_20200725_SVN20909.ili",
+    "sha256": "47052482b5eec0a8b663738bff734b66b6d0c764ec94e25c06b1212e356a68e2",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_SKW_PANDA_6517_0x04_AP_0x02_MP_20200827.ili",
+    "sha256": "36d5f1b13acb144466942204df4c057bd9bdbb35aee732994b29a0e570949a75",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_SKW_PANDA_6517_0x05_AP_0x02_MP_20200831.ili",
+    "sha256": "9bc6508e7b644759febb3f10f2aee12a20f18a981928671fbfe7078d96487cfc",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_SKW_PANDA_6517_0x07_AP_0x02_MP_20200911.ili",
+    "sha256": "e133899afccbd1d00d686dee8328feed84e9ff91d8dd74de680f0f286e516cc4",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_SKW_PANDA_6517_0x08_AP_0x02_MP_20200917.ili",
+    "sha256": "09a6e6333088c9a4d6a3bed4b9a13b5a70fe34b555c94bef8eae8a6c9735b300",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_SKW_PANDA_6517_0x0A_AP_0x02_MP_20200923.ili",
+    "sha256": "ed5da489c788c7effd7c489ba73cc171ecad1209a824f420762ebbfca636bd97",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_SKW_PANDA_6517_0x0B_AP_0x02_MP_20201005.ili",
+    "sha256": "b1ae0df6bfab7b4612419bf4afa02cf5e190cf14d3c8f073580e6e57bce91d0a",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_SKW_PANDA_6517_0x0D_AP_0x02_MP_20201016.ili",
+    "sha256": "db070cbe1c6bdc97b84963154355c1f697039d2a702f319e5945fd8b84c59e3c",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_SKW_PANDA_6517_0x0E_AP_0x02_MP_20201022.ili",
+    "sha256": "43a67aaa5f6c1940433c7c38ebd19d675a9db5ba1ab77443dd43a5eb2833fdb5",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_SKW_PANDA_6517_0x0F_AP_0x02_MP_20201026.ili",
+    "sha256": "3a50814b5cd03a5586a4a1e68cb21319e014666b1ca31dd0aa5766f9afb14acb",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_SKW_PANDA_LRPOL_6517_0x07_AP_0x02_MP_20200911.ili",
+    "sha256": "e133899afccbd1d00d686dee8328feed84e9ff91d8dd74de680f0f286e516cc4",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_TXD_INX_6517_0x04_AP_0x82_MP_20200927.ili",
+    "sha256": "19d373b6c184f4c7f1ffc4ef3bdbfbbc3eb0191fe10ae507a6a1ad10c1f5914e",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_TXD_INX_6517_0x06_AP_0x82_MP_20201009.ili",
+    "sha256": "9f36186cb006a5aca38ab28b4733d3213524e118d84f47fce67fece58af1e936",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_TXD_INX_6517_0x07_AP_0x82_MP_20201015.ili",
+    "sha256": "44d53503bbe6c2cba6a42b81a7f42947eb55e63eedcd7dc6f9535d7e69ff409d",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_TXD_INX_6517_0x08_AP_0x82_MP_20201016.ili",
+    "sha256": "df78d4f5f400e47eafe4808ab6ddd75caab5e23dd7095334a1b8467457ee2481",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882H_O3_TXD_INX_6517_0x09_AP_0x82_MP_20201022.ili",
+    "sha256": "61e193bd83d88943e48b1425408f691fd08c5fe7e341b85b1cba98e79f217c6b",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882N_LongV_SEC_O3_HQ_TXD_INX_6517_AP_01_MP_01.ili",
+    "sha256": "b2982365a6898c167f3f4a1e6765223249c38e47c40a2bbf66af082168540096",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882N_O3_LS_12_PANDA_6517_0x01_AP_0x01_MP_20201224.ili",
+    "sha256": "e4abbd1353ba57abd9f8c7e94cd8b3143f19a6280cbf1115519288d2260b36aa",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9882N_O3_LS_12__PANDA_6517_0x02_AP_0x02_MP_20201230.ili",
+    "sha256": "63d940a23c0f9eb87b28f4edf13eb5c6ba6d2d914b03cbc81bc95c3cd102b259",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/ILI9982N_O3_LS_MDT_6517_LongV_V0xA1_0x26_0x01_AP_0x01_MP_20200723.ili",
+    "sha256": "9e018336abd43a11c02142ceff885cc7e91c5f02abc040dc48ecb32d259085b7",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ILI_touch_HS50/firmware/SEC_O3_EPD6301_Long_H_SPI_AP_0x02_MP_0x01_20201028.ili",
+    "sha256": "b2021443076b9e0dd601ed8ac15f821b1849a8a172a8df7829a3f234e67464e1",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/Each_0x78_TXD_new_Ver0x03_20190807_app.i",
+    "sha256": "d73b5de4921fbf903a4416814922c3431115d5d6849c203f182c3978d13885d4",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/Each_0x79_GX_new_Ver0x03_20190807_app.i",
+    "sha256": "10a3b30bb881b656515656314587f62757746c0532f4392cc697ce3d55d5516a",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/Each_0x79_GX_new_Ver0x04_20190816_app.i",
+    "sha256": "dde9a6a894a8664fec0816d5a0fc14d64e97a27b83c7b510b8e14aab07811e35",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/Each_0x80_TXD_Ver0x01_20190807_app.i",
+    "sha256": "f5ccf6f94caedcdfd5cea2ae6944ce08d77fffa89b4eb21de84cfb35f1038133",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/Each_0x81_GX_Ver0x01_20190807_app.i",
+    "sha256": "f8526889fe52e3905fe4bed099abcab818d9266d7d846e97bb8059b805becb5c",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/Each_0x81_GX_Ver0x04_20190816_app.i",
+    "sha256": "374e8f3f54742eab8e47fb85e064446d42f1660f85c4f086622bb7c3d6a630f2",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HLT_0x82_Ver0x03_20190807_app.i",
+    "sha256": "2476ad4f5b2c7c99cb27f347049153b9ebe2a145446216e47ea6f00add455f0d",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HLT_0x82_Ver0x04_20190813_app.i",
+    "sha256": "3918712bed882dabf036a8d089ea0898738375163ceb75cb2f5be7f90ee2ce81",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1635_FT5446Q03_HLT0x85_Ver0x14_20191231_app.i",
+    "sha256": "09a9aaad0049e69c35eb3f68a5697ca6c04e14e25adb6a77f930651f37ef6e45",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1635_FT5446Q03_HLT0x85_Ver0x17_20200228_app.i",
+    "sha256": "bea07cc0257013a1a4b9da97efa9986b233b78534a849f167e85a7478d0bfd6e",
+    "required_for_r3c": true,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1635_FT5446Q03_New_Each0x74_GX_Ver0x11_20191231_app.i",
+    "sha256": "5b4cdba4e815e650e81d1c188933cbfd9c5bb678c1c1faa8f939b4ebc0c718aa",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1635_FT5446Q03_New_Each0x74_GX_Ver0x14_20200228_app.i",
+    "sha256": "2b20604916c32f828eb0a2d57863761167bb90d8f65a9671a44c7015ada2610a",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1635_FT5446Q03_New_Each0x74_GX_Ver0x15_20200330_app.i",
+    "sha256": "e4ceed985849dcedad55cb264645d98c6920c8249e863fd7cc3f3394bdae5b2f",
+    "required_for_r3c": true,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1665_FT5446Q03_New_Each0x73_JDD_Ver0x14_20200429_app.i",
+    "sha256": "6ae96ce57b8e719fc2ec33e712f205956334d2671526ae9b25cd210a75a9d10d",
+    "required_for_r3c": true,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_Each0x80_TXD_Ver0x06_20190827_app.i",
+    "sha256": "175a1da35733a214ceefdfc441f33b546798c3ef0e0a6afce5aaedd6bd6d0cd4",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_Each0x81_GX_Ver0x05_20190823_app.i",
+    "sha256": "5a8c03bfc36a6b1faf14382bb804f5e2fc550e3827ff0dcd8f84b7192a56102d",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_Each0x81_GX_Ver0x06_20190827_app.i",
+    "sha256": "1b920653b07b180398226c23b6d0cfacf0e61569f08450496ec7a56b536d7819",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_HLT0x82_Ver0x05_20190823_app.i",
+    "sha256": "e9ddf92bf78596995643a8c17432d6b892f5cfe4273f9703fb4e4c069081d608",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_HLT0x82_Ver0x06_20190827_app.i",
+    "sha256": "c55840796d600c81b8f43f5d1a0bb04058be39677070f0d81eca4f96f96bcaa2",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_HLT0x82_Ver0x07_20190910_app.i",
+    "sha256": "319e80b1520f9f1c463f3e53dc303d9db5b056718f99b79f201d3a42ec704868",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_HLT0x82_Ver0x08_20190912_app.i",
+    "sha256": "0f87bf5fdfc1b64849495ac13a29b6f0eac028003209f5cca7aeb0b335be70e8",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_HLT0x82_Ver0x09_20190920_app.i",
+    "sha256": "2cc1c2c2da06ae29db2ad0bdb9f1c23ced4f0125d88c30517e964dcbc7e77b70",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_HLT0x82_Ver0x11_20191031_app.i",
+    "sha256": "d9a0aea9c10288f2dd959005bcced1d97da0c68c6625923592be66fd9ed4356d",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_HLT0x82_Ver0x12_20191101_app.i",
+    "sha256": "792f91bc4e1f09c28d311a9548e9592eb4e731e9020d0a8deb71ac089e867068",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_HLT0x82_Ver0x13_20191106_app.i",
+    "sha256": "4ebc5df7fb8defa5ff798cc4add4c206fa6e94a5a9029fe77fc680f780c6f2df",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_HLT0x82_Ver0x14_20191115_app.i",
+    "sha256": "3f317478701287c676caa45d445e4e211183b9ecd9e60f77de01ab9ed719a840",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_HLT0x82_Ver0x17_20200228_app.i",
+    "sha256": "2262d33bca947881e423596e475d584bdafc08b1752c632b4c54e4bf6b2d525d",
+    "required_for_r3c": true,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_HLT0x83_Ver0x01_20191022_app.i",
+    "sha256": "d1308fe2662782f28dca573a53cf0707aea3503e2ff2d706e2a3a193f46f1f4f",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_HLT0x83_Ver0x03_20191031_app.i",
+    "sha256": "5e1af9bd5d36fa1050515ed17e84ab0dc849b84163f40fdb0132cdada57ee461",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_HLT0x83_Ver0x14_20191116_app.i",
+    "sha256": "b38ac974a75cc4cda2c8bb1028b85aee1cd5223232825f6da911f0a5af5c90de",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_HLT0x83_Ver0x17_20200228_app.i",
+    "sha256": "d07d12aa63953980ec8e47f29b1ef8ea0dc2ce3a28ca18d4d200d34279f0db28",
+    "required_for_r3c": true,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_HLT0x84_Ver0x02_20191106_app.i",
+    "sha256": "f656adce6b850c04a1c3db74f8fdcd53f8e99d6a34b6806bcf1896902a19b69e",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_HLT0x84_Ver0x14_20191116_app.i",
+    "sha256": "4086d1f55dc8c1d5009af55f41751126c1631c61675dac2b4e4d737e561bd1c0",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_HLT0x84_Ver0x17_20200228_app.i",
+    "sha256": "039f54859c74512c19ad31f7067f5f2ac012a18f4d478a90e35ae6af5024fb8d",
+    "required_for_r3c": true,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_New_Each0x75_GX_Ver0x10_20191104_app.i",
+    "sha256": "1cd581a1ec60040340518303740a087347bb0b00d8713681bfb0af2641fdf8ab",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_New_Each0x75_GX_Ver0x14_20200228_app.i",
+    "sha256": "e1805dcb6e2cdc9ea29f362c2f2504db4dff1eea8070ac0ce745ee820a3bcf5f",
+    "required_for_r3c": true,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_New_Each0x76_GX_Ver0x07_20190916_app.i",
+    "sha256": "b567d503bfa6aa5eaaab8996305b505d5bcc94ffabf35ed647862a9592b96be1",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_New_Each0x76_GX_Ver0x09_20191031_app.i",
+    "sha256": "1da049fc014f62b5cdde0e502e41076170f5729393323617de96c3295a8f4fc5",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_New_Each0x76_GX_Ver0x14_20200228_app.i",
+    "sha256": "42299a7f52fa0655e278b0903b99054154e6c5252e9d30b53472c2a2cb8b1fc9",
+    "required_for_r3c": true,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_New_Each0x77_GX_Ver0x07_20190916_app.i",
+    "sha256": "2f0a12fe619f2e020cfa1dd447dca90bc34ab160aa821ad08afa716167956625",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_New_Each0x77_GX_Ver0x09_20191031_app.i",
+    "sha256": "2fbe89102723976125b9776fc4d4c006e856b677498e5eaf99f2e6c1bf1160f6",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_New_Each0x77_GX_Ver0x14_20200228_app.i",
+    "sha256": "17dcdd7bf042f05b9f5e91e57eeedc2fbb280a8f3346ddbb8899c1bb94ec18e7",
+    "required_for_r3c": true,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_New_Each0x78_TXD_Ver0x06_20190827_app.i",
+    "sha256": "bb92eb076f4b89ee8a1bde3f6b12848fb862bb0b597ceda5c2048384a548fd31",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_New_Each0x78_TXD_Ver0x07_20190916_app.i",
+    "sha256": "968aa4d0fc9867390fde341765415b3b2a7d525c21a042597bb307cd92ec5205",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_New_Each0x78_TXD_Ver0x09_20191031_app.i",
+    "sha256": "f6b1c116ad449aaa286519360863798efb43284347adccd036e01786459c29b8",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_New_Each0x78_TXD_Ver0x14_20200228_app.i",
+    "sha256": "9dd15d2108e7c4d6920e1a2fd8b6f3f460f159a93946f428b388b9445ff19ae7",
+    "required_for_r3c": true,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_New_Each0x79_GX_Ver0x05_20190823_app.i",
+    "sha256": "1051d5e323322cc2f11b07d28ab8e128a4add22abf57e44402bd35e89488587b",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_New_Each0x79_GX_Ver0x06_20190827_app.i",
+    "sha256": "b9501f993d4ec8fef8b100dc9a5b71c06a6fbc419600f6a2b20c669b226b8a58",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_New_Each0x79_GX_Ver0x07_20190912_app.i",
+    "sha256": "f7085b8518cb6cf1302862387c5f2637d856f9e4775c4b2a5dcfab1a269a3831",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_New_Each0x79_GX_Ver0x09_20191031_app.i",
+    "sha256": "da102666ac5fa8b96a733c0813c3039affda82b0da091f31df457f9e8dd74f11",
+    "required_for_r3c": true,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_New_Each0x80_TXD_Ver0x07_20190916_app.i",
+    "sha256": "ce6b9bb561d3e53faf094dc9f3a95baddbd00cf721de31030540b9cb91400e0d",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_New_Each0x80_TXD_Ver0x09_20191031_app.i",
+    "sha256": "27cb303c3908485a62d70f7491ff2d131ec35bbbb7f278242b087644c62f6e36",
+    "required_for_r3c": true,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_New_Each0x81_GX_Ver0x07_20190916_app.i",
+    "sha256": "d5a1265cb0e18e1c49e066ec9b2707004abf69ac507965ac33eb3b6f24439e7b",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_ZQL1695_FT5446Q03_New_Each0x81_GX_Ver0x09_20191031_app.i",
+    "sha256": "cca5e70097781ffae81fdb7856bac31a9509be469bf599e12c1c64bc5ff2a61d",
+    "required_for_r3c": true,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_test6.i",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/HQ_test7.i",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1695/include/firmware/fw_sample.i",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_BOE_6P39_HD_Ver0x03_SPI_20191114_app.i",
+    "sha256": "e6e326c57604aa60cbe862172f3e63be742fbffa93a286d5e74ba56a650b93f3",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_BOE_6P39_HD_Ver0x04_SPI_20191122_app.i",
+    "sha256": "8efd1d8177595071794d78783e59f8c11f58f69f677f5c296e045cd5d8c2127b",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_BOE_6P39_HD_Ver0x05_SPI_20191211_app.i",
+    "sha256": "2cbde90a7242cc4d9a15e8317ed3338d1e4ded3a0c3cace9729967fb557aaf4b",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_BOE_6P39_HD_Ver0x06_SPI_20191221_app.i",
+    "sha256": "200d18c0f4ecf1e9e0431f28b1d93c25a1dfddcf8a76040df00ed91fc000974d",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_BOE_6P39_HD_Ver0x07_SPI_20191221_app.i",
+    "sha256": "ff3f6f2146bed7799040b67a4d4faa28ce1e3d29e747b2ad1e99eecc154b6a30",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_BOE_6P39_HD_Ver0x08_SPI_20191223_app.i",
+    "sha256": "777023127b39636d23e149933074a52f244d0ec825d8f9facf6c3358b66bb9c3",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_BOE_6P39_HD_Ver0x09_SPI_20191231_app.i",
+    "sha256": "bc5c595a0a1007b6585d7bb7df7e2b823c541e04d56cf64ab10eddc5ac264049",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_BOE_6P39_HD_Ver0x0a_SPI_20200107_app.i",
+    "sha256": "49adaa761020019870369379342219d104000b18dccc3f7eb5018ba66dd65875",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_BOE_6P39_HD_Ver0x0b_SPI_20200117_app.i",
+    "sha256": "91f95375a47b9588e7fda872411d73cd37470f2aced2e16c06507065f6d75ed8",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_BOE_6P39_HD_Ver0x0c_SPI_20200120_app.i",
+    "sha256": "3cf6bda7dd2ac51ef0fe95be17c65d00cc2c8898e204480ed1f983a4bd0cc507",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_BOE_6P39_HD_Ver0x0d_SPI_20200210_app.i",
+    "sha256": "e63ada969946dd08bc9bebd7fe43948d405cfbfde7a9a2852e75fcc5db682601",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_BOE_6P39_HD_Ver0x0e_SPI_20200220_app.i",
+    "sha256": "0f9a8f610b3e3a8eb5681c5bb991257503869cd693bce71dff53b79c633fb2fe",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_BOE_6P39_HD_Ver0x0f_SPI_20200228_app.i",
+    "sha256": "150b58a747d72d6d04214f3a000eae932fdc23ff7d8a6376c5b1810d90e072e7",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_BOE_6P39_HD_Ver0x10_SPI_20200307_app.i",
+    "sha256": "e46d9e0613cc0efbf74914d451d3b7daf60398f01d5710ae53ec8e151c19aa2f",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_BOE_6P39_HD_Ver0x12_SPI_20200402_app.i",
+    "sha256": "903c414fa2e08ac8b59f6a4e2abf7d47ae8419b78e645e70f5354cea0c77c4b0",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_BOE_6P39_HD_Ver0x14_SPI_20210831_app.i",
+    "sha256": "4397954c4186eaf4ab659dfa0a61764c28104d4e601085549c985468f112270b",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_HLTCD_6P39_HD_Ver0x10_SPI_20200307_app.i",
+    "sha256": "e46d9e0613cc0efbf74914d451d3b7daf60398f01d5710ae53ec8e151c19aa2f",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_HLT_QM_6P39_HD_Ver0x12_SPI_20200402_app.i",
+    "sha256": "903c414fa2e08ac8b59f6a4e2abf7d47ae8419b78e645e70f5354cea0c77c4b0",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_INX6.39_VER0x04_SPI_20191106_app.i",
+    "sha256": "55138961f44ad3092772426615494e3b80e9138272407d5140390faec098ec19",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_INX6.39_VER0x13_SPI_20200119_app.i",
+    "sha256": "5f835c3c19f59a66d4b05925b35968b1bbc3fa3898ee50a742bd54055e6d19a8",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_INX6.39_VER0x15_SPI_20200211_app.i",
+    "sha256": "275941856410e237108022d794971b5b504e968353d51094343a7d78d171c072",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_INX6.39_Ver0x03_SPI_20191105_app.i",
+    "sha256": "b95fb0d14c9b6f8f9dca0c440c2841df068b7654314c0e068050247ea393249e",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_INX6.39_Ver0x05_SPI_20191107_app.i",
+    "sha256": "2f28fbb688b6c91668aa44961bce2b9cff9888d5d0382acd88d7b4b45b9c13d3",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_INX6.39_Ver0x06_SPI_20191113_app.i",
+    "sha256": "4f337aee1c54be910f86dc2b84bba04d4444a016b4f7b0e999d55c73954900b2",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_INX6.39_Ver0x07_SPI_20191119_app.i",
+    "sha256": "f4d2d246c472f2cd82f68b9f55b723c2557bde4dc303602a51691bf1c49a18d5",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_INX6.39_Ver0x08_SPI_20191122_app.i",
+    "sha256": "8021604cc74fd92b1a2c8a1f0340e52d64229d60b3e73ccbb6f871f8fe391e52",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_INX6.39_Ver0x09_SPI_20191125_app.i",
+    "sha256": "67be3dfdd20d3be8a6343b246b2df0bcda4631ad7490519cf4fecc3999f55b1b",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_INX6.39_Ver0x0a_SPI_20191129_app.i",
+    "sha256": "ac777848b527216e180b80bce71179ab396ae2f130e7d8b6a5d4a3a60e40f66d",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_INX6.39_Ver0x0b_SPI_20191205_app.i",
+    "sha256": "156acdcb432086b2d14e06ca43146c3ca5300143f24913e7a330dd3da686f356",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_INX6.39_Ver0x0d_SPI_20191218_app.i",
+    "sha256": "3ca34c40878fe907988a1abad1f8f7c9a66854db47686b2a6d1c8581e4b1be6e",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_INX6.39_Ver0x0e_SPI_20191219_app.i",
+    "sha256": "c14539f7b548490978bf0885817d604c34daf78107f190a7d9ad2a4c4f4327a7",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_INX6.39_Ver0x0f_SPI_20191228_app.i",
+    "sha256": "ef9bc23a43f0aa9db893651d2ab3abef61681873f4751f5aa2e9fb75026ca0a6",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_INX6.39_Ver0x10_SPI_20191231_app.i",
+    "sha256": "7f226eab1c386f4e7e63f408555cc492e93c2769ada1c31746b05aa554085f81",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_INX6.39_Ver0x11_SPI_20200115_app.i",
+    "sha256": "dc96d8ee1f2513a774be793ca11f23d42ee81adaf94da9745a31b8326c0482de",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_INX6.39_Ver0x12_SPI_20200117_app.i",
+    "sha256": "4ad5ca65374076eb659b09d6cb4d6e2079cb481fe60d32076888de6a0c0bc9b2",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_INX6.39_Ver0x14_SPI_20200206_app.i",
+    "sha256": "4f3cc6d0cf96b0b962746f79dbf668d6b5a52694772a119b11c2757b9796e3f9",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_N20_FT8615_INX6.39_Ver0x16_SPI_20200617_app.i",
+    "sha256": "79c5137a8560b48e768a78c89b79a2c226e834a4308df250f2cb34934566e980",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/HQ_QL1871_FT8615_INX_Ver0x01_app.i",
+    "sha256": "f5bcc484c60ed57c538d0df623b90b40d4528c1f82a6e107a97ec9351231211a",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/focaltech_touch_1871/include/firmware/PD064JC-06E_VER0x02_SPI_20191104_app.i",
+    "sha256": "7e7d71b034e3081087bbb030780a541d3de81ef0749eb229ae852ed385452838",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/gt1151q_1695/dsp_isp.h",
+    "sha256": "44d1247c4ebed7cb460f900f19b192b11869090c39b24424130df1e45d8db070",
+    "required_for_r3c": true,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ilitek_7806s_HS70/firmware/FW_TDDI_TRUNK_FB.ili",
+    "sha256": "c798e9eba3f0f502640af452ee7a6c136803f76399c23f5f1fd00bd7b36d0dba",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ilitek_7806s_HS70/firmware/TM_639_LongH_V0x016_0x01_0x00_AP_0x01_MP_20200817.ili",
+    "sha256": "6912de97bff729e19a059950c7459f5e700a55ed7d4a09b4274523cd5eb4974d",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ilitek_7806s_HS70/firmware/TM_639_LongH_V0x016_0x01_0x00_AP_0x02_MP_20200821.ili",
+    "sha256": "880cd462467e9cb71cddd5ad8e493501f0618ee1b64e8ed3cfa34f97c510fc7a",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ilitek_7806s_HS70/firmware/TM_639_LongH_V0x016_0x02_0x00_AP_0x02_MP_20200828.ili",
+    "sha256": "ef7b61f90cb89ae764b86826bc32fe3faac9ce4e5dca6447f68434071995dbf3",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "drivers/input/touchscreen/ilitek_7806s_HS70/firmware/TM_639_LongH_V0x16_0x03_0x00_AP_0x02_MP_20200914.ili",
+    "sha256": "38bb77c5a1e23213833f69ba63cbb8c4e03585ddd910e7b44dc41f382e75ec96",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/3com/typhoon.bin.ihex",
+    "sha256": "67dd7a49a24404eade17b7cf0242a455d4bf864601c6800ce5599b40d4710d1a",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/acenic/tg1.bin.ihex",
+    "sha256": "33bf3f5b44bd720dcb520b007a9cbc83e03e04366ceeb31cfface73e5ec59274",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/acenic/tg2.bin.ihex",
+    "sha256": "7fb6812579f5f07caad31cb89cf6ccd2e7255f4a80864527c0083ef68df9a429",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/adaptec/starfire_rx.bin.ihex",
+    "sha256": "a46bfcf202e1c55329537bc4d780717fd297db03a5819520c47c5c71ec4e17d9",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/adaptec/starfire_tx.bin.ihex",
+    "sha256": "a46bfcf202e1c55329537bc4d780717fd297db03a5819520c47c5c71ec4e17d9",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/advansys/3550.bin.ihex",
+    "sha256": "26e87c02af2d510598ad4df6dd04747e32fa3662ab367b5560f43bb81d06888d",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/advansys/38C0800.bin.ihex",
+    "sha256": "e24c767ce96aedd15a8a4edf8bae50aae525c45285621eb9858184f9a0b588e9",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/advansys/38C1600.bin.ihex",
+    "sha256": "24dbd3e95e6f854467b6a635410b2d92fb5a538ecf94619ca9a9ca1575368775",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/advansys/mcode.bin.ihex",
+    "sha256": "36083c07084bbf0459f230e0b22a72c48147a738abc25856f9f8eaa3b7b3c58d",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/atmsar11.HEX",
+    "sha256": "6535425414d4ff63d16b853ae95432063762cb53435452ee1f57a9650a6b45d9",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/av7110/bootcode.bin.ihex",
+    "sha256": "106aa717c711a183387922795ba1408385948a509ad6c42209f41d13a90f6801",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/bnx2/bnx2-mips-06-6.2.1.fw.ihex",
+    "sha256": "560fd97eb4e05cdb580172be8cc4eb22b56a05c6100b021779432f3bf472102f",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/bnx2/bnx2-mips-09-6.2.1a.fw.ihex",
+    "sha256": "f59b8bb14658e0357e9e55ac8f4ecc08aa93cd7d419304062e8e82f2487783ed",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/bnx2/bnx2-rv2p-06-6.0.15.fw.ihex",
+    "sha256": "7134243a673649d3ab0b7cd2886b02fc321cd04018317344811f5bc24dc78b74",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/bnx2/bnx2-rv2p-09-6.0.17.fw.ihex",
+    "sha256": "3bf3514b779bbfa8c60975d0a5e4518caa39f75c8a60b2122c24e26141f112a5",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/bnx2/bnx2-rv2p-09ax-6.0.17.fw.ihex",
+    "sha256": "ef64e3962700ed971d65aaf9d5abd629e9b56aff44d3a85efa5defae84688ffc",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/bnx2x/bnx2x-e1-6.2.9.0.fw.ihex",
+    "sha256": "6d0f5bbf6540cf262d80b5fe135f52de316d2945b9ad24fb7c8db8eedebebced",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/bnx2x/bnx2x-e1h-6.2.9.0.fw.ihex",
+    "sha256": "3a8ca66ba037b4de5d5df7def35b31e952c08c91c35407461ed52e81c34b29fa",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/bnx2x/bnx2x-e2-6.2.9.0.fw.ihex",
+    "sha256": "901c5fa3f913268ccc2eb3e6e3a83cc8e1de0da7e83ae09dba7ca4e8814677d8",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cis/3CCFEM556.cis.ihex",
+    "sha256": "4ecae825410953b87bf9fd1a056b71a88be754d0b6364f1ce32935eb0b3f23cf",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cis/3CXEM556.cis.ihex",
+    "sha256": "7cecf050c4e61f7a6c4d3b753eb5342d843550b6a0b345ea8d680acf306e9b20",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cis/COMpad2.cis.ihex",
+    "sha256": "a8b0a25de02361524575b6e9d17492a4052dd13271c22ae737178f2b2373db05",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cis/COMpad4.cis.ihex",
+    "sha256": "f6398934a7e808f9feeea667b80338afd7cc125f3abde20468ad4afb748b3a1e",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cis/DP83903.cis.ihex",
+    "sha256": "bc5ac0b7d7e3352fe4c922a68a530c17a646952bdad0a8a4a5955efe1081fd75",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cis/LA-PCM.cis.ihex",
+    "sha256": "b2696d9c178e4e278e217bbc2449eb0530d48fb94920f46971c3e32ba51584e8",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cis/MT5634ZLX.cis.ihex",
+    "sha256": "c8dd3a3fab0ac49cf39e20a8d69c2f8118181b5ee901dbfb69b15430baf0f870",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cis/NE2K.cis.ihex",
+    "sha256": "48edb24bc78f3b338c523ca2efb67e01d6df8355417724462fe9b84be790053c",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cis/PCMLM28.cis.ihex",
+    "sha256": "be758e3dc43dad63b09334c5df3a2048607fd9b29fe7dbef9cc64adb02a6bb6e",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cis/PE-200.cis.ihex",
+    "sha256": "22c858508342f046cbb9b0a9710582f8e3b97442a90d918686c134dca120091c",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cis/PE520.cis.ihex",
+    "sha256": "4874b103f492f0e60a6ed4ef1dba1cae19eee6b32bfef54cee5e40fa617f50ea",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cis/RS-COM-2P.cis.ihex",
+    "sha256": "0a9e6ae2ccbb8253e2d14935f7d30f1db725cc31b2aaa779fccd2d39b56569ea",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cis/SW_555_SER.cis.ihex",
+    "sha256": "2c738c6af82c547b7db143af6997c2868708c37ccfed1656db7d1b8c4f12841d",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cis/SW_7xx_SER.cis.ihex",
+    "sha256": "ed24bc3e0e421c33edabb2438d34f3b33061bc1d314db60189803fdb6f476886",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cis/SW_8xx_SER.cis.ihex",
+    "sha256": "42078366af24be32521f5e4e3f5bc5097395654bff5ecab35d70bcb6b06d137c",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cis/tamarack.cis.ihex",
+    "sha256": "1b62987e8107510323705ca734ed2cd29bb295ce7a7b2244244c8742347dcd4f",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cpia2/stv0672_vp4.bin.ihex",
+    "sha256": "4c4e7ff8ad9966cae61d5f135574827b7f3e5db11c6248ca669b81db25245343",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cxgb3/ael2005_opt_edc.bin.ihex",
+    "sha256": "1643d7313222e16dd1d04b085ef33c9e2c514664287f6b3da0c819335c56ad98",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cxgb3/ael2005_twx_edc.bin.ihex",
+    "sha256": "fd0043b218fd4c76c92c3fa72fb8f817b4d1fb4d01ed280e259291443c5b6b81",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cxgb3/ael2020_twx_edc.bin.ihex",
+    "sha256": "b6f109cac8e0fa5fd27a808b6b7c7358187838ed8e3e0dfb2d3db102e788ac3a",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cxgb3/t3b_psram-1.1.0.bin.ihex",
+    "sha256": "7fe952cc098c156e8dc72b8cce25cc0081ffb80b7fe7ca780d825bb7124f9e2c",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/cxgb3/t3c_psram-1.1.0.bin.ihex",
+    "sha256": "8eb135220726c391921e4a5ef974f3f3885bbc1dced0ce3e391208b44dae12ac",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/dsp56k/bootstrap.bin.ihex",
+    "sha256": "7496974c2c290d784dc91ab677379c64d9f2ba0abc68de40d240d44ddc60982f",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/e100/d101m_ucode.bin.ihex",
+    "sha256": "3b40d839845895107912e3a3d824aaa57bb9141e7b2c9a10de6eb4097fd3c0e3",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/e100/d101s_ucode.bin.ihex",
+    "sha256": "d607ed5032b6d31401c0e96ed01aca70edfe7e07edebb1da5a7803a5fef69b07",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/e100/d102e_ucode.bin.ihex",
+    "sha256": "3da344ecd2589b29263b1242b32a1919b7bf538dbcca3eed2910abdae67f54c3",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/edgeport/boot.H16",
+    "sha256": "b1b77826b4072aeffd23c0cf0f9a96f396639d293e5c77d090e6f877a92c157a",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/edgeport/boot2.H16",
+    "sha256": "76ea705a3ba577a2628cbbf6f22dd46331d3867dd54097e37e007b44b4ce7eb8",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/edgeport/down.H16",
+    "sha256": "163116bd162d27db9a9705e7b1d739d8cde110f9371c432059e520ba4d8790f3",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/edgeport/down2.H16",
+    "sha256": "6c15204f3f1e4313f6ffa21f1ad70bb0583f13e06317212d8c2a469d5d1b4234",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/edgeport/down3.bin.ihex",
+    "sha256": "706a289a9b3ed6ab3a6dc9f6bccdb8c8f83359f889b8db0fa64b4e46b1706cfb",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/emi26/bitstream.HEX",
+    "sha256": "37c5ae7de807ad099309ad50a8821309ffdb8e3a319dcb8b44369d368590af33",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/emi26/firmware.HEX",
+    "sha256": "b05c50d08e0376478a6786fe5553049efe7791f718f45ef332586af2d2479641",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/emi26/loader.HEX",
+    "sha256": "69ae1f5d9e60cfff53dc1b66f885a829fad1182a9ec58aeb960364fa342781c7",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/emi62/bitstream.HEX",
+    "sha256": "bba84093e9dc4a2d4cdbfde4fdb0be3703461134b232e947b4d008b68de53f33",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/emi62/loader.HEX",
+    "sha256": "861141d318dd6be41fb965fa2d2faee49133857fcbc7bf4cbd3b1119715050ab",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/emi62/midi.HEX",
+    "sha256": "56933be0db8d5b1e253cb93594e0d12316fcdc500bbeff881f1a633d3188a55b",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/emi62/spdif.HEX",
+    "sha256": "86485f01525a5382e6d99d300b4e334952cf5a007aa60f9815756172f9e1b478",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/ess/maestro3_assp_kernel.fw.ihex",
+    "sha256": "a3dfd8c5d714d08fd5f2d7fe4f465d9c4ab299fd3ebae1850973028189eb0162",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/ess/maestro3_assp_minisrc.fw.ihex",
+    "sha256": "6a64ce6a5837592cae04e2718ecff35e7aff304ed5e43fe989e00397700a80fb",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/kaweth/new_code.bin.ihex",
+    "sha256": "66b6cdb5c489f08d57081435f0f2ba4a075d5d457a2d14d0bd49866151746141",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/kaweth/new_code_fix.bin.ihex",
+    "sha256": "753f547478a9c9f825df97597ff8549f12ecc9ad0e15cbffb9319ce4d247edc2",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/kaweth/trigger_code.bin.ihex",
+    "sha256": "e47cb18f881752b99f1b15359d4e0e5a9b8ffeaf41c241936aea82745c3c8035",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/kaweth/trigger_code_fix.bin.ihex",
+    "sha256": "a65f6e94cdd46f841afde832a83db256f0ac4fb208d10a2bb9548632cc0bbf32",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/keyspan/mpr.HEX",
+    "sha256": "475dac3aa5ff20df6bd3345cd3763c941f94c96fc8d6f27454aabe838a2cb557",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/keyspan/usa18x.HEX",
+    "sha256": "ca01485560327afd8b28c09dae1f1e1a74ad1012cc1cbc1c7e1bcb92871df95e",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/keyspan/usa19.HEX",
+    "sha256": "76a31c2e2f328de543fc49af35e13f0b84680e1d24e6398a715c3a92f0748bc2",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/keyspan/usa19qi.HEX",
+    "sha256": "f9db79a4e6c0f3e82a3d69ad3c2db8eae177116ba7127ea293ff724174f43022",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/keyspan/usa19qw.HEX",
+    "sha256": "1a513fcdbac7bd7a5005fb21812dc09e2b5195e7632ea126c9190e1cd5068030",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/keyspan/usa19w.HEX",
+    "sha256": "3c9abd8fdda857f04c5248823438cd271eeb2c3df95fea40b9b86642582f4712",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/keyspan/usa28.HEX",
+    "sha256": "a5ae94135f2d437c08003b2e14a67dd9e98d46442cc21890a36dd74a66ac019d",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/keyspan/usa28x.HEX",
+    "sha256": "cbd709d7bc78b39e136eb02a129aac78e33b136d1f12a954d01a4c7d113a5405",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/keyspan/usa28xa.HEX",
+    "sha256": "e0c72b1b160448114c72ed3c9ce64bb36f426a64c9d10a820401745f8e286f01",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/keyspan/usa28xb.HEX",
+    "sha256": "c81664375f25e9be58c5ef9e433f3c3c6a83b63f26ea7895a29b90e9f09498d7",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/keyspan/usa49w.HEX",
+    "sha256": "ad45c9125cca9de9d1aece7ebc0aab132b2b924d5bbb25dff7947492dd2678fd",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/keyspan/usa49wlc.HEX",
+    "sha256": "69b2378fecc055b5f772bcb699e69a05483d076e6008b3e8d71a5fb94063dffc",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/keyspan_pda/keyspan_pda.HEX",
+    "sha256": "4d02272c1231310641c625141fe0323a32b85555170763659f31a5052cd00a92",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/keyspan_pda/xircom_pgs.HEX",
+    "sha256": "5bb28546386e460c0e605a11349721ead92b1c3a731f41715791a2bdd8899427",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/korg/k1212.dsp.ihex",
+    "sha256": "37222f4aae1ff4fa41ae87262be9640466984438acbf6f2f48aede09787dc84c",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/matrox/g200_warp.H16",
+    "sha256": "90e5fd57b9d5470a03f3b1baee5c801db56b0670f4b8543a3a795eb4c1ad415c",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/matrox/g400_warp.H16",
+    "sha256": "b019e9a71ce041665c2f9eb114fe3f65f70bcd12fecb420b6f774f26938ddb88",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/mts_cdma.fw.ihex",
+    "sha256": "dc90d22688ea99394793c6653237d5ad44832320577480be96c994649a47d05d",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/mts_edge.fw.ihex",
+    "sha256": "b31b041138ae95daeec545b584b22664e2a9dc3b30a377cba9d82d7fa565332a",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/mts_gsm.fw.ihex",
+    "sha256": "dc90d22688ea99394793c6653237d5ad44832320577480be96c994649a47d05d",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/myricom/lanai.bin.ihex",
+    "sha256": "b1ed4fdadebe7adec54f975ff365c41df528e2aa0e7de17d7f48d0ff71d013ab",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/ositech/Xilinx7OD.bin.ihex",
+    "sha256": "d14fd563758aefb870ae01945694d11a551342e8293961d75e65de8dc21cfa44",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/qlogic/1040.bin.ihex",
+    "sha256": "d54af88f31a70b06fdf34790fd00c8f7299cca09fda08a6bf22cb925e4a84cc6",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/qlogic/12160.bin.ihex",
+    "sha256": "b8656c26801a2a3e763bb5f9da1b75b69c1f815529995b7bb8603e7133e4f6d0",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/qlogic/1280.bin.ihex",
+    "sha256": "fee48bd23942a2cb26d51d0a852ec1782427ef9b15a1d9e862016d1d127dbcfe",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/qlogic/isp1000.bin.ihex",
+    "sha256": "de6c93499ed89f23d927c8970658519895cc78267087cf528c6748389f3607c4",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/qlogic/sd7220.fw.ihex",
+    "sha256": "4d638342cc24fe961980af0ed0650b5ebd4101cfbe6fb1ea0343cbc8173bae00",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/r128/r128_cce.bin.ihex",
+    "sha256": "95e114bb3ab651c6241b8018f43d6c1842d6e0f31c45f0955d278a29d5d6eed9",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/R100_cp.bin.ihex",
+    "sha256": "39bd3355b498717aa56e07c4a4daf993d24b2380c3f323ea5e4b5ae0526f0f1c",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/R200_cp.bin.ihex",
+    "sha256": "833da2b2fd96559263f3333cd7f92d3c64e03c4b012377d2ce36335642fb57da",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/R300_cp.bin.ihex",
+    "sha256": "96a8eb614c9978253c9b382048b09e4f57d1c3c42977f13fd3fd9f034c95615e",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/R420_cp.bin.ihex",
+    "sha256": "03b9a26b096e4dae8c709518c936928221e26d303e879704f185926587b6d8e6",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/R520_cp.bin.ihex",
+    "sha256": "2bd47e470a11f28be55c8cd2e020ddff7c38bb1028e273ab0e0aa9013720ab1e",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/R600_me.bin.ihex",
+    "sha256": "fab5bbb5049d6e86243cee27ac9df1527a959ba14c2747a05e217f1f477f590a",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/R600_pfp.bin.ihex",
+    "sha256": "cc660e0fb055e7f784f39d73e3c57d66f7673c8a85a9fb56cf56fc53d1ac65f1",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/RS600_cp.bin.ihex",
+    "sha256": "60cdbd30483602587640b67dd3e034a13e70e640fcd1bca3cdfcd16bed76cdfb",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/RS690_cp.bin.ihex",
+    "sha256": "1f2b2b9241a3766a6861e13f82682987f70c006147374797dfdeb2bad679dd71",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/RS780_me.bin.ihex",
+    "sha256": "3f01c59fe359c641575c774efa369c4ff165bbc993fb88f84f5dd891ca60e347",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/RS780_pfp.bin.ihex",
+    "sha256": "d1ef95760b8ecfbf16356bd531bbc862ebd5799ff7b9b60b064f26e06d7c48e9",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/RV610_me.bin.ihex",
+    "sha256": "ddd02f697bdd3acc8f93c82671aba9e655d63816898fd3f780f7d68562c09cce",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/RV610_pfp.bin.ihex",
+    "sha256": "3158df4be638b344569109f7464c35c736001e720e44c112a1a6d7ec215f7ad5",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/RV620_me.bin.ihex",
+    "sha256": "ddd02f697bdd3acc8f93c82671aba9e655d63816898fd3f780f7d68562c09cce",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/RV620_pfp.bin.ihex",
+    "sha256": "3158df4be638b344569109f7464c35c736001e720e44c112a1a6d7ec215f7ad5",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/RV630_me.bin.ihex",
+    "sha256": "e4b7ff7f15137314f0c4a893123e6aeeda3c166b6f448c87b193a2b624eb4ee8",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/RV630_pfp.bin.ihex",
+    "sha256": "3158df4be638b344569109f7464c35c736001e720e44c112a1a6d7ec215f7ad5",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/RV635_me.bin.ihex",
+    "sha256": "e4b7ff7f15137314f0c4a893123e6aeeda3c166b6f448c87b193a2b624eb4ee8",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/RV635_pfp.bin.ihex",
+    "sha256": "3158df4be638b344569109f7464c35c736001e720e44c112a1a6d7ec215f7ad5",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/RV670_me.bin.ihex",
+    "sha256": "dd90363e9824390ea460b157522732b606d545a218ebf27a01db88df90e46081",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/RV670_pfp.bin.ihex",
+    "sha256": "3158df4be638b344569109f7464c35c736001e720e44c112a1a6d7ec215f7ad5",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/RV710_me.bin.ihex",
+    "sha256": "584730376732c0d0e27cac06007ffaa172adb7cea200ca1f3edf757ebb4ec8fa",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/RV710_pfp.bin.ihex",
+    "sha256": "f77cd8905156e81b33e0342d7db78933328e355c4079188572958a6438a29536",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/RV730_me.bin.ihex",
+    "sha256": "feacb39be534338a0c77050cea9f50bbfaeea78583f16b7d8b672a95a9a198f3",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/RV730_pfp.bin.ihex",
+    "sha256": "f77cd8905156e81b33e0342d7db78933328e355c4079188572958a6438a29536",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/RV770_me.bin.ihex",
+    "sha256": "2ab1b014fa063318c91ac1f11dc784c6612c7fc688110323132eaa0beda41f34",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/radeon/RV770_pfp.bin.ihex",
+    "sha256": "9228c8dbee7805720d67dacb88600d8d823cb6cb5c3968214d5b6eeb275ffc0c",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/sb16/alaw_main.csp.ihex",
+    "sha256": "76c0987096cbec7afdbc6dfba4cf5e7a8706685eff4aa99de17ed55413f3af66",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/sb16/ima_adpcm_capture.csp.ihex",
+    "sha256": "310ee8b3c2f6f9543dd80e7080e837cfa1858c5a66c3dd62f53fbad5d1dcf7c4",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/sb16/ima_adpcm_init.csp.ihex",
+    "sha256": "46345404b8eac4bcf8cdb2d20960cc20a3349234b6f2b54095501bda589a1b63",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/sb16/ima_adpcm_playback.csp.ihex",
+    "sha256": "a05c026b1959c0fb8414f33a49cf64d2aeafc70100f4761008f64bd4888a0af8",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/sb16/mulaw_main.csp.ihex",
+    "sha256": "fffde390dac65f06977c831f1f25f9aac0853998a6984674738ca8488e1f28cf",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/sun/cassini.bin.ihex",
+    "sha256": "2b9fdea2235f9627131cbf288deb3f5ab99938d1fdd837621dae09fcfa980674",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/tehuti/bdx.bin.ihex",
+    "sha256": "5270fdd5878ce471d3c849f7cf6cbaea3eb8b6cc4ea210a2517598c8e84cbee4",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/ti_3410.fw.ihex",
+    "sha256": "023c33a5a7cb4cf463e08f6c882bdccd535fe370e0c58f57d5976b019a50893a",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/ti_5052.fw.ihex",
+    "sha256": "263a1e2a5c4e99c3c94987aa4d7dc43160d87205d480565dbe93fa823a12db4e",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/tigon/tg3.bin.ihex",
+    "sha256": "408eff43d0e343ec4ed3970b308b98e7a47ae91b28d6007797974d871f8015c8",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/tigon/tg3_tso.bin.ihex",
+    "sha256": "ff967cad4b5dd77be0ee6ceba8323c8ab24b51ca7761d1a2e27ad3e9cdb83085",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/tigon/tg3_tso5.bin.ihex",
+    "sha256": "380e32bcf8bcb7c3d71ac4f4ff8e57e8f95f134f79692181d7875812927586f5",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/ttusb-budget/dspbootcode.bin.ihex",
+    "sha256": "25454460f34c5c81e25cff8398ffcb30470e0b3411d562cae8db3656ced90a5d",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/vicam/firmware.H16",
+    "sha256": "60a1c3d3f24ecfb1a04136f17a5d8d5eba1371d0282951db0b65e5189f378dbd",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/whiteheat.HEX",
+    "sha256": "91cf64a9989c5575e41d3d6d99a82c1b0e009069cd12fbb57d87e93eda66c802",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/whiteheat_loader.HEX",
+    "sha256": "7b8ac765a751f70f494532770ccbb5d8fc381a111766cc9778fecf9236d4e020",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/whiteheat_loader_debug.HEX",
+    "sha256": "0fbfc7da8adf4d39b1932a6e8fd269b294ca52f5d50c6ef319d2c0543fe52e25",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/yam/1200.bin.ihex",
+    "sha256": "f747c4b5d84376cdd6e8892794ad9feb095cf1b48ee536169d934e4aaed117a2",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/yam/9600.bin.ihex",
+    "sha256": "a67731d2dff4c26974fd4ab04308004f95878f3c8703db61138e95473d14245b",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/yamaha/ds1_ctrl.fw.ihex",
+    "sha256": "7016ae931107aeaa860b600483cdfa4b3ed8ea4cc449820727dbc69a928de72c",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/yamaha/ds1_dsp.fw.ihex",
+    "sha256": "fc2b6b3d8fb93170e4783b540b51cdbe480453a73ab16c413f7b26cbd784b881",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/yamaha/ds1e_ctrl.fw.ihex",
+    "sha256": "b93adca054bd7d2b72cdc6eaadf29fe4802c3cfe57c84e00fbee1491a8a18d9a",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "firmware/yamaha/yss225_registers.bin.ihex",
+    "sha256": "199edbda825454b82df2d52867ebfad65ae7c293eeaa553bfd8faf1e7135a108",
+    "required_for_r3c": false,
+    "kind": "firmware_payload"
+  },
+  {
+    "path": "tools/dtc",
+    "sha256": "bee0f64edede949e0f0dea330d6fc74c25b98776d7a567c894a03239a9b0ae1e",
+    "required_for_r3c": true,
+    "kind": "host_tool"
+  },
+  {
+    "path": "tools/mkdtimg",
+    "sha256": "1ba4c77fae322a6f03b43957b181cb32cfe178afcd6842df2545d4d7165a218d",
+    "required_for_r3c": false,
+    "kind": "host_tool"
+  },
+  {
+    "path": "tools/ufdt_apply_overlay",
+    "sha256": "a68929b3b84894cbc2f372dd71e4536169aa9411ea66ce5620746f1b0ab8cfeb",
+    "required_for_r3c": false,
+    "kind": "host_tool"
+  }
+]

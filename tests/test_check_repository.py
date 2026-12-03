@@ -32,6 +32,13 @@ class VersionTests(unittest.TestCase):
     def test_accepts_planned_version_without_tag(self):
         self.assertEqual(check_version(self.root), [])
 
+    def test_accepts_dated_snapshot_without_tag(self):
+        self.write("VERSION", "0.3.0-r3c\n")
+        self.write("CHANGELOG.md", "## [0.3.0-r3c] - 2026-12-03\n")
+        self.assertEqual(check_version(self.root), [])
+        self.write("VERSION", "0.3.0-rc.01\n")
+        self.assertTrue(check_version(self.root))
+
     def test_rejects_tag_without_dated_entry(self):
         self.assertTrue(check_version(self.root, "v0.0.1"))
 

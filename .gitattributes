@@ -20,3 +20,9 @@ VERSION text eol=lf
 *.jpeg binary
 *.gif binary
 *.webp binary
+
+# Preserve the frozen upstream bytes, including legacy encodings and patches.
+kernel/** -text -whitespace
+patches/candidate-r2/*.patch -text -whitespace
+patches/candidate-r3/*.patch -text -whitespace
+patches/candidate-r3c/*.patch -text -whitespace

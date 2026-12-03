@@ -9,7 +9,6 @@
 /[Vv]endor/
 /[Rr][Oo][Mm]/
 /[Gg][Aa]pps/
-/[Kk]ernel/
 /[Rr]oot/
 /[Dd]roidspaces/
 /[Ww][Ss][Ll]/
@@ -119,3 +118,23 @@ node_modules/
 *.swp
 .DS_Store
 Thumbs.db
+
+# Kernel source is tracked. Locally restored touchscreen/legacy firmware and
+# upstream host executables must stay outside the public source snapshot.
+/kernel/firmware/**/*.ihex
+/kernel/firmware/**/*.HEX
+/kernel/firmware/**/*.H16
+/kernel/drivers/input/touchscreen/**/*.i
+/kernel/drivers/input/touchscreen/**/*.ili
+/kernel/drivers/input/touchscreen/**/dsp_isp.h
+/kernel/tools/dtc
+/kernel/tools/mkdtimg
+/kernel/tools/ufdt_apply_overlay
+
+# Frozen upstream source templates and public trust anchor.
+!/kernel/KernelSU/kernel/.vscode/
+!/kernel/KernelSU/kernel/.vscode/c_cpp_properties.json
+!/kernel/KernelSU/kernel/.vscode/generate_compdb.py
+!/kernel/KernelSU/kernel/.vscode/tasks.json
+!/kernel/certs/verity.x509.pem
+!/kernel/scripts/Makefile.dtbo
