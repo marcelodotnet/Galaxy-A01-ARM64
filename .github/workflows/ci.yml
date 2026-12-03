@@ -14,7 +14,7 @@ permissions:
 jobs:
   repository:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - name: Check out repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -32,6 +32,17 @@ jobs:
 
       - name: Run offline tests
         run: python3 -B -m unittest discover -s tests -v
+
+      - name: Check installer invariants with optimized Python
+        run: |
+          python3 -B -O -m unittest discover -s tests -p test_flash_pair.py
+          python3 -B -OO -m unittest discover -s tests -p test_flash_pair.py
+
+      - name: Check kernel source invariants without building or using a device
+        run: |
+          bash -n scripts/build_kernel_r3c.sh
+          python3 -B tests/kabi/cgroup_ext_regression.py kernel
+          python3 -B tests/kabi/bakasu_static_checks.py kernel
 
       - name: Validate pull request title
         if: github.event_name == 'pull_request'
