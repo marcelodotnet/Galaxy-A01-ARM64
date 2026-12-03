@@ -1,0 +1,25 @@
+Subject: KernelSU: manual sucompat hook propagates escape_with_root_profile() failure
+
+The manual-hook path ignored the result of escape_with_root_profile() and redirected
+/system/bin/su to ksud/sh anyway. It now returns the error and leaves the exec untouched.
+
+diff --git a/KernelSU/kernel/feature/sucompat.c b/KernelSU/kernel/feature/sucompat.c
+index aa4a13eb..315c144b 100644
+--- a/KernelSU/kernel/feature/sucompat.c
++++ b/KernelSU/kernel/feature/sucompat.c
+@@ -368,7 +368,14 @@ static inline int do_ksu_handle_execveat_sucompat(int *fd, const char *filename,
+ 
+     pr_info("do_execveat_common su found\n");
+ 
+-    escape_with_root_profile();
++    {
++        int err = escape_with_root_profile();
++        if (err) {
++            /* Do not redirect to ksud/sh when the credentials were not changed. */
++            pr_err("escape_with_root_profile failed: %d\n", err);
++            return err;
++        }
++    }
+ 
+     pending_sucompat = ksu_sulog_capture_sucompat_manual(filename, *argv, GFP_KERNEL);
+ 

@@ -1,0 +1,319 @@
+{
+  "original_manifest_sha256": "f776d5f828161451eada9ad431858daa06519b4ff6c55c8e76df5e1566bd35f6",
+  "historical_verified_entries": 78,
+  "note": "Historical artifact identifiers and hashes. Entries are not download links. Public build adapters and the effective config are sanitized derivatives.",
+  "artifacts": [
+    {
+      "name": "off-ds-full-r3c/boot.img",
+      "sha256": "446d007a0637172bfa945dd2400f57e4a10e394be44368f783dbc15ae17e4db6"
+    },
+    {
+      "name": "off-ds-full-r3c/arch/arm64/boot/Image",
+      "sha256": "f0005d24e62b9b00aaf6444c02657f55fe1732ebb50077c073cd132da0714236"
+    },
+    {
+      "name": "off-ds-full-r3c/arch/arm64/boot/Image.gz",
+      "sha256": "b57a034e510f831007354038d653b6b455f12caba9922b36bc818658d925b176"
+    },
+    {
+      "name": "off-ds-full-r3c/Module.symvers",
+      "sha256": "650a35c74cc55c8ac8cf87e16890689330dfc81c7f68076ae891cd9034578d31"
+    },
+    {
+      "name": "off-ds-full-r3c/.config",
+      "sha256": "1c57699304f029ab2d96027e1ef0e477bf6d83315c493401bda5bd7def566805"
+    },
+    {
+      "name": "off-ds-full-r3c/System.map",
+      "sha256": "5250d5ae7ed568b69c00423e3087fd3474cf5670212690f2e75c000323ff4bdc"
+    },
+    {
+      "name": "off-ds-full-r3c/boot-verify.json",
+      "sha256": "dcadba21c999591fa0cfb99f0a5d8ca5306935a3fc9e97a92b8661cfc16f1cda"
+    },
+    {
+      "name": "off-rollback-r2c/boot.img",
+      "sha256": "9ad61dc508d5ba061533006b3ce910320cabea4a0ea9d6619a63fdca229b601f"
+    },
+    {
+      "name": "off-rollback-r2c/arch/arm64/boot/Image.gz",
+      "sha256": "6ed00deae949d0bd79a6f7b26ad31b17cf03bd6d2881c19f84ec639412caa5f4"
+    },
+    {
+      "name": "off-rollback-r2c/Module.symvers",
+      "sha256": "d70066b1c0bf9b127bd9508057fc63b8b4830219df5f7c4d70a4867d08c16ae1"
+    },
+    {
+      "name": "off-rollback-r2c/.config",
+      "sha256": "de2198b7094d838ee027d40d1109489e610c5b8ee15c5eab771edef5ec3f0d25"
+    },
+    {
+      "name": "boot-A.img",
+      "sha256": "1d3e0d01c9988f8a7510bd91e5bcb5c95ba7f24b1100aefb79d03bc4bf89b3b5"
+    },
+    {
+      "name": "super-v020.raw",
+      "sha256": "b8a15295e1105a8c44e79c9af1e9d3f90a937621f4887239010a450e7711af09"
+    },
+    {
+      "name": "vendorA-v020.img",
+      "sha256": "f901af3021aaf1e5940d35fb7e35ad1e8c6538b563ecf98eed77bb48a0857796"
+    },
+    {
+      "name": "kabi-audit-r3c.json",
+      "sha256": "8ed8d4a5d12f6b9e49334d6455fcb3818de1795ea39612a747a5017905c972cc"
+    },
+    {
+      "name": "module-matrix-r3c.json",
+      "sha256": "b27917f70b2f671af7bb998551d3541786c5af4f6445a320e28f66f60cc70945"
+    },
+    {
+      "name": "kabi-audit-r2c-control.json",
+      "sha256": "ab2d340001e1ff4c87da5430ea39b42ac1b8107f90795d4850a11c35ce4d36c6"
+    },
+    {
+      "name": "module-matrix-r3b.json",
+      "sha256": "b27917f70b2f671af7bb998551d3541786c5af4f6445a320e28f66f60cc70945"
+    },
+    {
+      "name": "module-matrix-r3b.md",
+      "sha256": "723d7896c41425492811ec2092ae8c03d4f4507e4b66adefe83a2d74ace8606e"
+    },
+    {
+      "name": "init-modprobe-check-vendorA.json",
+      "sha256": "3abb8ae44d7ef648a61cc6c86a61a0edf21e23e266bd54d512e461d1ffe2e050"
+    },
+    {
+      "name": "patches/candidate-r2/0001-seq_file-disallow-extremely-large-seq-buffer-allocations.patch",
+      "sha256": "0a049248ad83b111dc292d15cb3de4ee34217e3650f7cfa3df7c2499c1ed97fb"
+    },
+    {
+      "name": "patches/candidate-r2/0002-cgroup-report-alias-link-failures-and-remove-aliases.patch",
+      "sha256": "fe313740925804f8bbb7a48195f6f2e9d7db2cd6b931723bd427ab3ffdb25872"
+    },
+    {
+      "name": "patches/candidate-r2/0003-KernelSU-keep-ksu-domain-enforcing-check-allocations.patch",
+      "sha256": "5a2bea9190b4d8f470b8fa3d2d63d5fbc03892613024b86ab9c688b7189fe109"
+    },
+    {
+      "name": "patches/candidate-r2/0004-KernelSU-sucompat-propagate-escape-failure.patch",
+      "sha256": "95e8cf2f9d1765ab6cd55084284bbc49373e52be6b57ad39bf92a36dd8f08ccc"
+    },
+    {
+      "name": "patches/candidate-r3/0005-a01q-keep-the-stock-kernel-ABI-with-DS-Full-features.patch",
+      "sha256": "884f47b4e09f254bd67d33c35cb14b04fe1d5507f7671a73559dd902d26a88c2"
+    },
+    {
+      "name": "patches/candidate-r3/0006-KernelSU-refuse-runtime-permissive-requests.patch",
+      "sha256": "2172cec8826145249860682e911177742054061a05e34c010411a41902be5b83"
+    },
+    {
+      "name": "patches/a01q-v030-base.config",
+      "sha256": "dcff4a69c572d16f8e4b1f57075eb7d2edf3c4e65d78e4dca80c792158fe1410"
+    },
+    {
+      "name": "patches/a01q-v030-docker.config",
+      "sha256": "0f5ab7791ed4a122d0b6c1a8b212803e57c798cae423c973a640971c69f98e8d"
+    },
+    {
+      "name": "patches/a01q-v030-droidspaces-kabi.config",
+      "sha256": "f646c84295a96b2f9825c898d4e12ad77062a618836f753b3cd1fc69070888a1"
+    },
+    {
+      "name": "patches/a01q-v030-droidspaces.config",
+      "sha256": "d25228e76ea35273bcc124812cc9078ea56b0f33569ec00cc2c81b5be118c55d"
+    },
+    {
+      "name": "patches/a01q-v030-r2.config",
+      "sha256": "203faa862fe11d7d676a1a19dfc68de91bc450f0195b74341514d01485e73717"
+    },
+    {
+      "name": "patches/a01q-v030-r3-kabi.config",
+      "sha256": "c4a863728f4e187a24efa47b315b9ba4235fc42122141728f6c107eb13d6d81f"
+    },
+    {
+      "name": "patches/a01q-v030-root.config",
+      "sha256": "bd37c144edcd43944dce449f07d8097e05172a5aa88be85b1c753b1a38a37302"
+    },
+    {
+      "name": "scripts/00-probe.sh",
+      "sha256": "72c257f50a3ba8542d2de2955b466a004e4f00bd185ad9851332109756de612d"
+    },
+    {
+      "name": "scripts/01-fetch-ravindu.sh",
+      "sha256": "b42d548a8327c8e9350546b57da26e014fb4483c03028e87b163b7cbf83c5a0e"
+    },
+    {
+      "name": "scripts/02-toolchain.sh",
+      "sha256": "c86d472859da7b973b66f89d9e840f75988fe052e7e5be77bb421d41fb943c56"
+    },
+    {
+      "name": "scripts/03-build.sh",
+      "sha256": "6d36efc67257eebfae4851c8f5dc9a622a864c9b3223f40a741fc1e1a88106ac"
+    },
+    {
+      "name": "scripts/05-pack-boot.sh",
+      "sha256": "201d3a8fa441329a5dc915e7e0e0a3e62849a93ad9749f8e36189f683a41e704"
+    },
+    {
+      "name": "scripts/06-audio-modules.sh",
+      "sha256": "aaa06c2c6d902182640090ebfe6e830f0f47a653e7aa4666a81825d9d1bbfba7"
+    },
+    {
+      "name": "scripts/07-layout-probe.sh",
+      "sha256": "e104b87ec281328e6a8a4d3f9412af101a83d99d793abd855c11859db3d9251d"
+    },
+    {
+      "name": "scripts/13-prima-module.sh",
+      "sha256": "88b5b02359ced2e8d68b612eabad1af0e718ac15fe7988f0f63c80455ab8a61e"
+    },
+    {
+      "name": "scripts/04-modcheck.py",
+      "sha256": "b35949d0851eac2a4e8ae604cb12b11e58ca08f55837d81dbb985943ff9e5c91"
+    },
+    {
+      "name": "scripts/08-modcompare.py",
+      "sha256": "9dc68b16733cb2dff1b9f0498d357f750511ecd3e63dcc28ea406eafecf6a359"
+    },
+    {
+      "name": "scripts/09-module-layout-diff.py",
+      "sha256": "548f70240c4f9b109d3623970444d0c4528f3d3afb44811b3c35e4bae8515e61"
+    },
+    {
+      "name": "scripts/10-prima-a01-port.py",
+      "sha256": "506e84d11a8484049c94bd06801813e67ab79d259129c3a9e448cb7ca0613518"
+    },
+    {
+      "name": "scripts/11-vendor-ds-full.py",
+      "sha256": "cc14b29eebd8c5485ef655189599582f6540d16b7dca4df787dfff68f0832a2d"
+    },
+    {
+      "name": "scripts/12-module-matrix.py",
+      "sha256": "d2f772ae13a51bfc965834331e51b03981cb5d5a11bf2eca6f7d5cf6879af42e"
+    },
+    {
+      "name": "scripts/14-init-modprobe-check.py",
+      "sha256": "ef931c181e2c44ed515da695305662d67c7fbbbab709e648d4ebced03c0d5688"
+    },
+    {
+      "name": "scripts/15-kabi-layout-audit.py",
+      "sha256": "a574dec8272371f48df25f4f40a2f1a32a2aaeb04da819493e54acad1e4ec819"
+    },
+    {
+      "name": "scripts/flash_pair.py",
+      "sha256": "c6935e0512dd393f4973877579958d722d65596f1f71fcfedd32a845487e8f16"
+    },
+    {
+      "name": "tests/cli_flow.py",
+      "sha256": "8b09911ede07bcb365f771f8c685bc6a831342f3fddc754c0391407fd962a11e"
+    },
+    {
+      "name": "tests/fake_device.py",
+      "sha256": "e85dc25ba12cbb5f351e30b28c93e1385596d98fbd4b0d40a39b0efd54a04e18"
+    },
+    {
+      "name": "tests/test_flash_pair.py",
+      "sha256": "64c06227d1fcfd164ef34069befbc9185531f7c3e66e68dc4a74e6376fd19cc4"
+    },
+    {
+      "name": "extras/a01q-compaction-guard/README.md",
+      "sha256": "c7bc996e9af657539deb24a93c16cbcfa43e38ce09c18b8c58c5e9fadc83d8e5"
+    },
+    {
+      "name": "extras/a01q-compaction-guard/module.prop",
+      "sha256": "846887456880311aedc06c9e86461971e6aaf88fbb618edb8045de8fcc49b132"
+    },
+    {
+      "name": "extras/a01q-compaction-guard/service.sh",
+      "sha256": "a0d7b41d516c2ce3c1532e5627f781444efe1595bda92b608ed763349c28f0a4"
+    },
+    {
+      "name": "config/flash-pair-deploy.example.json",
+      "sha256": "6a0fe8cd69fff3f248488a0bf35a1ab21c50c32fbba88a2e7f49dada8fe89678"
+    },
+    {
+      "name": "config/flash-pair-r3-deploy.example.json",
+      "sha256": "2c2b5d9efa2fe2a007a822849e854e2abd2dd01928d9dcea0e7ccd0ca0a21a7c"
+    },
+    {
+      "name": "config/flash-pair-r3-rollback.example.json",
+      "sha256": "9ba6c958a87d29bc23e101610a3b7119734aaa4b7b7ad656fc86740c28b63c24"
+    },
+    {
+      "name": "config/flash-pair-rollback.example.json",
+      "sha256": "7715c96c889ba2c49707bc0c756b927c43121c61713122815c3fd0831bb4ba1f"
+    },
+    {
+      "name": "patches/candidate-r3c/0007-cgroup-fix-extension-css_set-conversion-in-task-iterator.patch",
+      "sha256": "d8f9a1578a6a1647c23dcf6dabbf0083077f81cdeea7333aed5580294917af8f"
+    },
+    {
+      "name": "patches/candidate-r3c/0008-KernelSU-transactional-elevation-and-sepolicy-authorization.patch",
+      "sha256": "d1ea8aca1c9e8cc5ceb3dd566f07ba213f950de491ab968c93a57cc33cdb468f"
+    },
+    {
+      "name": "tests/fake_adb.py",
+      "sha256": "c76cf0113c15b71678b01ec8c949863b841a21df8f9d625d96d9717461aee487"
+    },
+    {
+      "name": "tests/kabi/cgroup_ext_regression.py",
+      "sha256": "e7184da3fdf11691ad6cb51bf342b1e6bbf4003caf995a67bf4e72fd4bad23f7"
+    },
+    {
+      "name": "tests/kabi/bakasu_static_checks.py",
+      "sha256": "68db8e7657c959761ae8a94f55e05e8604c121d550b9064a21052128fde301ce"
+    },
+    {
+      "name": "config/flash-pair-r3-emergency.example.json",
+      "sha256": "27136732015a96e67bcd8a5ef908053fc593c387dcff9544f6797f6464e2ee36"
+    },
+    {
+      "name": "EVIDENCIA-WIFI-VENDOR-r3c.txt",
+      "sha256": "ad7ae94eb3e2c15b40dfd634df4efc4868cce32f856ba3aa143f5904e40f65f5"
+    },
+    {
+      "name": "RESOLUCAO-CODEX-v0.3.0-r3c.md",
+      "sha256": "46638c7301c6cba29fe66147f55949bcf75589410dc153ba6c3330d319455bc8"
+    },
+    {
+      "name": "IMPLANTACAO-DS-FULL-r3b.md",
+      "sha256": "d78f7cb0fa02dd78bb348ed246e4481f2339cdb5bb9c54d9252d60e3bb6da5bc"
+    },
+    {
+      "name": "MATRIZ-MODULOS-DS-FULL-r3b.md",
+      "sha256": "957f1a3f0259e4f719d0a600d3e7430b2d167e3872bed6467a520ef24b23001d"
+    },
+    {
+      "name": "kabi-audit-r3b.json",
+      "sha256": "8dee260c21e772b51e1115829d66c679898eef6cfa3f0c2a9957ea01f3d43078"
+    },
+    {
+      "name": "RESOLUCAO-CODEX-v0.3.0-r3.md",
+      "sha256": "630a7a90115a009e8c30716dcb51e48b2ecb42c90cae9c65375485c2ca24dda4"
+    },
+    {
+      "name": "IMPLANTACAO-DS-FULL.md",
+      "sha256": "55e28f2e79241b42817929a16acddff52b0f16fdaaaab782226c7d2103a15bc4"
+    },
+    {
+      "name": "MATRIZ-MODULOS-DS-FULL.md",
+      "sha256": "e8e2e64f7fa1b944b99bd23ee078d2108bbfd2aba4ac46f2ae98db6860ecdfef"
+    },
+    {
+      "name": "test_flash_pair.log (private execution record)",
+      "sha256": "97cdfeb61ff4e65b03c8aa9a5c59c6511fc8504696d2c609c0a5eac5056e7356"
+    },
+    {
+      "name": "docs-repo-draft/OUTROS-ARQUIVOS-proposta.md",
+      "sha256": "9e374b771c1689808cce4123194dcb93fb453abce471d54ced79b817e86c0d0d"
+    },
+    {
+      "name": "docs-repo-draft/ROADMAP-proposta.md",
+      "sha256": "0c6ee8279685f1268c4761a58b835d1a3c335dc6bf5d9f94bb488b0d4fd3e852"
+    },
+    {
+      "name": "docs-repo-draft/docs/server-manager/README.md",
+      "sha256": "39ea7a80abb9c6cf11688bb262983d07de37bf3866b312e94285da9806913069"
+    }
+  ]
+}

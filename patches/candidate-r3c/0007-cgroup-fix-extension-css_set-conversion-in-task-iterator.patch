@@ -1,0 +1,45 @@
+Subject: cgroup: convert extension e_cset_node slots back to their css_set correctly (r3b defect)
+
+Apply after candidate-r3/0005. css_task_iter_advance_css_set() recovered the css_set with
+container_of(..., e_cset_node[ssid]) also for the extension subsystems (devices, pids), whose node lives
+in e_cset_node_ext[]: the computed pointer was 56 bytes past the real css_set (Codex, kernel/cgroup.c
+4366-4368). Add cset_from_e_cset_node(), the exact inverse of cset_e_cset_node(), and use it. A
+whitespace-collapsed scan of kernel/, include/, mm/, block/, net/, security/ and KernelSU found no
+other conversion or offset that assumes only the stock array. Regression test:
+tests/kabi/cgroup_ext_regression.py (fails on r3b for ids 6-7 by 56 bytes, passes on r3c).
+
+diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
+--- a/include/linux/cgroup-defs.h
++++ b/include/linux/cgroup-defs.h
+@@ -441,6 +441,18 @@
+ 	return &cset->e_cset_node_ext[ssid - CGROUP_SUBSYS_ABI_COUNT];
+ }
+ 
++/*
++ * Inverse of cset_e_cset_node(): the css_set that owns @node, the e_cset_node slot of
++ * subsystem @ssid. A stock id resolves through e_cset_node[], an extension id through
++ * e_cset_node_ext[]; using e_cset_node[] for an extension id would point past the css_set.
++ */
++static inline struct css_set *cset_from_e_cset_node(struct list_head *node, int ssid)
++{
++	if (ssid < CGROUP_SUBSYS_ABI_COUNT)
++		return container_of(node, struct css_set, e_cset_node[ssid]);
++	return container_of(node, struct css_set, e_cset_node_ext[ssid - CGROUP_SUBSYS_ABI_COUNT]);
++}
++
+ static inline struct cgroup_subsys_state __rcu **cgrp_subsys(struct cgroup *cgrp, int ssid)
+ {
+ 	if (ssid < CGROUP_SUBSYS_ABI_COUNT)
+diff --git a/kernel/cgroup.c b/kernel/cgroup.c
+--- a/kernel/cgroup.c
++++ b/kernel/cgroup.c
+@@ -4364,8 +4364,7 @@
+ 		}
+ 
+ 		if (it->ss) {
+-			cset = container_of(l, struct css_set,
+-					    e_cset_node[it->ss->id]);
++			cset = cset_from_e_cset_node(l, it->ss->id);
+ 		} else {
+ 			link = list_entry(l, struct cgrp_cset_link, cset_link);
+ 			cset = link->cset;

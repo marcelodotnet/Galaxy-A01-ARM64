@@ -1,0 +1,67 @@
+Subject: KernelSU: keep the ksu domain enforcing; check legacy policydb allocations
+
+BakaSU 239e1e88 made the ksu (su) domain permissive in apply_kernelsu_rules(). Remove that;
+the domain keeps its explicit allow rules, and socket ioctl xperms are granted explicitly
+for the su domain as source (permissive used to cover them through the netdomain and
+bluetoothdomain xperm restrictions). The 4.9 legacy path dereferenced two unchecked
+allocations (kcalloc of the policydb pair, kzalloc of the backup); both are now checked.
+
+diff --git a/KernelSU/kernel/selinux/rules.c b/KernelSU/kernel/selinux/rules.c
+index 4544b3d1..1a41f020 100644
+--- a/KernelSU/kernel/selinux/rules.c
++++ b/KernelSU/kernel/selinux/rules.c
+@@ -187,6 +187,10 @@ void apply_kernelsu_rules()
+     struct policydb *oldpolicydb, *newpolicydb, *tmpdb;
+ 
+     oldpolicydb = kcalloc(2, sizeof(*oldpolicydb), GFP_KERNEL);
++    if (!oldpolicydb) {
++        pr_err("failed to alloc policydb buffers; KernelSU rules not applied\n");
++        return;
++    }
+     newpolicydb = oldpolicydb + 1;
+     db = newpolicydb;
+ 
+@@ -194,7 +198,7 @@ void apply_kernelsu_rules()
+ 
+     ksu_lock_sel_mutex_legacy();
+ 
+-    len = ksu_dup_policydb(policydb_ptr, backup_policydb);
++    len = backup_policydb ? ksu_dup_policydb(policydb_ptr, backup_policydb) : -ENOMEM;
+     pr_info("len of ksu_dup_policydb (backup_db) output: %d", len);
+     if (len < 0) {
+         pr_err("failed to dup policydb");
+@@ -234,7 +238,11 @@ void apply_kernelsu_rules()
+ #endif
+ 
+     ksu_type(db, KERNEL_SU_DOMAIN, "domain");
+-    ksu_permissive(db, KERNEL_SU_DOMAIN);
++    /*
++     * a01q v0.3.0: the su domain is NOT made permissive. Its access comes only
++     * from the explicit allow/allowxperm rules below, so SELinux keeps enforcing
++     * for it and denials outside those rules stay denials.
++     */
+     ksu_typeattribute(db, KERNEL_SU_DOMAIN, "mlstrustedsubject");
+     ksu_typeattribute(db, KERNEL_SU_DOMAIN, "netdomain");
+     ksu_typeattribute(db, KERNEL_SU_DOMAIN, "bluetoothdomain");
+@@ -253,6 +261,21 @@ void apply_kernelsu_rules()
+         ksu_allowxperm(db, KERNEL_SU_DOMAIN, ALL, "fifo_file", ALL);
+         ksu_allowxperm(db, KERNEL_SU_DOMAIN, ALL, "chr_file", ALL);
+         ksu_allowxperm(db, KERNEL_SU_DOMAIN, ALL, "file", ALL);
++        /*
++         * a01q v0.3.0: without the permissive state, socket ioctls of the su
++         * domain would be limited by the netdomain/bluetoothdomain xperm rules
++         * (e.g. interface configuration for container networking). Grant them
++         * explicitly, for the su domain as source only.
++         */
++        ksu_allowxperm(db, KERNEL_SU_DOMAIN, ALL, "tcp_socket", ALL);
++        ksu_allowxperm(db, KERNEL_SU_DOMAIN, ALL, "udp_socket", ALL);
++        ksu_allowxperm(db, KERNEL_SU_DOMAIN, ALL, "rawip_socket", ALL);
++        ksu_allowxperm(db, KERNEL_SU_DOMAIN, ALL, "tun_socket", ALL);
++        ksu_allowxperm(db, KERNEL_SU_DOMAIN, ALL, "unix_stream_socket", ALL);
++        ksu_allowxperm(db, KERNEL_SU_DOMAIN, ALL, "unix_dgram_socket", ALL);
++        ksu_allowxperm(db, KERNEL_SU_DOMAIN, ALL, "netlink_route_socket", ALL);
++        ksu_allowxperm(db, KERNEL_SU_DOMAIN, ALL, "packet_socket", ALL);
++        ksu_allowxperm(db, KERNEL_SU_DOMAIN, ALL, "bluetooth_socket", ALL);
+     }
+ 
+     // our ksud triggered by init

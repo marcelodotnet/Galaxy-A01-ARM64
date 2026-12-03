@@ -1,0 +1,621 @@
+Subject: a01q: keep the stock SM-A015M kernel ABI with the DS Full features (kABI)
+
+Apply on top of patches/candidate-r2 0001-0004. The DS Full options change exactly five type
+definitions seen by genksyms (KBUILD_SYMTYPES diff against the stock-equivalent build):
+task_struct (SYSVIPC), user_struct (POSIX_MQUEUE), struct net (NF_TABLES), struct net_device
+(CGROUP_NET_PRIO, disabled by the r3 fragment) and the value of CGROUP_SUBSYS_COUNT
+(CGROUP_DEVICE, CGROUP_PIDS). This patch keeps every stock member at its stock offset:
+- the new task_struct, user_struct and struct net members move after the last stock member;
+- devices and pids become extension subsystems after the stock ones (stock ids unchanged);
+  css_set and cgroup keep stock-sized subsystem arrays; the extension slots live at the end of
+  css_set, after ancestor_ids[] in the cgroup allocation, and at the end of cgroup_root; all
+  cgroup core accesses go through cset_subsys/cset_e_cset_node/cgrp_subsys/cgrp_e_csets.
+The appended members are hidden from genksyms (__GENKSYMS__), the same mechanism as Android's
+KABI reservations: the layouts they would describe are prefix-identical to stock, which
+scripts/15-kabi-layout-audit.py verifies on the DWARF of every structure.
+diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
+--- a/include/linux/cgroup-defs.h
++++ b/include/linux/cgroup-defs.h
+@@ -37,11 +37,33 @@
+ 
+ /* define the enumeration of all cgroup subsystems */
+ #define SUBSYS(_x) _x ## _cgrp_id,
++#ifdef __GENKSYMS__
++#define SUBSYS_EXT(_x)	/* a01q kABI: the stock enumeration has no extension subsystems */
++#endif
+ enum cgroup_subsys_id {
+ #include <linux/cgroup_subsys.h>
+ 	CGROUP_SUBSYS_COUNT,
+ };
+ #undef SUBSYS
++#ifdef __GENKSYMS__
++#undef SUBSYS_EXT
++#endif
++
++#ifndef __GENKSYMS__
++/*
++ * a01q v0.3.0 kABI: number of subsystems of the stock kernel. Subsystem ids below
++ * it index the stock-sized arrays; the others use the extension storage.
++ */
++#define SUBSYS(_x) __a01q_abi_ ## _x ## _cgrp_id,
++#define SUBSYS_EXT(_x)
++enum {
++#include <linux/cgroup_subsys.h>
++	CGROUP_SUBSYS_ABI_COUNT,
++};
++#undef SUBSYS
++#undef SUBSYS_EXT
++#define CGROUP_SUBSYS_EXT_COUNT (CGROUP_SUBSYS_COUNT - CGROUP_SUBSYS_ABI_COUNT)
++#endif
+ 
+ /* bits in struct cgroup_subsys_state flags field */
+ enum {
+@@ -184,7 +206,11 @@
+ 	 * immutable after creation apart from the init_css_set during
+ 	 * subsystem registration (at boot time).
+ 	 */
++#ifdef __GENKSYMS__
+ 	struct cgroup_subsys_state *subsys[CGROUP_SUBSYS_COUNT];
++#else
++	struct cgroup_subsys_state *subsys[CGROUP_SUBSYS_ABI_COUNT];
++#endif
+ 
+ 	/*
+ 	 * List of csets participating in the on-going migration either as
+@@ -211,7 +237,11 @@
+ 	 * ->subsys[ssid]->cgroup->e_csets[ssid] and provides a way to
+ 	 * iterate through all css's attached to a given cgroup.
+ 	 */
++#ifdef __GENKSYMS__
+ 	struct list_head e_cset_node[CGROUP_SUBSYS_COUNT];
++#else
++	struct list_head e_cset_node[CGROUP_SUBSYS_ABI_COUNT];
++#endif
+ 
+ 	/* all css_task_iters currently walking this cset */
+ 	struct list_head task_iters;
+@@ -221,6 +251,11 @@
+ 
+ 	/* For RCU-protected deletion */
+ 	struct rcu_head rcu_head;
++#ifndef __GENKSYMS__
++	/* a01q v0.3.0 kABI: slots of the subsystems after CGROUP_SUBSYS_ABI_COUNT */
++	struct cgroup_subsys_state *subsys_ext[CGROUP_SUBSYS_EXT_COUNT];
++	struct list_head e_cset_node_ext[CGROUP_SUBSYS_EXT_COUNT];
++#endif
+ };
+ 
+ struct cgroup {
+@@ -272,7 +307,11 @@
+ 	u16 old_subtree_ss_mask;
+ 
+ 	/* Private pointers for each registered subsystem */
++#ifdef __GENKSYMS__
+ 	struct cgroup_subsys_state __rcu *subsys[CGROUP_SUBSYS_COUNT];
++#else
++	struct cgroup_subsys_state __rcu *subsys[CGROUP_SUBSYS_ABI_COUNT];
++#endif
+ 
+ 	struct cgroup_root *root;
+ 
+@@ -289,7 +328,11 @@
+ 	 * following lists all css_sets which point to this cgroup's css
+ 	 * for the given subsystem.
+ 	 */
++#ifdef __GENKSYMS__
+ 	struct list_head e_csets[CGROUP_SUBSYS_COUNT];
++#else
++	struct list_head e_csets[CGROUP_SUBSYS_ABI_COUNT];
++#endif
+ 
+ 	/*
+ 	 * list of pidlists, up to two for each namespace (one for procs, one
+@@ -319,6 +362,19 @@
+  * associated with a kernfs_root to form an active hierarchy.  This is
+  * internal to cgroup core.  Don't access directly from controllers.
+  */
++#ifndef __GENKSYMS__
++/*
++ * a01q v0.3.0 kABI: per-cgroup slots of the extension subsystems. struct cgroup
++ * keeps the stock layout (it ends with the flexible ancestor_ids[] and is embedded
++ * in struct cgroup_root), so the extension lives after ancestor_ids[] in the same
++ * allocation for non-root cgroups, and at the end of struct cgroup_root for roots.
++ */
++struct cgroup_ext {
++	struct cgroup_subsys_state __rcu *subsys[CGROUP_SUBSYS_EXT_COUNT];
++	struct list_head e_csets[CGROUP_SUBSYS_EXT_COUNT];
++};
++#endif
++
+ struct cgroup_root {
+ 	struct kernfs_root *kf_root;
+ 
+@@ -351,8 +407,55 @@
+ 
+ 	/* The name for this hierarchy - may be empty */
+ 	char name[MAX_CGROUP_ROOT_NAMELEN];
++#ifndef __GENKSYMS__
++	/* a01q v0.3.0 kABI: extension slots of the root cgroup (see cgroup_ext()) */
++	struct cgroup_ext cgrp_ext;
++#endif
+ };
+ 
++#ifndef __GENKSYMS__
++/* bytes to allocate for a non-root cgroup at @level, extension included */
++#define CGROUP_ALLOC_SIZE(level)						\
++	(sizeof(struct cgroup) + sizeof(int) * ((level) + 1) +			\
++	 __alignof__(struct cgroup_ext) + sizeof(struct cgroup_ext))
++
++static inline struct cgroup_ext *cgroup_ext(struct cgroup *cgrp)
++{
++	if (!cgrp->level)
++		return &container_of(cgrp, struct cgroup_root, cgrp)->cgrp_ext;
++	return (struct cgroup_ext *)ALIGN((unsigned long)&cgrp->ancestor_ids[cgrp->level + 1],
++					  __alignof__(struct cgroup_ext));
++}
++
++static inline struct cgroup_subsys_state **cset_subsys(struct css_set *cset, int ssid)
++{
++	if (ssid < CGROUP_SUBSYS_ABI_COUNT)
++		return &cset->subsys[ssid];
++	return &cset->subsys_ext[ssid - CGROUP_SUBSYS_ABI_COUNT];
++}
++
++static inline struct list_head *cset_e_cset_node(struct css_set *cset, int ssid)
++{
++	if (ssid < CGROUP_SUBSYS_ABI_COUNT)
++		return &cset->e_cset_node[ssid];
++	return &cset->e_cset_node_ext[ssid - CGROUP_SUBSYS_ABI_COUNT];
++}
++
++static inline struct cgroup_subsys_state __rcu **cgrp_subsys(struct cgroup *cgrp, int ssid)
++{
++	if (ssid < CGROUP_SUBSYS_ABI_COUNT)
++		return &cgrp->subsys[ssid];
++	return &cgroup_ext(cgrp)->subsys[ssid - CGROUP_SUBSYS_ABI_COUNT];
++}
++
++static inline struct list_head *cgrp_e_csets(struct cgroup *cgrp, int ssid)
++{
++	if (ssid < CGROUP_SUBSYS_ABI_COUNT)
++		return &cgrp->e_csets[ssid];
++	return &cgroup_ext(cgrp)->e_csets[ssid - CGROUP_SUBSYS_ABI_COUNT];
++}
++#endif
++
+ /*
+  * struct cftype: handler definitions for cgroup control files
+  *
+diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+--- a/include/linux/cgroup.h
++++ b/include/linux/cgroup.h
+@@ -439,7 +439,7 @@
+  * synchronization rules are the same as task_css_set_check().
+  */
+ #define task_css_check(task, subsys_id, __c)				\
+-	task_css_set_check((task), (__c))->subsys[(subsys_id)]
++	(*cset_subsys(task_css_set_check((task), (__c)), (subsys_id)))
+ 
+ /**
+  * task_css_set - obtain a task's css_set
+@@ -507,7 +507,7 @@
+ static inline bool task_css_is_root(struct task_struct *task, int subsys_id)
+ {
+ 	return task_css_check(task, subsys_id, true) ==
+-		init_css_set.subsys[subsys_id];
++		*cset_subsys(&init_css_set, subsys_id);
+ }
+ 
+ static inline struct cgroup *task_cgroup(struct task_struct *task,
+diff --git a/include/linux/cgroup_subsys.h b/include/linux/cgroup_subsys.h
+--- a/include/linux/cgroup_subsys.h
++++ b/include/linux/cgroup_subsys.h
+@@ -32,10 +32,6 @@
+ SUBSYS(memory)
+ #endif
+ 
+-#if IS_ENABLED(CONFIG_CGROUP_DEVICE)
+-SUBSYS(devices)
+-#endif
+-
+ #if IS_ENABLED(CONFIG_CGROUP_FREEZER)
+ SUBSYS(freezer)
+ #endif
+@@ -56,10 +52,6 @@
+ SUBSYS(hugetlb)
+ #endif
+ 
+-#if IS_ENABLED(CONFIG_CGROUP_PIDS)
+-SUBSYS(pids)
+-#endif
+-
+ /*
+  * The following subsystems are not supported on the default hierarchy.
+  */
+@@ -70,3 +62,27 @@
+ /*
+  * DO NOT ADD ANY SUBSYSTEM WITHOUT EXPLICIT ACKS FROM CGROUP MAINTAINERS.
+  */
++
++/*
++ * a01q v0.3.0 kABI: subsystems that the stock SM-A015M kernel does not have.
++ * They are listed after every other subsystem and through SUBSYS_EXT(), so the
++ * stock subsystems keep their ids and the stock-sized arrays in struct css_set
++ * and struct cgroup keep their layout (see cgroup-defs.h).
++ */
++#ifndef SUBSYS_EXT
++#define SUBSYS_EXT(_x) SUBSYS(_x)
++#define __A01Q_SUBSYS_EXT_DEFAULT
++#endif
++
++#if IS_ENABLED(CONFIG_CGROUP_DEVICE)
++SUBSYS_EXT(devices)
++#endif
++
++#if IS_ENABLED(CONFIG_CGROUP_PIDS)
++SUBSYS_EXT(pids)
++#endif
++
++#ifdef __A01Q_SUBSYS_EXT_DEFAULT
++#undef SUBSYS_EXT
++#undef __A01Q_SUBSYS_EXT_DEFAULT
++#endif
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -949,10 +949,6 @@
+ #ifdef CONFIG_EPOLL
+ 	atomic_long_t epoll_watches; /* The number of file descriptors currently watched */
+ #endif
+-#ifdef CONFIG_POSIX_MQUEUE
+-	/* protected by mq_lock	*/
+-	unsigned long mq_bytes;	/* How many bytes can be allocated to mqueue? */
+-#endif
+ 	unsigned long locked_shm; /* How many pages of mlocked shm ? */
+ 	unsigned long unix_inflight;	/* How many files in flight in unix sockets */
+ 	atomic_long_t pipe_bufs;  /* how many pages are allocated in pipe buffers */
+@@ -969,6 +965,11 @@
+ #if defined(CONFIG_PERF_EVENTS) || defined(CONFIG_BPF_SYSCALL)
+ 	atomic_long_t locked_vm;
+ #endif
++#if defined(CONFIG_POSIX_MQUEUE) && !defined(__GENKSYMS__)
++	/* a01q v0.3.0 kABI: not in the stock kernel; kept after the stock members. */
++	/* protected by mq_lock	*/
++	unsigned long mq_bytes;	/* How many bytes can be allocated to mqueue? */
++#endif
+ };
+ 
+ extern int uids_sysfs_init(void);
+@@ -1904,11 +1905,6 @@
+ 				     - initialized normally by setup_new_exec */
+ /* file system info */
+ 	struct nameidata *nameidata;
+-#ifdef CONFIG_SYSVIPC
+-/* ipc stuff */
+-	struct sysv_sem sysvsem;
+-	struct sysv_shm sysvshm;
+-#endif
+ #ifdef CONFIG_DETECT_HUNG_TASK
+ /* hung task detection */
+ 	unsigned long last_switch_count;
+@@ -2207,7 +2203,20 @@
+  *
+  * Do not put anything below here!
+  */
++#if defined(CONFIG_SYSVIPC) && !defined(__GENKSYMS__)
++	/*
++	 * a01q v0.3.0 kABI (arm64 only: thread_struct has a fixed size here).
++	 * The stock SM-A015M kernel has no SYSVIPC; keeping the IPC state after
++	 * every stock member preserves the offsets used by the stock modules.
++	 * Modules never allocate or embed task_struct.
++	 */
++	struct sysv_sem sysvsem;
++	struct sysv_shm sysvshm;
++#endif
+ };
++#if defined(CONFIG_SYSVIPC) && !defined(CONFIG_ARM64)
++#error "a01q kABI: SYSVIPC after thread_struct is only valid on arm64"
++#endif
+ 
+ #ifdef CONFIG_ARCH_WANTS_DYNAMIC_TASK_STRUCT
+ extern int arch_task_struct_size __read_mostly;
+diff --git a/include/net/net_namespace.h b/include/net/net_namespace.h
+--- a/include/net/net_namespace.h
++++ b/include/net/net_namespace.h
+@@ -112,9 +112,6 @@
+ #if defined(CONFIG_NF_CONNTRACK) || defined(CONFIG_NF_CONNTRACK_MODULE)
+ 	struct netns_ct		ct;
+ #endif
+-#if defined(CONFIG_NF_TABLES) || defined(CONFIG_NF_TABLES_MODULE)
+-	struct netns_nftables	nft;
+-#endif
+ #if IS_ENABLED(CONFIG_NF_DEFRAG_IPV6)
+ 	struct netns_nf_frag	nf_frag;
+ 	struct ctl_table_header *nf_frag_frags_hdr;
+@@ -145,6 +142,10 @@
+ #endif
+ 	struct sock		*diag_nlsk;
+ 	atomic_t		fnhe_genid;
++#if (defined(CONFIG_NF_TABLES) || defined(CONFIG_NF_TABLES_MODULE)) && !defined(__GENKSYMS__)
++	/* a01q v0.3.0 kABI: not in the stock kernel; kept after the stock members. */
++	struct netns_nftables	nft;
++#endif
+ };
+ 
+ #include <linux/seq_file_net.h>
+diff --git a/kernel/cgroup.c b/kernel/cgroup.c
+--- a/kernel/cgroup.c
++++ b/kernel/cgroup.c
+@@ -403,7 +403,7 @@
+ 					      struct cgroup_subsys *ss)
+ {
+ 	if (ss)
+-		return rcu_dereference_check(cgrp->subsys[ss->id],
++		return rcu_dereference_check(*cgrp_subsys(cgrp, ss->id),
+ 					lockdep_is_held(&cgroup_mutex));
+ 	else
+ 		return &cgrp->self;
+@@ -466,7 +466,7 @@
+ 		cgrp = cgroup_parent(cgrp);
+ 	} while (cgrp);
+ 
+-	css = init_css_set.subsys[ss->id];
++	css = *cset_subsys(&init_css_set, ss->id);
+ 	css_get(css);
+ out_unlock:
+ 	rcu_read_unlock();
+@@ -493,7 +493,7 @@
+ 	 * be and stay valid until the enclosing operation is complete.
+ 	 */
+ 	if (cft->ss)
+-		return rcu_dereference_raw(cgrp->subsys[cft->ss->id]);
++		return rcu_dereference_raw(*cgrp_subsys(cgrp, cft->ss->id));
+ 	else
+ 		return &cgrp->self;
+ }
+@@ -515,7 +515,7 @@
+ #define for_each_css(css, ssid, cgrp)					\
+ 	for ((ssid) = 0; (ssid) < CGROUP_SUBSYS_COUNT; (ssid)++)	\
+ 		if (!((css) = rcu_dereference_check(			\
+-				(cgrp)->subsys[(ssid)],			\
++				*cgrp_subsys((cgrp), (ssid)),			\
+ 				lockdep_is_held(&cgroup_mutex)))) { }	\
+ 		else
+ 
+@@ -776,6 +776,19 @@
+ #define CSS_SET_HASH_BITS	7
+ static DEFINE_HASHTABLE(css_set_table, CSS_SET_HASH_BITS);
+ 
++static unsigned long css_set_hash(struct cgroup_subsys_state *css[]);
++
++/* a01q v0.3.0 kABI: hash of a css_set's slots, stock and extension */
++static unsigned long css_set_hash_cset(struct css_set *cset)
++{
++	struct cgroup_subsys_state *tmpl[CGROUP_SUBSYS_COUNT];
++	int ssid;
++
++	for (ssid = 0; ssid < CGROUP_SUBSYS_COUNT; ssid++)
++		tmpl[ssid] = *cset_subsys(cset, ssid);
++	return css_set_hash(tmpl);
++}
++
+ static unsigned long css_set_hash(struct cgroup_subsys_state *css[])
+ {
+ 	unsigned long key = 0UL;
+@@ -802,8 +815,8 @@
+ 
+ 	/* This css_set is dead. unlink it and release cgroup and css refs */
+ 	for_each_subsys(ss, ssid) {
+-		list_del(&cset->e_cset_node[ssid]);
+-		css_put(cset->subsys[ssid]);
++		list_del(cset_e_cset_node(cset, ssid));
++		css_put(*cset_subsys(cset, ssid));
+ 	}
+ 	hash_del(&cset->hlist);
+ 	css_set_count--;
+@@ -866,8 +879,13 @@
+ 	 * associated with the same set of cgroups but different csses.
+ 	 * Let's first ensure that csses match.
+ 	 */
+-	if (memcmp(template, cset->subsys, sizeof(cset->subsys)))
+-		return false;
++	{
++		int ssid;
++
++		for (ssid = 0; ssid < CGROUP_SUBSYS_COUNT; ssid++)
++			if (template[ssid] != *cset_subsys(cset, ssid))
++				return false;
++	}
+ 
+ 	/*
+ 	 * Compare cgroup pointers in order to distinguish between
+@@ -949,7 +967,7 @@
+ 			 * @ss is not in this hierarchy, so we don't want
+ 			 * to change the css.
+ 			 */
+-			template[i] = old_cset->subsys[i];
++			template[i] = *cset_subsys(old_cset, i);
+ 		}
+ 	}
+ 
+@@ -1086,7 +1104,8 @@
+ 
+ 	/* Copy the set of subsystem state objects generated in
+ 	 * find_existing_css_set() */
+-	memcpy(cset->subsys, template, sizeof(cset->subsys));
++	for (ssid = 0; ssid < CGROUP_SUBSYS_COUNT; ssid++)
++		*cset_subsys(cset, ssid) = template[ssid];
+ 
+ 	spin_lock_irq(&css_set_lock);
+ 	/* Add reference counts and links from the new css_set. */
+@@ -1103,14 +1122,14 @@
+ 	css_set_count++;
+ 
+ 	/* Add @cset to the hash table */
+-	key = css_set_hash(cset->subsys);
++	key = css_set_hash_cset(cset);
+ 	hash_add(css_set_table, &cset->hlist, key);
+ 
+ 	for_each_subsys(ss, ssid) {
+-		struct cgroup_subsys_state *css = cset->subsys[ssid];
++		struct cgroup_subsys_state *css = *cset_subsys(cset, ssid);
+ 
+-		list_add_tail(&cset->e_cset_node[ssid],
+-			      &css->cgroup->e_csets[ssid]);
++		list_add_tail(cset_e_cset_node(cset, ssid),
++			      cgrp_e_csets(css->cgroup, ssid));
+ 		css_get(css);
+ 	}
+ 
+@@ -1585,15 +1604,15 @@
+ 		cgroup_finalize_control(scgrp, 0);
+ 
+ 		/* rebind */
+-		RCU_INIT_POINTER(scgrp->subsys[ssid], NULL);
+-		rcu_assign_pointer(dcgrp->subsys[ssid], css);
++		RCU_INIT_POINTER(*cgrp_subsys(scgrp, ssid), NULL);
++		rcu_assign_pointer(*cgrp_subsys(dcgrp, ssid), css);
+ 		ss->root = dst_root;
+ 		css->cgroup = dcgrp;
+ 
+ 		spin_lock_irq(&css_set_lock);
+ 		hash_for_each(css_set_table, i, cset, hlist)
+-			list_move_tail(&cset->e_cset_node[ss->id],
+-				       &dcgrp->e_csets[ss->id]);
++			list_move_tail(cset_e_cset_node(cset, ss->id),
++				       cgrp_e_csets(dcgrp, ss->id));
+ 		spin_unlock_irq(&css_set_lock);
+ 
+ 		/* default hierarchy doesn't enable controllers by default */
+@@ -1950,7 +1969,7 @@
+ 	cgrp->self.flags |= CSS_ONLINE;
+ 
+ 	for_each_subsys(ss, ssid)
+-		INIT_LIST_HEAD(&cgrp->e_csets[ssid]);
++		INIT_LIST_HEAD(cgrp_e_csets(cgrp, ssid));
+ 
+ 	init_waitqueue_head(&cgrp->offline_waitq);
+ 	INIT_WORK(&cgrp->release_agent_work, cgroup_release_agent);
+@@ -2497,9 +2516,9 @@
+ 			 * has its ->mg_dst_cset set.
+ 			 */
+ 			if (cset->mg_dst_cset)
+-				*dst_cssp = cset->mg_dst_cset->subsys[tset->ssid];
++				*dst_cssp = *cset_subsys(cset->mg_dst_cset, tset->ssid);
+ 			else
+-				*dst_cssp = cset->subsys[tset->ssid];
++				*dst_cssp = *cset_subsys(cset, tset->ssid);
+ 
+ 			return task;
+ 		}
+@@ -4433,7 +4452,7 @@
+ 	it->ss = css->ss;
+ 
+ 	if (it->ss)
+-		it->cset_pos = &css->cgroup->e_csets[css->ss->id];
++		it->cset_pos = cgrp_e_csets(css->cgroup, css->ss->id);
+ 	else
+ 		it->cset_pos = &css->cgroup->cset_links;
+ 
+@@ -5309,7 +5328,7 @@
+ 		ret = ss->css_online(css);
+ 	if (!ret) {
+ 		css->flags |= CSS_ONLINE;
+-		rcu_assign_pointer(css->cgroup->subsys[ss->id], css);
++		rcu_assign_pointer(*cgrp_subsys(css->cgroup, ss->id), css);
+ 
+ 		atomic_inc(&css->online_cnt);
+ 		if (css->parent)
+@@ -5335,7 +5354,7 @@
+ 		ss->css_offline(css);
+ 
+ 	css->flags &= ~CSS_ONLINE;
+-	RCU_INIT_POINTER(css->cgroup->subsys[ss->id], NULL);
++	RCU_INIT_POINTER(*cgrp_subsys(css->cgroup, ss->id), NULL);
+ 
+ 	wake_up_all(&css->cgroup->offline_waitq);
+ }
+@@ -5415,8 +5434,7 @@
+ 	int ret;
+ 
+ 	/* allocate the cgroup and its ID, 0 is reserved for the root */
+-	cgrp = kzalloc(sizeof(*cgrp) +
+-		       sizeof(cgrp->ancestor_ids[0]) * (level + 1), GFP_KERNEL);
++	cgrp = kzalloc(CGROUP_ALLOC_SIZE(level), GFP_KERNEL);
+ 	if (!cgrp)
+ 		return ERR_PTR(-ENOMEM);
+ 
+@@ -5434,11 +5452,12 @@
+ 		goto out_cancel_ref;
+ 	}
+ 
++	/* a01q kABI: cgroup_ext() needs root and level before housekeeping */
++	cgrp->root = root;
++	cgrp->level = level;
+ 	init_cgroup_housekeeping(cgrp);
+ 
+ 	cgrp->self.parent = &parent->self;
+-	cgrp->root = root;
+-	cgrp->level = level;
+ 	ret = cgroup_bpf_inherit(cgrp);
+ 	if (ret)
+ 		goto out_idr_free;
+@@ -5772,7 +5791,7 @@
+ 	 * pointer to this state - since the subsystem is
+ 	 * newly registered, all tasks and hence the
+ 	 * init_css_set is in the subsystem's root cgroup. */
+-	init_css_set.subsys[ss->id] = css;
++	*cset_subsys(&init_css_set, ss->id) = css;
+ 
+ 	have_fork_callback |= (bool)ss->fork << ss->id;
+ 	have_exit_callback |= (bool)ss->exit << ss->id;
+@@ -5858,7 +5877,7 @@
+ 	 * it during init.
+ 	 */
+ 	hash_add(css_set_table, &init_css_set.hlist,
+-		 css_set_hash(init_css_set.subsys));
++		 css_set_hash_cset(&init_css_set));
+ 
+ 	BUG_ON(cgroup_setup_root(&cgrp_dfl_root, 0));
+ 
+@@ -5867,7 +5886,7 @@
+ 	for_each_subsys(ss, ssid) {
+ 		if (ss->early_init) {
+ 			struct cgroup_subsys_state *css =
+-				init_css_set.subsys[ss->id];
++				*cset_subsys(&init_css_set, ss->id);
+ 
+ 			css->id = cgroup_idr_alloc(&ss->css_idr, css, 1, 2,
+ 						   GFP_KERNEL);
+@@ -5876,8 +5895,8 @@
+ 			cgroup_init_subsys(ss, false);
+ 		}
+ 
+-		list_add_tail(&init_css_set.e_cset_node[ssid],
+-			      &cgrp_dfl_root.cgrp.e_csets[ssid]);
++		list_add_tail(cset_e_cset_node(&init_css_set, ssid),
++			      cgrp_e_csets(&cgrp_dfl_root.cgrp, ssid));
+ 
+ 		/*
+ 		 * Setting dfl_root subsys_mask needs to consider the
+@@ -5910,17 +5929,17 @@
+ 		}
+ 
+ 		if (ss->bind)
+-			ss->bind(init_css_set.subsys[ssid]);
++			ss->bind(*cset_subsys(&init_css_set, ssid));
+ 
+ 		mutex_lock(&cgroup_mutex);
+-		css_populate_dir(init_css_set.subsys[ssid]);
++		css_populate_dir(*cset_subsys(&init_css_set, ssid));
+ 		mutex_unlock(&cgroup_mutex);
+ 	}
+ 
+ 	/* init_css_set.subsys[] has been updated, re-hash */
+ 	hash_del(&init_css_set.hlist);
+ 	hash_add(css_set_table, &init_css_set.hlist,
+-		 css_set_hash(init_css_set.subsys));
++		 css_set_hash_cset(&init_css_set));
+ 
+ 	WARN_ON(sysfs_create_mount_point(fs_kobj, "cgroup"));
+ 	WARN_ON(register_filesystem(&cgroup_fs_type));

@@ -1,0 +1,250 @@
+Subject: KernelSU: transactional elevation; SELinux administration needs more than uid 0
+
+Apply after candidate-r2/0003-0004 and candidate-r3/0006.
+- escape_with_root_profile(): setup_groups() and setup_selinux() now return errors; any failure
+  aborts the private cred (abort_creds) before commit_creds(), so no partial elevation is possible.
+  escape_to_root_for_init() does the same.
+- SET_SEPOLICY requires uid 0 and euid 0 AND the ksu domain AND CAP_MAC_ADMIN
+  (may_administer_sepolicy); a restricted App Profile, an ordinary app or the manager app is refused.
+- A sepolicy batch is all-or-nothing: one failing command (including -EPERM) discards the new policy.
+- Runtime rules may not allow/auditallow on the security class or on all classes.
+- The ksu domain loses security:{setenforce load_policy setbool setcheckreqprot setsecparam}.
+- handle_sepolicy() legacy path checks its kcalloc.
+
+diff --git a/KernelSU/kernel/policy/app_profile.c b/KernelSU/kernel/policy/app_profile.c
+--- a/KernelSU/kernel/policy/app_profile.c
++++ b/KernelSU/kernel/policy/app_profile.c
+@@ -41,11 +41,11 @@
+ static struct group_info root_groups = { .usage = ATOMIC_INIT(2) };
+ #endif
+ 
+-static void setup_groups(struct root_profile *profile, struct cred *cred)
++static int setup_groups(struct root_profile *profile, struct cred *cred)
+ {
+     if (profile->groups_count > KSU_MAX_GROUPS) {
+         pr_warn("Failed to setgroups, too large group: %d!\n", profile->uid);
+-        return;
++        return -EINVAL;
+     }
+ 
+     if (profile->groups_count == 1 && profile->groups[0] == 0) {
+@@ -53,14 +53,14 @@
+         if (cred->group_info)
+             put_group_info(cred->group_info);
+         cred->group_info = get_group_info(&root_groups);
+-        return;
++        return 0;
+     }
+ 
+     u32 ngroups = profile->groups_count;
+     struct group_info *group_info = groups_alloc(ngroups);
+     if (!group_info) {
+         pr_warn("Failed to setgroups, ENOMEM for: %d\n", profile->uid);
+-        return;
++        return -ENOMEM;
+     }
+ 
+     int i;
+@@ -70,7 +70,7 @@
+         if (!gid_valid(kgid)) {
+             pr_warn("Failed to setgroups, invalid gid: %d\n", gid);
+             put_group_info(group_info);
+-            return;
++            return -EINVAL;
+         }
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 9, 0)
+         group_info->gid[i] = kgid;
+@@ -82,6 +82,7 @@
+     groups_sort(group_info);
+     set_groups(cred, group_info);
+     put_group_info(group_info);
++    return 0;
+ }
+ 
+ // https://cs.android.com/android/_/android/kernel/common/+/5346453405bf12d7ed6003f45dd47b71744fe1be
+@@ -241,8 +242,17 @@
+         memcpy(&cred->cap_ambient, &profile->capabilities.effective, sizeof(cred->cap_ambient));
+     }
+ 
+-    setup_groups(profile, cred);
+-    setup_selinux(profile->selinux_domain, cred);
++    /*
++     * a01q v0.3.0 r3c: all-or-nothing. Groups and the SELinux domain are applied to the
++     * private cred first; any failure discards it (abort_creds), so no task is ever left
++     * with partially elevated credentials.
++     */
++    ret = setup_groups(profile, cred);
++    if (ret)
++        goto out_abort_creds;
++    ret = setup_selinux(profile->selinux_domain, cred);
++    if (ret)
++        goto out_abort_creds;
+ 
+     commit_creds(cred);
+ 
+@@ -277,7 +287,11 @@
+         return;
+     }
+ 
+-    setup_selinux(KERNEL_SU_CONTEXT, cred);
++    if (setup_selinux(KERNEL_SU_CONTEXT, cred)) {
++        pr_err("Failed to set init's ksu domain; credentials unchanged\n");
++        abort_creds(cred);
++        return;
++    }
+     commit_creds(cred);
+ }
+ 
+diff --git a/KernelSU/kernel/selinux/rules.c b/KernelSU/kernel/selinux/rules.c
+--- a/KernelSU/kernel/selinux/rules.c
++++ b/KernelSU/kernel/selinux/rules.c
+@@ -278,6 +278,17 @@
+         ksu_allowxperm(db, KERNEL_SU_DOMAIN, ALL, "bluetooth_socket", ALL);
+     }
+ 
++    /*
++     * a01q v0.3.0 r3c: allow-all above includes SELinux administration; take it back. With these
++     * bits removed (from every node the allow created, see add_rule_raw), a root shell cannot set
++     * permissive, load another policy or change booleans through selinuxfs.
++     */
++    ksu_deny(db, KERNEL_SU_DOMAIN, ALL, "security", "setenforce");
++    ksu_deny(db, KERNEL_SU_DOMAIN, ALL, "security", "load_policy");
++    ksu_deny(db, KERNEL_SU_DOMAIN, ALL, "security", "setbool");
++    ksu_deny(db, KERNEL_SU_DOMAIN, ALL, "security", "setcheckreqprot");
++    ksu_deny(db, KERNEL_SU_DOMAIN, ALL, "security", "setsecparam");
++
+     // our ksud triggered by init
+     ksu_allow(db, "init", KERNEL_SU_DOMAIN, ALL, ALL);
+ 
+@@ -464,6 +475,16 @@
+ 
+     switch (header->cmd) {
+     case KSU_SEPOLICY_CMD_NORMAL_PERM:
++        /*
++         * a01q r3c: runtime rules may not grant SELinux administration (security class:
++         * setenforce, load_policy, setbool...), neither directly nor through a class wildcard.
++         */
++        if ((header->subcmd == KSU_SEPOLICY_SUBCMD_NORMAL_PERM_ALLOW ||
++             header->subcmd == KSU_SEPOLICY_SUBCMD_NORMAL_PERM_AUDITALLOW) &&
++            (!args[2] || !strcmp(args[2], "security"))) {
++            pr_warn("sepol: refusing a rule on the security class or on all classes\n");
++            return -EPERM;
++        }
+         if (header->subcmd == KSU_SEPOLICY_SUBCMD_NORMAL_PERM_ALLOW) {
+             success = ksu_allow(db, args[0], args[1], args[2], args[3]);
+         } else if (header->subcmd == KSU_SEPOLICY_SUBCMD_NORMAL_PERM_DENY) {
+@@ -685,6 +706,11 @@
+     struct policydb *oldpolicydb, *newpolicydb, *tmpdb;
+ 
+     oldpolicydb = kcalloc(2, sizeof(*oldpolicydb), GFP_KERNEL);
++    if (!oldpolicydb) {
++        ret = -ENOMEM;
++        vfree(payload);
++        return ret;
++    }
+     newpolicydb = oldpolicydb + 1;
+     db = newpolicydb;
+ 
+@@ -734,10 +760,12 @@
+ 
+         ret = apply_one_sepolicy_cmd(db, &header, args);
+         if (ret < 0) {
+-            pr_err("sepol: cmd #%u failed, cmd=%u subcmd=%u.\n", cmd_index, header.cmd, header.subcmd);
+-        } else {
+-            success_cmd_count++;
++            /* a01q r3c: one failing command discards the whole batch (no partial policy). */
++            pr_err("sepol: cmd #%u failed (%d), cmd=%u subcmd=%u; batch discarded.\n", cmd_index, ret,
++                   header.cmd, header.subcmd);
++            goto out_drop_new_policy;
+         }
++        success_cmd_count++;
+         cmd_index++;
+     }
+ 
+diff --git a/KernelSU/kernel/selinux/selinux.c b/KernelSU/kernel/selinux/selinux.c
+--- a/KernelSU/kernel/selinux/selinux.c
++++ b/KernelSU/kernel/selinux/selinux.c
+@@ -59,12 +59,13 @@
+     return error;
+ }
+ 
+-void setup_selinux(const char *domain, struct cred *cred)
++int setup_selinux(const char *domain, struct cred *cred)
+ {
+     if (transive_to_domain(domain, cred, false)) {
+         pr_err("transive domain failed.\n");
+-        return;
++        return -EINVAL;
+     }
++    return 0;
+ }
+ 
+ void setup_ksu_cred_selinux(void)
+diff --git a/KernelSU/kernel/selinux/selinux.h b/KernelSU/kernel/selinux/selinux.h
+--- a/KernelSU/kernel/selinux/selinux.h
++++ b/KernelSU/kernel/selinux/selinux.h
+@@ -18,7 +18,7 @@
+ #define ZYGOTE_NEXT_DOMAIN "u:r:zygote_next:s0"
+ #define INIT_CONTEXT "u:r:init:s0"
+ 
+-void setup_selinux(const char *, struct cred *);
++int setup_selinux(const char *, struct cred *);
+ 
+ void setenforce(bool);
+ 
+diff --git a/KernelSU/kernel/supercall/dispatch.c b/KernelSU/kernel/supercall/dispatch.c
+--- a/KernelSU/kernel/supercall/dispatch.c
++++ b/KernelSU/kernel/supercall/dispatch.c
+@@ -1226,7 +1226,7 @@
+         .cmd = KSU_IOCTL_SET_SEPOLICY, 
+         .name = "SET_SEPOLICY", 
+         .handler = do_set_sepolicy, 
+-        .perm_check = only_root 
++        .perm_check = may_administer_sepolicy 
+     },
+     { 
+         .cmd = KSU_IOCTL_CHECK_SAFEMODE,
+diff --git a/KernelSU/kernel/supercall/internal.h b/KernelSU/kernel/supercall/internal.h
+--- a/KernelSU/kernel/supercall/internal.h
++++ b/KernelSU/kernel/supercall/internal.h
+@@ -9,6 +9,7 @@
+ 
+ bool only_manager(void);
+ bool only_root(void);
++bool may_administer_sepolicy(void);
+ bool manager_or_root(void);
+ bool always_allow(void);
+ bool allowed_for_su(void);
+diff --git a/KernelSU/kernel/supercall/perm.c b/KernelSU/kernel/supercall/perm.c
+--- a/KernelSU/kernel/supercall/perm.c
++++ b/KernelSU/kernel/supercall/perm.c
+@@ -5,6 +5,8 @@
+ #include "policy/allowlist.h"
+ 
+ #include "compat/kernel_compat.h"
++#include "selinux/selinux.h"
++#include <linux/capability.h>
+ 
+ bool only_manager(void)
+ {
+@@ -16,6 +18,20 @@
+     return ksu_get_uid_t(current_uid()) == 0;
+ }
+ 
++/*
++ * a01q v0.3.0 r3c: administering the SELinux policy (SET_SEPOLICY) needs uid 0 AND the unrestricted
++ * root domain (ksu) AND CAP_MAC_ADMIN. A restricted App Profile (other domain or capabilities
++ * dropped), an ordinary app and the manager app itself are refused.
++ */
++bool may_administer_sepolicy(void)
++{
++    if (ksu_get_uid_t(current_uid()) != 0 || ksu_get_uid_t(current_euid()) != 0)
++        return false;
++    if (!is_ksu_domain())
++        return false;
++    return capable(CAP_MAC_ADMIN);
++}
++
+ bool manager_or_root(void)
+ {
+     return ksu_get_uid_t(current_uid()) == 0 || is_manager();

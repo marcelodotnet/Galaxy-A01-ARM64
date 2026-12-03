@@ -1,0 +1,23 @@
+Subject: KernelSU: refuse runtime requests to make a domain permissive
+
+Apply after patches/candidate-r2 0003. BakaSU's sepolicy interface (supercall used by the
+manager, ksud and modules' sepolicy.rule) could turn any type permissive at runtime, which would
+undo the enforcing ksu domain and allow permissive container daemons. The command now fails with
+-EPERM and a kernel log line; enforce requests and explicit allow rules keep working.
+diff --git a/KernelSU/kernel/selinux/rules.c b/KernelSU/kernel/selinux/rules.c
+--- a/KernelSU/kernel/selinux/rules.c
++++ b/KernelSU/kernel/selinux/rules.c
+@@ -505,7 +505,12 @@
+         }
+ 
+         if (header->subcmd == KSU_SEPOLICY_SUBCMD_TYPE_STATE_PERMISSIVE) {
+-            success = ksu_permissive(db, args[0]);
++            /*
++             * a01q v0.3.0: no domain may be made permissive at runtime (manager,
++             * modules' sepolicy.rule, ksud). Rules must be explicit allow rules.
++             */
++            pr_warn("sepol: refusing to make type %s permissive\n", args[0]);
++            return -EPERM;
+         } else if (header->subcmd == KSU_SEPOLICY_SUBCMD_TYPE_STATE_ENFORCE) {
+             success = ksu_enforce(db, args[0]);
+         } else {

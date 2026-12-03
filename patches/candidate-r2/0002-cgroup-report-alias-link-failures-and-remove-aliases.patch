@@ -1,0 +1,46 @@
+Subject: cgroup: report alias link failures and remove aliases with their files
+
+Follow-up to the v0.3.0 noprefix alias links (candidate patch 0002). kernfs_create_link()
+failures were ignored; they are now logged (rate-limited) without failing the cgroup, since
+the real file exists. cgroup_rm_file() now also removes the prefixed alias, so file
+removal cycles do not leave stale links. No ABI change.
+
+diff --git a/kernel/cgroup.c b/kernel/cgroup.c
+index 2c6929856..c8aebca47 100644
+--- a/kernel/cgroup.c
++++ b/kernel/cgroup.c
+@@ -1476,6 +1476,14 @@ static void cgroup_rm_file(struct cgroup *cgrp, const struct cftype *cft)
+ 	}
+ 
+ 	kernfs_remove_by_name(cgrp->kn, cgroup_file_name(cgrp, cft, name));
++
++	/* Remove the prefixed alias created by cgroup_add_file(), if any. */
++	if (cft->ss && (cgrp->root->flags & CGRP_ROOT_NOPREFIX) &&
++	    !(cft->flags & CFTYPE_NO_PREFIX)) {
++		snprintf(name, CGROUP_FILE_NAME_MAX, "%s.%s",
++			 cft->ss->name, cft->name);
++		kernfs_remove_by_name(cgrp->kn, name);
++	}
+ }
+ 
+ /**
+@@ -3802,9 +3810,18 @@ static int cgroup_add_file(struct cgroup_subsys_state *css, struct cgroup *cgrp,
+ 	 */
+ 	if (cft->ss && (cgrp->root->flags & CGRP_ROOT_NOPREFIX) &&
+ 	    !(cft->flags & CFTYPE_NO_PREFIX)) {
++		struct kernfs_node *link;
++
+ 		snprintf(name, CGROUP_FILE_NAME_MAX, "%s.%s",
+ 			 cft->ss->name, cft->name);
+-		kernfs_create_link(cgrp->kn, name, kn);
++		link = kernfs_create_link(cgrp->kn, name, kn);
++		/*
++		 * The alias is optional: the real file exists and stays usable.
++		 * Never fail the cgroup for it, but do not hide the failure.
++		 */
++		if (IS_ERR(link))
++			pr_warn_ratelimited("cgroup: alias %s not created (%ld)\n",
++					    name, PTR_ERR(link));
+ 	}
+ 
+ 	return 0;
