@@ -4,7 +4,7 @@ Start with the [technical context](CONTEXTO_PROJETO.md) and [roadmap](ROADMAP.md
 
 ## Local checks
 
-From the repository root, use Git and Python 3.10 or newer. On Windows, you can run these commands from the repository in WSL.
+From the repository root, use Git and Python 3.11 or newer. On Windows, you can run these commands from the repository in WSL.
 
 ```bash
 python3 scripts/check_repository.py

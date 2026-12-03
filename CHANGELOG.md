@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-03
+
+- Integrate NikGapps Core with crDroid 10.13 ARM64 using a hash-pinned, offline build, a project-authored framework overlay, and sysconfig overrides for the base Google Play services OS-update components.
+- Add the experimental TWRP super installer, offline simulations for preflight, readback and recovery, and a record of the verified super-only write and protected-partition comparison.
+- Record Google sign-in, Play Store app installation and launch, the Store's ART `speed-profile` compilation, and limits on Play Protect certification and FRP validation.
+- Confirm SELinux Enforcing, FBE with CE unlocked, Wi-Fi in client mode on 2.4 GHz, and Adreno 505 rendering on the reference device. Record pending hardware and stability tests.
+- Document the temporary DeviceConfig mitigation for the stock kernel's app-compaction panic.
+
 ## [0.1.0] - 2026-12-01
 
 - Record the first complete crDroid 10.13 ARM64 boot with SELinux Enforcing, stock kernel and Adreno 505 acceleration.

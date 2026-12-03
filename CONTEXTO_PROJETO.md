@@ -1,7 +1,7 @@
 # Galaxy A01 ARM64 — relatório de contexto técnico
 
 - **Data de referência** — diagnóstico histórico em 27/11/2026; reinstalação e validação em 01/12/2026.
-- **Estado** — v0.0.1 publicada. O candidato local da v0.1.0 completou o primeiro boot em 01/12/2026 com crDroid ARM64, SELinux Enforcing, FBE CE disponível e aceleração Adreno 505. O candidato funcional foi mantido em cópia privada com SHA-256 verificado. Um reboot normal subsequente passou no teste de estabilidade curta.
+- **Estado** — v0.2.0 funcional com homologação parcial no Galaxy A01 de referência. O crDroid 10.13 ARM64 usa kernel stock e integra NikGapps Core. O primeiro boot ARM64 da v0.1.0 ocorreu em 01/12/2026. Os artefatos funcionais e registros detalhados ficam em armazenamento privado.
 - **Finalidade** — contexto técnico público e sanitizado para desenvolvimento incremental.
 - **Escopo** — Samsung Galaxy A01 SM-A015M/DS, smartphone + minicomputador Linux + microservidor.
 
@@ -13,7 +13,7 @@ O projeto pretende reaproveitar um Galaxy A01 brasileiro de 32 GB e 2 GB de RAM,
 
 O Android original é de 32 bits, embora o processador e o kernel sejam de 64 bits. Uma GSI ARM64 não é substituição direta para o ambiente stock: precisamos de um vendor e de uma cadeia de inicialização compatíveis. O kernel stock também não possui recursos essenciais para o Droidspaces, como PID namespaces. A estratégia é estudar o vendor original e uma base ARM64 comunitária, reconstruir a imagem lógica `super` quando possível e desenvolver um kernel compatível com o modelo exato.
 
-**Ponto de retomada:** investigar o impacto por cliente das negações `sysfs_kgsl`, validar telefonia com SIMs presentes e completar os testes de hardware e estabilidade prolongada. O [registro da v0.1.0](docs/arm64-bring-up-v0.1.0.md) documenta o estado observado e o patch textual.
+**Ponto de retomada.** A v0.1.0 reiniciava por kernel panic a cada ~21 minutos porque a compactação de apps do Android 14 recorre a `/proc/<pid>/reclaim` no kernel 4.9. Na v0.2.0, a mitigação temporária `activity_manager/use_compaction=false` permaneceu ativa após a instalação. A gravação exclusiva da `super` passou pelo readback integral e pela comparação das partições protegidas antes do reboot. Login Google, Play Store, FBE com CE desbloqueado, Wi-Fi em 2,4 GHz, Adreno 505 e SELinux Enforcing foram observados. A Play Store informa aparelho não certificado. Telefonia com SIMs, homologação de FRP e estabilidade por 24 horas seguem em aberto. Consulte os registros da [v0.1.0](docs/arm64-bring-up-v0.1.0.md) e da [v0.2.0](docs/v0.2.0-hardware-gapps.md).
 
 ## 2. Requisitos e decisões
 
@@ -34,7 +34,7 @@ O Android original é de 32 bits, embora o processador e o kernel sejam de 64 bi
 
 **Decisão de arquitetura:** Custom Vendor ARM64 como linha de desenvolvimento, sem dependência obrigatória do pacote de 7 GB. O objetivo é reaproveitar componentes compatíveis de uma base funcional, não converter binários proprietários ARM32 por simples troca de propriedades.
 
-**ROM preferencial para o primeiro teste:** crDroid 10.13 ARM64 Vanilla (Android 14). LineageOS 21 ARM64 e Evolution X 9.9.3 ARM64 são alternativas. A escolha final dependerá de compatibilidade, manutenção, desempenho real e qualidade visual.
+**ROM de referência.** crDroid 10.13 ARM64 (Android 14), a partir da GSI Vanilla com integração NikGapps Core na v0.2.0. LineageOS 21 ARM64 e Evolution X 9.9.3 ARM64 continuam como alternativas a validar por compatibilidade, manutenção, desempenho e qualidade visual.
 
 ## 3. Inventário confirmado do aparelho
 
@@ -67,7 +67,7 @@ Dados obtidos do diagnóstico ADB inicial, antes do desbloqueio, e dos logs subs
 | Partições dinâmicas | `true` |
 | SELinux stock | `Enforcing` |
 | Recovery no último registro | TWRP `3.7.0_12-smiley` |
-| Último estado validado | crDroid ARM64 por ADB com boot completo e Enforcing na primeira rodada de reboot |
+| Último estado validado | v0.2.0 com crDroid 10.13 ARM64, boot completo, SELinux Enforcing, FBE/CE e Play Store funcional |
 
 **Interpretação:** `armv8l` é a visão do ambiente de 32 bits e não contradiz `CONFIG_ARM64=y`. O kernel é ARM64; o userspace Android stock é ARM32. Um Android ARM64 exige compatibilidade de HALs, linker, VNDK, SELinux, init, módulos e firmware. A disponibilidade de uma GSI ARM64 não comprova compatibilidade com o A01.
 
@@ -290,7 +290,7 @@ A comparação anterior incluiu cinco famílias com imagens GSI ARM64 reportadas
 
 | ROM | Papel planejado | Observação |
 |---|---|---|
-| crDroid 10.13 (Android 14) | Primeira candidata; visual e personalização | GSI Vanilla / GApps Slim reportadas; confirmar arquivo, data, patch e compatibilidade |
+| crDroid 10.13 (Android 14) | Base ARM64 da referência, com homologação parcial | GSI Vanilla na v0.1.0, com NikGapps Core integrado pela v0.2.0 |
 | LineageOS 21 ARM64 | Referência mais simples para isolamento de problemas | Variantes TrebleDroid e Pre-QPR2 a investigar; `Light` não garante menor RAM, pode significar menos patches de compatibilidade |
 | Evolution X 9.9.3 ARM64 | Alternativa focada em visual Pixel e personalização | Avaliar manutenção do fork, estabilidade e RAM |
 | PixelOS ARM64 | Alternativa visual Pixel | GApps integradas em variantes reportadas; avaliar Slim e manutenção |
@@ -335,7 +335,7 @@ A arquitetura lógica acima não implica que o Droidspaces, o vendor e o Android
 
 A referência comunitária mencionada é o kernel de `ravindu644` para a família SM-A015F/G, com recursos do Droidspaces e root. Não foi demonstrada compatibilidade com SM-A015M/DS Binary 5, com o vendor ARM64 escolhido ou com crDroid. O nome do repositório ou a semelhança entre modelos não basta.
 
-Plano: partir do código-fonte que corresponda ao modelo/firmware, identificar defconfig, DTS, toolchain e módulos, compilar um baseline reproduzível e adicionar mudanças mínimas de conteinerização em commits separados. Se o kernel comunitário for utilizado, revisar diffs e licenças. Avaliar backports de segurança e recursos de rede sem prometer atualização para kernel mainline. Selecionar um único mecanismo de root (Magisk, BakaSU ou KernelSU compatível) depois de validar o boot e o suporte da versão; evitar empilhar soluções.
+Plano: partir do código-fonte que corresponda ao modelo/firmware, identificar defconfig, DTS, toolchain e módulos, compilar um baseline reproduzível e adicionar mudanças mínimas de conteinerização em commits separados. Se o kernel comunitário for utilizado, revisar diffs e licenças. Avaliar backports de segurança e recursos de rede sem prometer atualização para kernel mainline. Selecionar um único mecanismo de root depois de validar o boot e o suporte da combinação. Manter a integração do aplicativo independente do provedor.
 
 ### 7.2 Linux, desktop e perfis
 
@@ -349,9 +349,9 @@ Alpine AArch64/OpenRC é a preferência inicial pela leveza; Debian ARM64 poder�
 
 Serviços candidatos: OpenSSH, Nano, Crond, Python, Nginx, Git, monitoramento, Tailscale, AdGuard Home e outros serviços realmente necessários. Docker e Portainer são opcionais, não pré-requisitos para o funcionamento inicial. Priorizar serviços nativos do Alpine em 2 GB de RAM.
 
-### 7.3 Gerenciador local futuro
+### 7.3 Galaxy Server Manager
 
-Um painel/aplicativo próprio pode consolidar: estado do dispositivo, perfis de operação, iniciar/parar Linux e desktop, serviços OpenRC, rede IPv4/IPv6, VPN, armazenamento, energia, atualização, logs, backup e diagnóstico. O backend privilegiado deve ter comandos explicitamente permitidos e autenticação; não expor shell root arbitrário via HTTP. Inicialmente utilizar Droidspaces, terminal e painéis já existentes. Desenvolver o gerenciador somente após a plataforma funcionar.
+O [Galaxy Server Manager](docs/server-manager/README.md) é a proposta de aplicativo para estado, perfis, Linux e desktop, serviços, rede, VPN, armazenamento, energia, atualização, logs, backup e diagnóstico. A plataforma de referência é o Galaxy A01 e Wi-Fi é obrigatório na homologação. O aplicativo terá versionamento independente da ROM, com detecção de capacidades e adaptadores para outras ROMs ARM64, famílias de kernel e provedores de root. O backend privilegiado deve autenticar clientes e limitar operações a uma lista explícita. Os gates G0–G5 registram evidência por combinação de plataforma.
 
 ## 8. Energia, estabilidade e segurança
 
@@ -418,13 +418,13 @@ O repositório oficial é [marcelodotnet/Galaxy-A01-ARM64](https://github.com/ma
 - Revisar o diff, o índice e os commits candidatos antes de publicar. A [política de segurança](SECURITY.md) rege a divulgação e o tratamento de informações privadas.
 - Separar produção de artefatos e aplicação no aparelho. Mudanças de risco exigem verificação prévia, confirmação específica e simulação quando viável.
 
-`VERSION` identifica a v0.1.0. O [changelog](CHANGELOG.md) registra as datas da v0.0.1 e da v0.1.0. A [licença MIT](LICENSE) cobre o material original. A [política de licenciamento](LICENSING.md) explica a preservação das licenças upstream e as restrições de redistribuição.
+`VERSION` identifica a v0.2.0. O [changelog](CHANGELOG.md) registra os marcos versionados e suas datas. A [licença MIT](LICENSE) cobre o material original. A [política de licenciamento](LICENSING.md) explica a preservação das licenças upstream e as restrições de redistribuição.
 
 ## 11. Ordem de retomada
 
 ### Próxima etapa — hardware e estabilidade
 
-O primeiro boot completo e um reboot normal foram confirmados com ADB. A próxima etapa mede estabilidade prolongada, chamadas e dados por SIM, e confirma as funções físicas por item. Investigar negações de `sysfs_kgsl` e o conflito observado de FBE sem alterar a imagem funcional durante o diagnóstico.
+A v0.2.0 completou o boot e confirmou as funções descritas no [registro de validação](docs/v0.2.0-hardware-gapps.md). Em futuras rodadas autorizadas, medir estabilidade por 24 horas, chamadas e dados por SIM e os itens físicos ainda em aberto. Preservar a mitigação temporária do kernel enquanto ela for necessária. Tratar avisos de GPU, FBE, FRP e certificação como diagnósticos separados das funções já observadas.
 
 ### Antes de qualquer trabalho que altere o aparelho
 
@@ -442,12 +442,12 @@ Confirmar disponibilidade e integridade do firmware de recuperação, geometria 
 | 5 | Obtenção e engenharia de donor ARM64 | Candidato baixado e ABI AArch64 observada. Compatibilidade Binary 5 pendente. |
 | 6 | Imagens ARM64 coerentes e dimensionamento | Boot/super gravados e readback verificado; userdata/metadata limpos; vbmeta ativo preservado. Operador aceitou risco de bateria inconclusiva. Runtime ICE/TEE e hardware pendentes. |
 | 7 | Boot Android ARM64 e teste de hardware | Primeiro boot completo, Adreno 505 e um reboot normal verificados. Telefonia, hardware detalhado e estabilidade prolongada pendentes. |
-| 8 | crDroid/GApps e escolha definitiva de interface | crDroid 10.13 Vanilla com primeiro boot confirmado. GApps pendentes. |
+| 8 | crDroid/GApps e escolha de interface | v0.2.0 com NikGapps Core instalada e readback confirmado. Login, Play Store e instalação de app verificados. Homologação parcial. |
 | 9 | Kernel personalizado, root, Droidspaces | Pendente; validar progressivamente |
 | 10 | Alpine AArch64, SSH e serviços básicos | Pendente |
 | 11 | Desktop, X11, periféricos e perfis | Pendente |
 | 12 | Energia, AutoBoot, estabilidade e segurança | Pendente |
-| 13 | Gerenciador próprio e documentação de manutenção | Pendente; depois da plataforma funcional |
+| 13 | Galaxy Server Manager e documentação de manutenção | Especificação proposta. Implementação e gates G0–G5 pendentes. |
 
 Não usar percentual arbitrário como prova de progresso. A complexidade e o esforço restantes não são proporcionais ao número de etapas.
 

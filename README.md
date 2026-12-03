@@ -6,9 +6,9 @@ A research and engineering project for the Samsung Galaxy A01 SM-A015M/DS (`a01q
 
 ## Status
 
-**The v0.1.0 candidate reached the first crDroid ARM64 boot with SELinux Enforcing, the stock kernel, and Adreno 505 acceleration.** One subsequent normal reboot and CE unlock were verified. The experimental boot milestone is described in the [v0.1.0 bring-up report](docs/arm64-bring-up-v0.1.0.md).
+**v0.2.0 runs crDroid 10.13 ARM64 with partial validation on the Galaxy A01.** NikGapps Core integration supports Google sign-in and the Play Store. Device checks confirmed SELinux Enforcing, FBE with CE unlocked, Wi-Fi on 2.4 GHz, and Adreno 505 rendering. The stock kernel remains in use with a temporary app-compaction mitigation.
 
-The stock baseline pairs a 64-bit kernel with a 32-bit Android userspace. Booting ARM64 Android requires a compatible vendor and boot stack. The target functionality, including telephony, Google Play, and native Linux containers, still needs on-device validation.
+The Play Store reports that the device is uncertified. SIM service, full hardware coverage, FRP behavior, and 24-hour stability remain open. The [v0.2.0 validation record](docs/v0.2.0-hardware-gapps.md) describes the installation and test scope. The [v0.1.0 report](docs/arm64-bring-up-v0.1.0.md) records the first ARM64 boot from a stock baseline with 32-bit Android userspace.
 
 ## Repository guide
 
@@ -16,12 +16,13 @@ The stock baseline pairs a 64-bit kernel with a 32-bit Android userspace. Bootin
 | --- | --- |
 | [Technical context](CONTEXTO_PROJETO.md) | Stock observations, architecture, risks, and unresolved questions (Brazilian Portuguese) |
 | [Roadmap](ROADMAP.md) and [changelog](CHANGELOG.md) | Milestones and release notes |
+| [Galaxy Server Manager](docs/server-manager/README.md) | Proposed application architecture, portability, and qualification gates |
 | [Contributing](CONTRIBUTING.md) and [security](SECURITY.md) | Local checks, commit conventions, publication review, and private reporting |
 | [Repository checks](scripts/check_repository.py) and [tests](tests/test_check_repository.py) | Offline checks for version metadata and repository contents |
 | [GitHub Actions](.github/workflows/ci.yml) | CI for pushes, pull requests, and release tags |
 | [MIT License](LICENSE) and [licensing policy](LICENSING.md) | Original material, upstream licenses, and redistribution limits |
 
-From the repository root in a Python 3.10+ environment with Git:
+From the repository root in a Python 3.11+ environment with Git:
 
 ```bash
 python3 scripts/check_repository.py

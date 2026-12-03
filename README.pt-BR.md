@@ -6,9 +6,9 @@ Projeto de pesquisa e engenharia para o Samsung Galaxy A01 SM-A015M/DS (`a01q`, 
 
 ## Estado do projeto
 
-**O candidato da v0.1.0 completou o primeiro boot do crDroid ARM64 com SELinux Enforcing, kernel stock e aceleração Adreno 505.** Um reboot normal subsequente e o desbloqueio CE passaram na verificação. O [relatório da v0.1.0](docs/arm64-bring-up-v0.1.0.md) registra o alcance e os limites do teste.
+**A v0.2.0 executa crDroid 10.13 ARM64 no Galaxy A01 com homologação parcial.** A integração do NikGapps Core permite login Google e uso da Play Store. As verificações no aparelho confirmaram SELinux Enforcing, FBE com CE desbloqueado, Wi-Fi em 2,4 GHz e renderização na Adreno 505. O kernel stock continua em uso com uma mitigação temporária da compactação de apps.
 
-A base stock combina um kernel de 64 bits com um Android de 32 bits. Inicializar Android ARM64 exige vendor e cadeia de boot compatíveis. A telefonia, o Google Play e os contêineres Linux nativos ainda dependem de validação no aparelho.
+A Play Store informa que o aparelho não é certificado. Telefonia com SIM, cobertura completa de hardware, comportamento do FRP e estabilidade de 24 horas permanecem em aberto. O [relatório da v0.2.0](docs/v0.2.0-hardware-gapps.md) detalha a instalação e o alcance dos testes. O [relatório da v0.1.0](docs/arm64-bring-up-v0.1.0.md) registra o primeiro boot ARM64 a partir da base stock com Android de 32 bits.
 
 ## Guia do repositório
 
@@ -16,12 +16,13 @@ A base stock combina um kernel de 64 bits com um Android de 32 bits. Inicializar
 | --- | --- |
 | [Contexto técnico](CONTEXTO_PROJETO.md) | Observações sobre a base stock, arquitetura, riscos e questões em aberto |
 | [Roadmap](ROADMAP.md) e [changelog](CHANGELOG.md) | Marcos e notas de versão |
+| [Galaxy Server Manager](docs/server-manager/README.md) | Arquitetura proposta, portabilidade e critérios de homologação |
 | [Contribuição](CONTRIBUTING.md) e [segurança](SECURITY.md) | Verificações locais, convenção de commits, revisão de publicação e relatos privados |
 | [Verificações do repositório](scripts/check_repository.py) e [testes](tests/test_check_repository.py) | Verificações offline de metadados de versão e conteúdo do repositório |
 | [GitHub Actions](.github/workflows/ci.yml) | CI para pushes, pull requests e tags de versão |
 | [Licença MIT](LICENSE) e [política de licenciamento](LICENSING.md) | Material original, licenças upstream e limites de redistribuição |
 
-Execute, na raiz do repositório, em um ambiente com Python 3.10+ e Git:
+Execute, na raiz do repositório, em um ambiente com Python 3.11+ e Git:
 
 ```bash
 python3 scripts/check_repository.py

@@ -4,15 +4,16 @@
 
 Desenvolver um smartphone Android ARM64 com interface visual completa, Play Store, minicomputador Linux gráfico sob demanda e microservidor para o Samsung Galaxy A01 SM-A015M/DS (`a01q`, 2 GB RAM, 32 GB eMMC). Leia `CONTEXTO_PROJETO.md` antes de qualquer trabalho. Ele registra evidências, decisões, pendências, riscos e referências.
 
-Estado histórico observado no aparelho: firmware stock `A015MUBS5CWI3`, Binary 5, kernel ARM64 4.9.227, Android stock ARM32, bootloader desbloqueado e TWRP 3.7.0_12-smiley. Root foi verificado no recovery. As 11 imagens de backup migradas foram conferidas no PC. Custom vendor ARM64, crDroid e kernel com suporte a contêineres permanecem por validar. Reconfirme o estado do aparelho quando houver trabalho aprovado que exija interação.
+Estado histórico observado no aparelho: firmware stock `A015MUBS5CWI3`, Binary 5, kernel ARM64 4.9.227, Android stock ARM32, bootloader desbloqueado e TWRP 3.7.0_12-smiley. Root foi verificado no recovery. As 11 imagens de backup migradas foram conferidas no PC. A v0.2.0 executa crDroid 10.13 ARM64 com vendor adaptado, kernel stock e integração NikGapps Core. Consulte o [registro de validação parcial](docs/v0.2.0-hardware-gapps.md) ao tratar de hardware, segurança ou estabilidade. Kernel para contêineres e cargas Linux ainda exigem homologação. Reconfirme o estado do aparelho quando houver trabalho aprovado que exija interação.
 
 ## Prioridades de engenharia
 
 - Trabalhar incrementalmente: baseline stock, donor ARM64, vendor/layout, boot Android, hardware, GApps, kernel, Droidspaces, Alpine, desktop, energia, segurança.
-- Android ARM64 real é requisito. Não selecionar `a64`/`arm_binder64` como ROM final. crDroid 10.13 ARM64 é candidato inicial, não base comprovada; LineageOS e Evolution X são alternativas.
+- Android ARM64 real é requisito. Não selecionar `a64`/`arm_binder64` como ROM final. crDroid 10.13 ARM64 é a base validada parcialmente no A01. LineageOS e Evolution X são alternativas sujeitas a validação.
 - Preservar funções de smartphone e SELinux Enforcing. Não desativar mecanismos de segurança/energia indiscriminadamente para fazer uma build funcionar.
 - Maximizar espaço em `/data`; evitar mudar GPT física se as imagens lógicas couberem. Não assumir necessidade de super de 5 ou 7 GB sem medições reais.
-- Docker e aceleração gráfica são condicionais. Alpine AArch64/OpenRC e desktop XFCE/LXQt sob demanda são escolhas iniciais, a medir. Kernel 4.9 limita recursos modernos.
+- Wi-Fi é obrigatório para homologar a plataforma de referência. O [Galaxy Server Manager](docs/server-manager/README.md) terá versão independente da ROM e deve detectar capacidades por meio de adaptadores para ROM, kernel e provedor de root. Registre resultados por combinação nos gates G0–G5.
+- Docker e aceleração gráfica de desktop são condicionais. Alpine AArch64/OpenRC e desktop XFCE/LXQt sob demanda são escolhas iniciais, a medir. Kernel 4.9 limita recursos modernos.
 
 ## Ambiente, caminhos e estilo
 
