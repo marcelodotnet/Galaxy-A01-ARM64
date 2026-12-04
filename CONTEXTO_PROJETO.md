@@ -18,7 +18,7 @@ O Android original é de 32 bits, embora o processador e o kernel sejam de 64 bi
 
 **Trilha do kernel.** O [histórico técnico](docs/development-history/README.md) cobre reclaim, ABI dos módulos assinados e limites de RF/SAR, cgroups e root. A implantação autorizada do B3 r3d gravou exclusivamente boot, com readback integral e preservação da super v0.2.0 e das partições verificadas. O [registro da r3d](docs/development-history/v0.3.0-r3d.md) distingue capacidades compiladas, interfaces expostas e funções homologadas. O Android iniciou com Enforcing, FBE/DE/CE, 28/28 módulos Live, Wi-Fi cliente e Adreno 505. A observação chegou a 46 min 43 s de uptime. A compactação permanece desativada com configuração persistente. Homologação física, root, contêineres, RF/SAR e recuperação real seguem pendentes.
 
-**Planejamento aprovado.** O [roadmap](ROADMAP.md) estabelece v0.4.0 Microserver Integration, v0.5.0 Galaxy Security & Trust (GST), v0.6.0 [Clean Boot & Power](docs/clean-boot/README.md), v0.7.0 Performance & Portability, v0.8.0 GSM, v0.9.0 Release Candidate e v1.0.0 Stable Release. GST coordena GSC e GTP como componentes independentes. A segurança fundamental e os critérios S0–S7 permanecem aplicáveis a todas as fases.
+**Planejamento aprovado.** DS Full fornece a infraestrutura de kernel, o [GSC](docs/security-core/README.md) centraliza a operação e a segurança, e o [GSM](docs/server-manager/README.md) é a interface nativa. O [roadmap](ROADMAP.md) consolida Runtime & Network na v0.4.0, Security, Trust & Hypervisor Protection na v0.5.0, Boot & Power na v0.6.0 e Memory, Performance & Portability na v0.7.0. O GSM permanece na v0.8.0, seguido pelo Release Candidate e pela versão estável. G0–G5 e S0–S7 continuam aplicáveis.
 
 ## 2. Requisitos e decisões
 
@@ -334,7 +334,7 @@ Samsung Galaxy A01 SM-A015M/DS — Snapdragon 439, 2 GB RAM
         +-- Docker / Portainer opcionais, se kernel suportar
 ```
 
-A arquitetura lógica acima não implica que o Droidspaces, o vendor e o Android sejam sistemas independentes no disco. Compartilham o kernel. O modo desktop não deve permanecer ativo quando o aparelho operar somente como servidor.
+O diagrama descreve a pilha técnica e as dependências planejadas. **DS Full** fornece o kernel usado pelo Android e pelos ambientes Linux. **GSC** administra essa pilha por oito subsistemas com isolamento seletivo. **GSM** apresenta o estado e solicita operações autorizadas pela API do GSC. O Droidspaces, o vendor e o Android compartilham o kernel. O modo desktop permanece sob demanda. Consulte a [arquitetura modular](docs/security-core/architecture/README.md).
 
 ### 7.1 Kernel e root
 
@@ -356,7 +356,7 @@ Serviços candidatos: OpenSSH, Nano, Crond, Python, Nginx, Git, monitoramento, T
 
 ### 7.3 Galaxy Server Manager
 
-O [Galaxy Server Manager](docs/server-manager/README.md) é a proposta de aplicativo para estado, perfis, Linux e desktop, serviços, rede, VPN, armazenamento, energia, atualização, logs, backup e diagnóstico. A plataforma de referência é o Galaxy A01 e Wi-Fi é obrigatório na homologação. O aplicativo terá versionamento independente da ROM, com detecção de capacidades e adaptadores para outras ROMs ARM64, famílias de kernel e provedores de root. O backend privilegiado deve autenticar clientes e limitar operações a uma lista explícita. Os gates G0–G5 registram evidência por combinação de plataforma.
+O [Galaxy Server Manager](docs/server-manager/README.md) é o aplicativo nativo planejado para gerenciar estado, perfis, Linux e desktop, serviços, rede, VPN, armazenamento, energia, inicialização, expansão de RAM, atualização, logs, backup e diagnóstico. O GSM consome a API autorizada do GSC. O GSC autentica os clientes, limita as operações e usa adaptadores para outras ROMs ARM64, famílias de kernel e provedores de privilégios. Wi-Fi continua obrigatório para a plataforma de referência. O aplicativo terá SemVer independente da ROM, e G0–G5 registram evidência por combinação.
 
 ## 8. Energia, estabilidade e segurança
 
@@ -374,7 +374,9 @@ O diagnóstico stock identificou Qualcomm PMI632 / `qpnp-smb5` e medidor Qualcom
 | Rede | VLAN de teste/isolamento, SSH por chave, VPN Tailscale se adequada, sem exposição direta de serviços administrativos |
 | SELinux | Enforcing na configuração final, análise de AVCs em vez de desabilitar controles indiscriminadamente |
 
-O aparelho desbloqueado e o kernel antigo ampliam a superfície de risco. Não hospedar informações sensíveis nem colocar em produção na rede principal antes de validar as medidas de segurança. Um contêiner com root não é equivalente ao isolamento de uma VM; tratar serviços privilegiados como parte da superfície do host.
+O aparelho desbloqueado e o kernel antigo ampliam a superfície de risco. Dados sensíveis e uso na rede principal exigem controles qualificados. Contêineres compartilham o kernel e serviços privilegiados fazem parte da superfície do host.
+
+A pesquisa [GSC Hypervisor Protection](docs/security-core/security/hypervisor/README.md) avaliará EL2 efetivamente disponível, fronteiras de confiança e proteção por hardware, sem presumir KVM, pKVM, AVF, RKP ou atestação no A01. A especificação [AMM](docs/security-core/memory-performance/adaptive-memory/README.md) prioriza RAM física e ZRAM. A expansão em armazenamento é experimental e começa desligada. O A01 tem teto teórico de 2 GB de expansão combinada, preservada a distinção da ZRAM lógica medida de 2 GiB. A mitigação da compactação da r3d permanece em vigor.
 
 ## 9. Ambiente de desenvolvimento e migração para D:
 

@@ -1,8 +1,8 @@
 # Galaxy Trust Protocol
 
-Galaxy Trust Protocol (GTP) is planned for identity, integrity, authenticity and compatibility verification between components. It is independent of the ROM and root implementation. This document defines intended responsibilities, not an implemented protocol, deployed signing infrastructure or an attestation claim.
+Galaxy Trust Protocol (GTP) is the internal protocol specification of [GSC Security & Trust](../security-core/README.md). It covers component identity, authentication, authorization, authenticated communications, integrity, compatibility and attestation evidence when supported. It remains portable across ROMs and privilege providers. The existing URL preserves the specification and its history.
 
-Use established cryptographic formats and protocols with reviewed canonicalization, algorithm policy and verifier implementations. Format selection, trust provisioning and wire encoding remain design decisions to be qualified before implementation. Galaxy Security & Trust (GST), planned for v0.5.0, coordinates GTP and the independent GSC component under the official [roadmap](../../ROADMAP.md).
+Use established cryptographic formats and libraries with reviewed canonicalization, algorithm policy and verifier implementations. The planned trust code has versioned interfaces, including the proposed internal library libgtp. GTP has no resident management daemon. Separate trust policy, verification and enforcement from credential custody. Privileged or hardware-backed secret operations may require an isolated executor. Format selection, trust provisioning and wire encoding remain qualification work under the [v0.5.0 roadmap](../../ROADMAP.md).
 
 ## Signed manifest plan
 
@@ -35,7 +35,7 @@ Versioning must distinguish protocol/schema versions, component versions and pol
 
 ## Trust boundaries and limitations
 
-Component authentication establishes who signed a statement within a chosen trust model. Compatibility verification evaluates whether specified components satisfy a supported combination and required capabilities. Cryptographic attestation requires a separately established attester and evidence chain; a signed software report alone does not prove a hardware root of trust.
+Component authentication establishes who signed a statement within a chosen trust model. Compatibility verification evaluates the supported combinations and required capabilities. Attestation needs an established attester, fresh evidence and a verifiable trust chain. GTP may consume qualified hardware evidence from [GSC-HP](../security-core/security/hypervisor/README.md). A signed software report alone does not establish a hardware root of trust.
 
 GTP is not a substitute for Secure Boot, proven hardware attestation or absolute protection against a compromised kernel. The current unlocked bootloader and incomplete AVB enforcement remain separate limitations. A compromised privileged verifier or kernel can misrepresent local observations. Do not claim that every kernel/userspace exchange must be encrypted; choose authentication, integrity and confidentiality controls from the actual threat model.
 
@@ -53,4 +53,4 @@ The [GCB plan](../clean-boot/README.md) may consume future authenticated compati
 
 ## Planejamento em português
 
-GTP permanece um componente independente dentro de Galaxy Security & Trust, previsto para a v0.5.0. O plano cobre manifestos assinados, autenticação, integridade, compatibilidade e revogação. A integração com GSM e GCB exige verificadores e contratos homologados. A r3d mantém limitações AVB e de root registradas, sem comprovação de atestação de hardware.
+O GTP é a especificação interna de confiança do GSC Security & Trust e não exige daemon próprio. O plano preserva autenticação, autorização, manifestos assinados, custódia de chaves, compatibilidade, integridade, revogação e atestação quando suportada. Políticas, aplicação e custódia mantêm fronteiras distintas. A r3d mantém as limitações AVB e de root registradas.

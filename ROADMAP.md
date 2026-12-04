@@ -10,33 +10,33 @@ The project targets the Samsung Galaxy A01 SM-A015M/DS. Milestones describe evid
 | v0.1.0 | ARM64 Bring-up | First ARM64 boot and one normal reboot observed. Hardware and recovery coverage remain itemized. |
 | v0.2.0 | Google Play & Stability | Functional Google sign-in and Play Store, partial hardware qualification and temporary compaction mitigation. |
 | v0.3.0 | DS Full | The r3c historical snapshot remains traceable. The r3d Development Snapshot records one B3 boot and partial runtime evidence. Final qualification remains open. |
-| v0.4.0 | Microserver Integration | Planned Linux runtime and lightweight services. |
-| v0.5.0 | Galaxy Security & Trust — GST | Planned consolidation of independent GSC and GTP components and S0–S7 evidence. |
-| v0.6.0 | Clean Boot & Power | Planned GCB and power/reliability integration. |
-| v0.7.0 | Performance & Portability | Planned measured optimization and qualification of additional platform combinations. |
-| v0.8.0 | Galaxy Server Manager — GSM | Planned final major integration before the Release Candidate. |
+| v0.4.0 | GSC — Runtime & Network | Planned GSC Core, Linux environments and lightweight network services. |
+| v0.5.0 | GSC — Security, Trust & Hypervisor Protection | Planned GTP integration, S0–S7 evidence and hardware protection research. |
+| v0.6.0 | GSC — Boot & Power | Planned GCB, monitoring, energy and service recovery. |
+| v0.7.0 | GSC — Memory, Performance & Portability | Planned AMM and measured optimization across qualified platform combinations. |
+| v0.8.0 | Galaxy Server Manager | Planned native GSC interface and final major integration before the Release Candidate. |
 | v0.9.0 | Release Candidate | Planned integrated qualification and authorized experimental distribution. |
 | v1.0.0 | Stable Release | Planned qualified ARM64 smartphone and integrated microserver with native GSM. |
 
-Version names describe the approved sequence. Each future phase remains planning until its evidence record establishes implementation. Fundamental security applies throughout the sequence.
+Version names describe the approved sequence. Each future phase remains planning until its evidence record establishes implementation. Fundamental security applies throughout. Development checkpoints can be qualified through offline evidence where appropriate. Every physical deployment requires specific authorization.
 
 ## Version scope and exit criteria
 
 ### v0.3.0 — DS Full
 
-The [r3d evidence record](docs/development-history/v0.3.0-r3d.md) records the authorized boot-only deployment, full readback and first Android boot while preserving the v0.2.0 super. ARM64, Enforcing, FBE/DE/CE, 28/28 Samsung modules, client Wi-Fi and Adreno 505 rendering were observed. Keep compaction disabled. Complete hardware, RF/SAR, root security, runtime isolation, stability and recovery qualification before declaring the final v0.3.0 qualified.
+The [r3d evidence record](docs/development-history/v0.3.0-r3d.md) records the authorized boot-only deployment, full readback and first Android boot while preserving the v0.2.0 super. ARM64, Enforcing, FBE/DE/CE, 28/28 Samsung modules, client Wi-Fi and Adreno 505 rendering were observed. The DS Full milestone includes the custom kernel, BakaSU, cgroups, namespaces, OverlayFS and Linux infrastructure. Keep compaction disabled. Complete hardware, RF/SAR, module compatibility, root security, runtime isolation, stability and recovery qualification before declaring the final v0.3.0 qualified.
 
-### v0.4.0 — Microserver Integration
+### v0.4.0 — GSC Runtime & Network
 
-Qualify Droidspaces, Alpine Linux AArch64, OpenRC, BusyBox, SSH/SFTP, VPN and lightweight network services, with a Linux desktop on demand. Docker is optional and requires a separate versioned compatibility test on Linux 4.9 and the actual cgroup setup. Measure isolation, startup/shutdown, service restart, networking and memory budgets. Target constrained lightweight services and retain the smartphone role. NAS and heavy hosting remain outside the central workload goals.
+Establish [GSC Core](docs/security-core/architecture/README.md) with authenticated operations, resource management, adapters and bounded task and service lifecycle. Qualify Droidspaces, Alpine Linux AArch64, OpenRC, BusyBox, SSH/SFTP, VPN and lightweight network services, with a Linux desktop on demand. Docker is optional and requires a separate versioned compatibility test on Linux 4.9 and the actual cgroup setup. Measure isolation, startup/shutdown, service restart, networking and memory budgets. Preserve the smartphone role and keep NAS, external-storage service and heavy hosting outside the workload scope.
 
-### v0.5.0 — Galaxy Security & Trust — GST
+### v0.5.0 — GSC Security, Trust & Hypervisor Protection
 
-GST groups [Galaxy Security Core](docs/security-core/README.md) and [Galaxy Trust Protocol](docs/trust-protocol/README.md), preserving their independent responsibilities and versions. Consolidate hardening, isolation, privilege control, encryption, credentials, caller authentication, signed manifests, integrity, auditing and revocation. Preserve [S0–S7](docs/security-core/README.md#security-stages-s0s7). Fundamental protections and operation-specific authorization apply to every version before this integration milestone.
+[GSC Security & Trust](docs/security-core/README.md) incorporates the former GST scope and the [Galaxy Trust Protocol](docs/trust-protocol/README.md). Consolidate hardening, isolation, privilege control, encryption, credentials, authentication, signed manifests, integrity, auditing and revocation. [GSC-HP](docs/security-core/security/hypervisor/README.md) investigates and qualifies hardware-backed protections where available. Advanced hypervisor features are optional and device-dependent. Preserve [S0–S7](docs/security-core/README.md#security-stages-s0s7) and operation-specific authorization across all versions.
 
-### v0.6.0 — Clean Boot & Power
+### v0.6.0 — GSC Boot & Power
 
-Unify [Galaxy Clean Boot](docs/clean-boot/README.md) with power and reliability. Plan GCB Clean Boot, GCB Fast Boot, GCB Smart Boot and GCB Benchmark alongside ACC, AutoBoot, charge limiting, energy management, thermal safeguards, bounded service recovery, watchdog behavior and recovery after loss of power. Each hardware control and recovery action needs evidence for the actual device.
+[Galaxy Clean Boot](docs/clean-boot/README.md) belongs to GSC Boot & Power. Plan Clean Boot, Fast Boot and Smart Boot alongside ACC, AutoBoot, charge limiting, energy management and thermal safeguards. GSC Monitor & Audit owns Benchmark. Recovery owns bounded service recovery and watchdogs, coordinated with Boot & Power when power returns. Each hardware control and recovery action needs evidence for the actual device.
 
 | Milestone | Planned evidence |
 | --- | --- |
@@ -51,17 +51,17 @@ Unify [Galaxy Clean Boot](docs/clean-boot/README.md) with power and reliability.
 | GCB-08 | Personalize the boot animation while preserving the Samsung logo. |
 | GCB-09 | Benchmark and qualify the resulting startup and recovery behavior. |
 
-The exploratory target is a 25%–40% reduction from a comparable measured boot baseline. It is a target pending implementation and measurement. Investigate visual removal of the unlocked-bootloader and unofficial-software warnings while keeping security-state reporting accurate and preserving recovery. Bootloader research is an independent track and does not block other performance investigations.
+The exploratory target is a 25%–40% reduction from a comparable measured boot baseline. Investigate visual removal of the unlocked-bootloader and unofficial-software warnings while accurately reporting security state, retaining integrity checks and preserving the Samsung logo and recovery. Bootloader relock is outside this plan. Snapdragon 439 firmware requires device-specific evidence. Bootloader research remains independent of other performance investigations.
 
 The r3d preliminary baseline records ADB available at 52.7 s and `sys.boot_completed=1` at 71.0 s after the recovery ADB disconnect. Kernel uptime at those observations was 33.95 s and 52.0 s. Android event timestamps provide additional startup markers. Preserve each time origin and measurement conditions when comparing results. See the [benchmark plan](docs/clean-boot/BENCHMARK.md).
 
-### v0.7.0 — Performance & Portability
+### v0.7.0 — GSC Memory, Performance & Portability
 
-Measure memory, CPU, storage, energy and Linux service behavior before optimization. Use modular adapters for ROMs, kernel families and privilege providers. Qualify every exact device/ROM/vendor/kernel/provider combination independently. Preserve smartphone functions and the safety constraints in the [GSM architecture](docs/server-manager/README.md).
+[AMM](docs/security-core/memory-performance/adaptive-memory/README.md) prioritizes RAM and ZRAM, and evaluates qualified encrypted expansion in internal storage, on microSD, or across both. Plan capacity changes at runtime only where safe and supported. Measure memory pressure, CPU, I/O, storage wear, energy and Linux service behavior before optimization. Use performance profiles and modular adapters for ROMs, kernel families and privilege providers. Qualify every exact device/ROM/vendor/kernel/provider combination independently.
 
 ### v0.8.0 — Galaxy Server Manager — GSM
 
-Integrate the native ROM application as the last major stage before the Release Candidate. The planned system package has no conventional Android uninstall option. Preserve the Galaxy Server Core daemon, versioned Binder/AIDL contract, CLI, adapters, monitoring, auditing, permission management and integration of qualified components. The app retains its own version and dynamically detects capabilities. Preserve [G0–G5](docs/server-manager/README.md#acceptance-criteria-g0g5).
+Integrate the native ROM application as the last major stage before the Release Candidate. The planned system package has no conventional Android uninstall option. GSC owns the central daemon, versioned Binder/AIDL contract, CLI, adapters, monitoring, auditing and permission management. GSM administers qualified GSC subsystems, including memory, security, energy, boot and the microserver. The app retains its own version and dynamically detects capabilities. API planning may begin earlier. Preserve [G0–G5](docs/server-manager/README.md#acceptance-criteria-g0g5).
 
 ### v0.9.0 — Release Candidate
 
@@ -69,11 +69,11 @@ Qualify the integrated system through regression, security, stability, hardware,
 
 ### v1.0.0 — Stable Release
 
-A qualified ARM64 smartphone and integrated microserver with native GSM, documented functionality, maintenance and recovery procedures, and authorized stable distribution.
+A qualified ARM64 smartphone and integrated microserver with consolidated GSC and native GSM, documented functionality, security and efficiency evidence, maintenance and recovery procedures, and authorized stable distribution.
 
 ## Histórico e sequência em português
 
-A sequência aprovada é v0.0.1 Project Foundation, v0.1.0 ARM64 Bring-up, v0.2.0 Google Play & Stability, v0.3.0 DS Full, v0.4.0 Microserver Integration, v0.5.0 Galaxy Security & Trust, v0.6.0 Clean Boot & Power, v0.7.0 Performance & Portability, v0.8.0 Galaxy Server Manager, v0.9.0 Release Candidate e v1.0.0 Stable Release. As fases futuras são planejamento. A r3d publica evidências parciais do primeiro boot, preservando a r3c histórica. G0–G5 e S0–S7 continuam sendo os critérios de evidência. A meta exploratória de reduzir o boot em 25%–40% exige comparação com condições e bases temporais equivalentes.
+A sequência aprovada é v0.0.1 Project Foundation, v0.1.0 ARM64 Bring-up, v0.2.0 Google Play & Stability, v0.3.0 DS Full, v0.4.0 GSC — Runtime & Network, v0.5.0 GSC — Security, Trust & Hypervisor Protection, v0.6.0 GSC — Boot & Power, v0.7.0 GSC — Memory, Performance & Portability, v0.8.0 Galaxy Server Manager, v0.9.0 Release Candidate e v1.0.0 Stable Release. As fases futuras são planejamento. A r3d registra evidências parciais do primeiro boot e preserva a r3c histórica. G0–G5 e S0–S7 continuam sendo critérios de evidência. A redução de 25%–40% no boot é uma meta exploratória sujeita a medições comparáveis.
 
 ## Historical evidence
 
@@ -119,12 +119,12 @@ All work below is planning unless a linked evidence record confirms implementati
 | Workstream | Next evidence and boundaries |
 | --- | --- |
 | DS Full | Qualify the exact boot/vendor pair, stock Samsung module ABI/signatures and Wi-Fi; preserve existing super, GPT, boot prerequisites and a coordinated recovery path. Runtime cgroups, root and container support remain pending. |
-| Galaxy Server Manager (GSM) | Native ROM-integrated app, privileged Galaxy Server Core daemon, CLI, Binder/AIDL, modular adapters, task control and audited authorization. Follow the [functional and technical plan](docs/server-manager/README.md). |
-| Linux services | Droidspaces, Alpine AArch64, OpenRC and BusyBox; qualify isolation, SSH/SFTP, VPN and lightweight network services before enabling profiles. |
-| Optional runtime and power | Evaluate Docker, on-demand desktop, ACC and AutoBoot independently. Preserve FBE and thermal/electrical protections; require proof before offering charging bypass. |
-| Galaxy Security & Trust (GST) | Coordinate independent GSC and GTP components. Follow [S0–S7](docs/security-core/README.md), covering hardening, cryptography, key custody, signed releases, secrets, isolation and verified-boot investigation. |
-| Galaxy Trust Protocol (GTP) | Plan signed manifests, component authentication, artifact integrity, compatibility and revocation through [GTP](docs/trust-protocol/README.md). |
-| Portability | Capability profiles and replaceable ROM, kernel, privilege, runtime, init, network, hardware, energy, boot, Docker and desktop adapters. Qualify each exact combination; version the app independently. |
+| GSM | Native ROM-integrated app consuming the central GSC API, with dynamic capability detection and separate app versioning. See the [functional and technical plan](docs/server-manager/README.md). |
+| GSC Core and Runtime & Network | Central daemon, authenticated Binder/AIDL and CLI, scoped authorization, modular adapters, tasks, and lifecycle. Qualify Droidspaces, Alpine AArch64, OpenRC, BusyBox, SSH/SFTP, VPN and network isolation. |
+| GSC Boot & Power, Monitor & Audit and Recovery | GCB, qualified charging and AutoBoot, documented watchdog and service recovery, resource measurements and audit. Evaluate Docker and on-demand desktop separately in Runtime & Network. Preserve FBE and thermal/electrical protections. |
+| GSC Security & Trust | Follow [S0–S7](docs/security-core/README.md#security-stages-s0s7) for hardening, cryptography, key custody, signed releases, secrets, isolation and verified boot. Qualify [hardware protection](docs/security-core/security/hypervisor/README.md) per device. |
+| GTP within Security & Trust | [GTP](docs/trust-protocol/README.md) retains signed manifests, component authentication, artifact integrity, compatibility and revocation as an internal protocol. |
+| GSC Memory & Performance and Updates & Config | [Adaptive memory](docs/security-core/memory-performance/adaptive-memory/README.md), performance profiles, versioned policies and authenticated update checks. Qualify adapters for ROM, kernel, privilege, runtime, init, network, hardware, energy, boot, Docker and desktop against each exact combination. |
 
 The Galaxy A01 is the reference platform, with crDroid ARM64 and Linux 4.9.227 as the current baseline. Future ROM targets include LineageOS, LineageOS Light, Evolution X, PixelOS, Project Elixir and other ARM64 GSIs. Kernel families 4.14, 4.19, 5.4, 5.10, 5.15 and 6.x, GKI and non-GKI, are architecture portability targets subject to device support, not promised A01 upgrades. BakaSU is the development reference; KernelSU, Magisk, APatch and restricted native privileged services require separate qualification. Do not combine root providers indiscriminately.
 

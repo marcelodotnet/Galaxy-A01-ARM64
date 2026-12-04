@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Documentation
+
+- Consolidate the planned DS Full, GSC and GSM architecture, with GTP, GCB and Power & Reliability assigned to GSC subsystems.
+- Specify Hypervisor Protection research and Adaptive Memory Management capacity, safety, qualification and GSM controls.
+- Update the official roadmap and retain the published r3d snapshot, historical qualification criteria and benchmark time bases.
+
 ## [0.3.0-r3d] - 2026-12-03
 
 Development Snapshot · Boot-only deployment verified on the reference device · Partial runtime qualification.

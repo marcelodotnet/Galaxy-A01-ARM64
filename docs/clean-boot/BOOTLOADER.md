@@ -9,7 +9,7 @@ GCB-01 and GCB-02 are planned independent investigations. The reference phone di
 - Establish the origin and integrity requirements of any relevant display asset or configuration before proposing a change.
 - Evaluate whether visual removal is feasible while retaining an accurate, inspectable unlocked and experimental Verified Boot state.
 
-Visual changes must preserve truthful security reporting and documented recovery. Any future partition or bootloader operation needs its own authorization and preservation checks. The current documentation records planning.
+Visual changes must preserve truthful security reporting, integrity checks and documented recovery. This investigation excludes relocking the bootloader. Techniques for Exynos or MediaTek need separate evidence before they can inform a Snapdragon 439 approach. Any future partition or bootloader operation needs specific authorization and preservation checks.
 
 ## r3d evidence
 
@@ -21,4 +21,4 @@ Bootloader questions may remain open while independent [kernel](KERNEL-OPTIMIZAT
 
 ## Resumo em português
 
-Investigar os dois avisos Samsung e a espera anterior ao kernel, preservando o logo Samsung e o estado real de segurança. A estimativa inicial de cerca de 19 segundos contém incerteza de medição. Ela exige investigação própria e segue independente das otimizações de kernel e Android.
+Investigar os dois avisos Samsung e a espera anterior ao kernel, preservando o logo Samsung, as verificações de integridade e o relato do estado real de segurança. O plano exclui relock. Técnicas de Exynos ou MediaTek exigem evidência específica para Snapdragon 439. A estimativa inicial de cerca de 19 segundos inclui incerteza e requer investigação própria, independente das otimizações de kernel e Android.

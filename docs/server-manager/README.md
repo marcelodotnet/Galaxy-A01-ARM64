@@ -1,6 +1,6 @@
 # Galaxy Server Manager
 
-Galaxy Server Manager is the planned ARM64 application for administering the project's light micro-server from the Android touchscreen and an administrative CLI. The Galaxy A01 SM-A015M/DS is the reference platform. This specification records the architecture and acceptance criteria. Application, daemon and adapter implementation remain pending. The official [roadmap](../../ROADMAP.md) schedules GSM as v0.8.0, the last major integration before the Release Candidate. App versioning remains independent of the ROM.
+Galaxy Server Manager (GSM) is the planned native ARM64 application for administering the smartphone and lightweight microserver through the authorized GSC API. The on-demand CLI is another client of that API. The Galaxy A01 SM-A015M/DS is the reference platform. The [roadmap](../../ROADMAP.md) schedules full GSM integration in v0.8.0, with earlier API planning possible. Application, daemon and adapter implementation remain pending. App versioning stays independent of the ROM.
 
 The phone must retain its smartphone functions. Wi-Fi is mandatory for the project and must support reliable client connectivity before the server role is accepted. Services should continue while the screen is off and should have a documented recovery path after Android or a service restarts.
 
@@ -17,6 +17,8 @@ The phone must retain its smartphone functions. Wi-Fi is mandatory for the proje
 | Power | Report the platform's charging and thermal interfaces. Offer a control only after its meaning and behavior have been validated on that device. |
 | Diagnostics | Provide bounded logs and a sanitized capability report suitable for troubleshooting. Keep private identifiers and credentials out of exports. |
 | Recovery | Report service failure, retain the last known configuration and expose a documented retry or recovery action. |
+| Memory and performance | Show physical RAM, ZRAM, active and pending expansion, origin, pressure and applicable performance profiles. Request configuration changes through GSC. |
+| Security and updates | Show qualified trust state, permission decisions and authorized updates. Present scoped approval, configuration history and sanitized audit. |
 
 The intended workloads are light services on constrained hardware. RAM use, storage growth and service exposure must be measured on the 2 GB reference device. Docker, additional runtimes, ACC and AutoBoot are optional capabilities with their own acceptance tests.
 
@@ -28,7 +30,9 @@ All features in this section are planned. Navigation comprises Home, Server, Net
 
 Initial integration targets are Droidspaces, Alpine Linux AArch64, OpenRC and BusyBox. Administrative SSH/SFTP, Tailscale and WireGuard need explicit network and credential configuration. Docker requires separate technical qualification on each kernel. ACC and AutoBoot are optional; charge limiting and genuine charging bypass are exposed only when hardware support and control semantics are demonstrated.
 
-Planned management covers CPU, memory, ZRAM, battery, charging, temperature, storage, IPv4/IPv6, firewall, Linux services, watchdogs, automation, logs, configuration backups and recovery. Readable telemetry does not authorize tuning. Each write operation needs a qualified adapter, an operator-authorized scope and a recovery action.
+Planned management covers CPU, memory, ZRAM, battery, charging, temperature, storage, IPv4/IPv6, firewall, Linux services, watchdogs, automation, logs, configuration backups and recovery. Readable telemetry grants observation only. Each write operation needs a qualified adapter, an operator-authorized scope and a recovery action.
+
+**RAM expansion.** Settings > Memory and performance > RAM expansion (Configurações > Memória e desempenho > Expansão de RAM) shows a discrete 1 GB slider with zero labeled Desligado in Portuguese. Display physical RAM and ZRAM separately, selectable and effectively active capacities, backend, pending state and reasons for any limit. GSC supplies available positions and determines whether a live change is supported. Moving the slider changes the proposed selection. Apply requires explicit confirmation and any reboot requires its own approval. The [AMM interface sketch](../security-core/memory-performance/adaptive-memory/README.md) specifies media selection and state reporting.
 
 Prioritize AdGuard Home, Unbound, dnsmasq, Kea DHCP, radvd, Chrony, Nginx, Mosquitto, scripts/webhooks, small applications, SQLite, monitoring and network services. DHCP and Router Advertisement require explicit authorized configuration for the affected network. RAID, NAS, Nextcloud, Kubernetes, heavy databases, media servers and large application hosting are outside the central workload goals.
 
@@ -43,13 +47,13 @@ Keep Device Encrypted (DE) boot configuration minimal and free of Credential Enc
 | Component | Responsibility |
 | --- | --- |
 | Android app | Planned Kotlin, Jetpack Compose, Material 3 and Material You interface. Presents state and requests typed operations. |
-| Galaxy Server Core, `galaxyd` | Planned native daemon that validates authorization, owns privileged operations and calls platform adapters. |
-| `galaxyctl` | Planned administrative CLI using the same service contract as the app, suitable for authorized ADB and local scripts. |
+| GSC Core, `gscd` | Planned central daemon that validates authorization, coordinates typed operations and calls platform adapters or isolated executors. It absorbs the former Galaxy Server Core role. |
+| `gscctl` | Planned on-demand administrative CLI using the same service contract as the app, suitable for authorized ADB and local scripts. |
 | Binder/AIDL contract | Versioned interface for capability queries, bounded operations, progress, cancellation and structured results. |
 | Platform adapters | Isolate ROM, kernel, root, power, network and Linux-runtime behavior from generic application logic. |
 | Platform profiles | Record verified device, ROM, kernel and vendor facts, expected interfaces and the evidence supporting their use. |
 
-The UI process should contain no privileged execution logic. The core should expose explicit operations with validated parameters and operation-specific authorization. It should run in its own reviewed SELinux domain with Enforcing preserved.
+The UI uses the GSC API with scoped privileges and contains no privileged execution logic. GSC Core exposes explicit operations with validated parameters and operation-specific authorization. GSC runs in a reviewed SELinux domain and delegates only necessary work to separately constrained helpers, while preserving Enforcing.
 
 The contract must distinguish an accepted request, work in progress, successful completion and failure. An operation result must identify partial effects and available recovery. Concurrent requests that would change the same runtime or network configuration must be serialized or rejected with an actionable result.
 
@@ -74,6 +78,7 @@ Initial discovery should use read-only probes. A probe that creates namespaces, 
 | BootAdapter | Boot state, Direct Boot dependencies and authorized recovery integration. |
 | DockerAdapter | Docker prerequisites, daemon isolation and limits, only after qualification. |
 | DesktopAdapter | On-demand display, input, graphics, audio and resource prerequisites. |
+| Memory backend capabilities | Discovered by GSC Memory & Performance from platform and media evidence, including RAM, ZRAM, internal/microSD limits, encryption and safe live reconfiguration. GSM consumes the result through the GSC contract. |
 
 Profiles carry hardware-specific knowledge. Generic code must avoid hardcoded partition names, sysfs nodes or assumptions about a particular vendor implementation. Profile selection must be checked against the running platform and the result of capability detection.
 
@@ -126,10 +131,10 @@ The platform evidence for the v0.2.0 baseline is recorded in the [hardware and G
 
 ## Related plans and chronology
 
-Galaxy Security & Trust (GST), planned for v0.5.0, coordinates two independent components. [Galaxy Security Core](../security-core/README.md) owns the planned security integration and S0–S7 stages. [Galaxy Trust Protocol](../trust-protocol/README.md) defines the planned manifest and compatibility trust model. These plans add no deployed daemon, key infrastructure or protocol. The [development chronology](../development-history/README.md) preserves earlier decisions and test history.
+[GSC Security & Trust](../security-core/README.md) incorporates GST and the [Galaxy Trust Protocol](../trust-protocol/README.md), preserving qualified manifest, compatibility and revocation decisions and the S0–S7 stages. GSC's [modular architecture](../security-core/architecture/README.md) defines its eight subsystems. The [development chronology](../development-history/README.md) preserves earlier decisions and test history.
 
-[Clean Boot & Power](../clean-boot/README.md), planned for v0.6.0, provides the startup and energy evidence consumed by BootAdapter, InitAdapter and EnergyAdapter. GCB Smart Boot must preserve DE/CE boundaries and explicit authorization before restarting or enabling services.
+[GSC Boot & Power](../clean-boot/README.md) provides the startup and energy evidence consumed by BootAdapter, InitAdapter and EnergyAdapter. GCB Smart Boot preserves DE/CE boundaries and scoped authorization for service actions. Device reboots require separate authorization.
 
 ## Planejamento em português
 
-O GSM é a etapa de integração v0.8.0, após Microserver Integration, GST, Clean Boot & Power e Performance & Portability. O aplicativo nativo integrado à ROM mantém Galaxy Server Core, Binder/AIDL, CLI, adaptadores e detecção dinâmica de capacidades. O versionamento próprio e os gates G0–G5 continuam independentes da numeração da ROM. A r3d fornece evidências parciais do B3. As funções de administração aguardam implementação e homologação por combinação.
+O GSM integra a ROM na v0.8.0 e usa as APIs autorizadas do GSC para administrar serviços, rede, containers, segurança, energia, inicialização, expansão de RAM, desempenho, diagnóstico, auditoria, atualizações e configurações. O GSC concentra a operação em `gscd`, Binder/AIDL, `gscctl` e adaptadores. O aplicativo mantém versionamento próprio e os gates G0–G5. A r3d fornece evidências parciais do B3. Integração e homologação do GSM ainda são planejadas.

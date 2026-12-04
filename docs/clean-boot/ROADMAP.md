@@ -1,6 +1,6 @@
 # GCB roadmap
 
-GCB belongs to v0.6.0 Clean Boot & Power in the [official sequence](../../ROADMAP.md). These stages define planned investigations and evidence. Implementation and acceptance records will establish completion.
+GCB belongs to GSC Boot & Power in the [v0.6.0 milestone](../../ROADMAP.md). GSC Monitor & Audit manages Benchmark and GSC Recovery manages bounded failure recovery. The milestones below define planned investigations and evidence.
 
 | Milestone | Scope | Required result |
 | --- | --- | --- |
@@ -21,4 +21,4 @@ Power & Reliability also covers qualified ACC and AutoBoot integration, charge l
 
 ## Resumo em português
 
-A v0.6.0 reúne GCB e Power & Reliability. Os marcos GCB-00 a GCB-09 cobrem baseline, avisos Samsung, espera do bootloader, kernel, Android, ART, I/O, serviços, animação e homologação. A investigação do bootloader segue independente das otimizações de desempenho.
+A v0.6.0 reúne GCB e Power & Reliability no GSC. Os marcos GCB-00 a GCB-09 cobrem baseline, avisos Samsung, espera do bootloader, kernel, Android, ART, I/O, serviços, animação e homologação. Monitor & Audit administra Benchmark. A investigação do bootloader segue independente das otimizações de desempenho.

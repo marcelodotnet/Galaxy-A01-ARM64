@@ -12,7 +12,7 @@ The first startup exposed ADB at 52.7 s and completed boot at 71.0 s after recov
 
 **v0.2.0 is the functional historical Google Play baseline with partial qualification.** NikGapps Core supported Google sign-in and the Play Store. Its super was preserved for B3. The Play Store reported the device as uncertified. The [v0.2.0 validation record](docs/v0.2.0-hardware-gapps.md) details the test scope. The [v0.1.0 record](docs/arm64-bring-up-v0.1.0.md) preserves the first ARM64 boot.
 
-The [roadmap](ROADMAP.md) schedules Microserver Integration for v0.4.0, Galaxy Security & Trust for v0.5.0, [Clean Boot & Power](docs/clean-boot/README.md) for v0.6.0, Performance & Portability for v0.7.0 and Galaxy Server Manager for v0.8.0, followed by the Release Candidate and Stable Release.
+**DS Full**, the custom kernel, **GSC**, the operational and security core, and **GSM**, the native interface, form the planned architecture. The [roadmap](ROADMAP.md) places GSC Runtime & Network in v0.4.0, Security, Trust & Hypervisor Protection in v0.5.0, Boot & Power in v0.6.0 and Memory, Performance & Portability in v0.7.0. GSM integration remains v0.8.0.
 
 ## Repository guide
 
@@ -25,8 +25,8 @@ The [roadmap](ROADMAP.md) schedules Microserver Integration for v0.4.0, Galaxy S
 | [Repository checks](scripts/check_repository.py) and [tests](tests/test_check_repository.py) | Offline checks for version metadata and repository contents |
 | [Kernel source and build inputs](docs/kernel/README.md) | DS Full source, patches, toolchain and reproducibility limits |
 | [Development history](docs/development-history/README.md) and [deployment](docs/deployment/README.md) | Sanitized evidence, review outcomes, boot-only and recovery procedure |
-| [Galaxy Security Core](docs/security-core/README.md) and [Galaxy Trust Protocol](docs/trust-protocol/README.md) | Planned hardening, artifact identity, and compatibility verification |
-| [Galaxy Clean Boot](docs/clean-boot/README.md) | v0.6.0 startup instrumentation, boot performance and energy planning |
+| [Galaxy Security Core](docs/security-core/README.md) and [architecture](docs/security-core/architecture/README.md) | Modular core, privilege boundaries and eight planned subsystems |
+| [Galaxy Trust Protocol](docs/trust-protocol/README.md), [Galaxy Clean Boot](docs/clean-boot/README.md), [GSC-HP](docs/security-core/security/hypervisor/README.md) and [AMM](docs/security-core/memory-performance/adaptive-memory/README.md) | Trust, boot and power, hardware protection research, and adaptive memory specifications |
 | [GitHub Actions](.github/workflows/ci.yml) | CI for pushes, pull requests, and release tags |
 | [MIT License](LICENSE) and [licensing policy](LICENSING.md) | Original material, upstream licenses, and redistribution limits |
 

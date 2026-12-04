@@ -12,7 +12,7 @@ A primeira inicialização disponibilizou ADB em 52,7 s e completou o boot em 71
 
 **A v0.2.0 é a referência histórica funcional com Google Play e homologação parcial.** NikGapps Core permitiu login Google e uso da Play Store. A super foi preservada na implantação B3. A Play Store reportou aparelho não certificado. O [registro da v0.2.0](docs/v0.2.0-hardware-gapps.md) detalha o alcance dos testes. O [registro da v0.1.0](docs/arm64-bring-up-v0.1.0.md) preserva o primeiro boot ARM64.
 
-O [roadmap](ROADMAP.md) organiza Microserver Integration na v0.4.0, Galaxy Security & Trust na v0.5.0, [Clean Boot & Power](docs/clean-boot/README.md) na v0.6.0, Performance & Portability na v0.7.0 e Galaxy Server Manager na v0.8.0, antes do Release Candidate e da versão estável.
+**DS Full**, o kernel customizado, **GSC**, o núcleo operacional e de segurança, e **GSM**, a interface nativa, formam a arquitetura planejada. O [roadmap](ROADMAP.md) prevê Runtime & Network na v0.4.0, Security, Trust & Hypervisor Protection na v0.5.0, Boot & Power na v0.6.0 e Memory, Performance & Portability na v0.7.0. A integração do GSM permanece na v0.8.0.
 
 ## Guia do repositório
 
@@ -25,8 +25,8 @@ O [roadmap](ROADMAP.md) organiza Microserver Integration na v0.4.0, Galaxy Secur
 | [Verificações do repositório](scripts/check_repository.py) e [testes](tests/test_check_repository.py) | Verificações offline de metadados de versão e conteúdo do repositório |
 | [Fontes do kernel e entradas de build](docs/kernel/README.md) | Fontes DS Full, patches, toolchain e limites de reprodução |
 | [Histórico de engenharia](docs/development-history/README.md) e [implantação](docs/deployment/README.md) | Evidências, achados, gravação exclusiva de boot e recuperação |
-| [Galaxy Security Core](docs/security-core/README.md) e [Galaxy Trust Protocol](docs/trust-protocol/README.md) | Planejamento de hardening, identidade e compatibilidade |
-| [Galaxy Clean Boot](docs/clean-boot/README.md) | Planejamento de instrumentação, desempenho de boot e energia para a v0.6.0 |
+| [Galaxy Security Core](docs/security-core/README.md) e [arquitetura](docs/security-core/architecture/README.md) | Núcleo modular, fronteiras de privilégio e oito subsistemas planejados |
+| [Galaxy Trust Protocol](docs/trust-protocol/README.md), [Galaxy Clean Boot](docs/clean-boot/README.md), [GSC-HP](docs/security-core/security/hypervisor/README.md) e [AMM](docs/security-core/memory-performance/adaptive-memory/README.md) | Confiança, inicialização e energia, pesquisa de proteção por hardware e memória adaptativa |
 | [GitHub Actions](.github/workflows/ci.yml) | CI para pushes, pull requests e tags de versão |
 | [Licença MIT](LICENSE) e [política de licenciamento](LICENSING.md) | Material original, licenças upstream e limites de redistribuição |
 

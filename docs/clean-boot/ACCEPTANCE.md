@@ -1,6 +1,6 @@
 # GCB acceptance plan
 
-GCB qualification requires a recorded platform profile and the applicable [GSM G0–G5 gates](../server-manager/README.md#acceptance-criteria-g0g5). [GSC S0–S7](../security-core/README.md#security-stages-s0s7) remain independent security criteria within Galaxy Security & Trust.
+GCB qualification requires a recorded platform profile and the applicable [GSM G0–G5 gates](../server-manager/README.md#acceptance-criteria-g0g5). [GSC S0–S7](../security-core/README.md#security-stages-s0s7) remain independent evidence stages coordinated by GSC Security & Trust.
 
 | Area | Required evidence |
 | --- | --- |
