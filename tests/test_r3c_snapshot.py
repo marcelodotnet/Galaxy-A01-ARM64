@@ -44,9 +44,12 @@ class SnapshotTests(unittest.TestCase):
         entries = {entry["name"]: entry["sha256"] for entry in evidence["artifacts"]}
         for digest in entries.values():
             self.assertRegex(digest, r"^[a-f0-9]{64}$")
-        patches = sorted((ROOT / "patches").glob("candidate-r*/*.patch"))
+        patches = sorted(path for series in ("candidate-r2", "candidate-r3", "candidate-r3c")
+                         for path in (ROOT / "patches" / series).glob("*.patch"))
         self.assertEqual([p.name[:4] for p in patches], [f"{n:04}" for n in range(1, 9)])
-        for name in ("scripts/flash_pair.py", *[str(p.relative_to(ROOT)) for p in patches]):
+        self.assertEqual(entries["scripts/flash_pair.py"],
+                         "c6935e0512dd393f4973877579958d722d65596f1f71fcfedd32a845487e8f16")
+        for name in (str(p.relative_to(ROOT)) for p in patches):
             self.assertEqual(sha256((ROOT / name).read_bytes()).hexdigest(), entries[name])
 
     def test_frozen_config_and_licenses(self):

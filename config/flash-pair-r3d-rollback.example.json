@@ -1,0 +1,91 @@
+{
+  "_comment": "EXAMPLE (v0.3.0-r3d). Every pair shares the v0.2.0 super. The boot-only policy blocks unexpected super hashes. Fill the placeholders in a private copy outside Git. Use a new state directory for r3d and preserve prior journals. This template does not authorize a write.",
+  "config_schema": 3,
+  "write_policy": "boot-only",
+  "known_super_sha256": "b8a15295e1105a8c44e79c9af1e9d3f90a937621f4887239010a450e7711af09",
+  "adb": "<path to adb>",
+  "serial": "<adb serial>",
+  "state_dir": "<private state dir>",
+  "identity": {
+    "ro.boot.em.model": "SM-A015M",
+    "ro.bootloader": "A015MUBS5CWI3"
+  },
+  "blocks": {
+    "super": "/dev/block/mmcblk0p72",
+    "boot": "/dev/block/mmcblk0p62",
+    "vbmeta": "/dev/block/mmcblk0p17",
+    "userdata": "/dev/block/mmcblk0p78",
+    "metadata": "/dev/block/mmcblk0p71"
+  },
+  "sizes": {
+    "boot": 67108864,
+    "super": 3949985792
+  },
+  "protected": [
+    "efs",
+    "sec_efs",
+    "modem",
+    "modemst1",
+    "modemst2",
+    "persist",
+    "fsg",
+    "fsc",
+    "keydata",
+    "keyrefuge",
+    "keystore",
+    "dtbo",
+    "recovery",
+    "vbmeta",
+    "vbmetabak",
+    "persistent"
+  ],
+  "gpt": {
+    "disk": "/dev/block/mmcblk0",
+    "primary_sectors": 34,
+    "backup_start": 61071327,
+    "backup_sectors": 33
+  },
+  "expected_vbmeta": "<sha256 of the installed vbmeta, from the v0.2.0 private config>",
+  "candidate": "B3",
+  "rollback": "A2",
+  "pairs": {
+    "B3": {
+      "order": [
+        "boot"
+      ],
+      "boot": {
+        "path": "<.../out/off-ds-full-r3d/boot.img>",
+        "sha256": "2e09ca0f1732605bbb26e4f5815bb38670f09a36ad194604b7faf469d755fd21"
+      },
+      "super": {
+        "path": "<private path to the installed v0.2.0 super.raw>",
+        "sha256": "b8a15295e1105a8c44e79c9af1e9d3f90a937621f4887239010a450e7711af09",
+        "lp_sizes": {
+          "system": 3250585600,
+          "vendor": 622346240,
+          "product": 9682944,
+          "odm": 12738560
+        }
+      }
+    },
+    "A2": {
+      "order": [
+        "boot"
+      ],
+      "boot": {
+        "path": "<.../out/off-rollback-r2c/boot.img>",
+        "sha256": "9ad61dc508d5ba061533006b3ce910320cabea4a0ea9d6619a63fdca229b601f"
+      },
+      "super": {
+        "path": "<private path to the installed v0.2.0 super.raw>",
+        "sha256": "b8a15295e1105a8c44e79c9af1e9d3f90a937621f4887239010a450e7711af09",
+        "lp_sizes": {
+          "system": 3250585600,
+          "vendor": 622346240,
+          "product": 9682944,
+          "odm": 12738560
+        }
+      }
+    }
+  }
+}

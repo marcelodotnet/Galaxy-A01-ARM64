@@ -39,7 +39,15 @@ Derived from the v0.2.0 scripts/flash_super.py. Revision 2 (after the Codex NO-G
   and the preservation reference.
 * Strict occupancy checks: mounts (every mount namespace), holders, dm mappings (with their
   underlying devices) and open descriptors are compared by device number; every remote listing
-  must end with a sentinel and any unreadable entry of a live process stops the run.
+  must end with a sentinel and any unreadable entry of a live process stops the run. A process
+  whose mountinfo cannot be read is skipped only when it vanished during the scan or is proven to
+  have exited without a mount namespace (classify_unreadable_task); those are listed in the
+  preflight report. Any inconclusive evidence stops the run.
+  Scan revision 3 (r3d-varredura3): the mount namespace of every process AND thread is inventoried;
+  each namespace must be covered by a complete view (the reading task's root is the namespace root,
+  proven by the self-parented "/" entry); restricted views (chroot) never count; every view carries
+  its size, line count and SHA-256, checked on the raw bytes received; every emission is checked
+  remotely and the scan ends with its own sentinel only after all of them succeeded (parse_mount_scan).
 * Strict parameters: serial, block paths, partition names and sizes are validated against the
   allowed geometry; both pairs are validated locally and must declare super->boot (candidate) and
   boot->super (rollback).
@@ -67,6 +75,7 @@ import json
 import os
 import re
 import secrets
+import stat
 import subprocess
 import sys
 import threading
@@ -102,6 +111,12 @@ RE_NAME = re.compile(r'[a-z0-9_]{1,32}')
 RE_SERIAL = re.compile(r'[A-Za-z0-9._:-]{1,64}')
 RE_PROP = re.compile(r'[a-z0-9_.]{1,64}')
 RE_TXN = re.compile(r'[0-9a-f]{32}')
+RE_PROC_ROOT = re.compile(r'/[A-Za-z0-9_./-]*')
+# Evidence the mount scan collects for a process whose mountinfo could not be read (in this order).
+EXITED_PROBE_KEYS = ('read1', 'exist1', 'err', 'stat1', 'status', 'task', 'mnt', 'root', 'fd', 'stat2', 'end')
+ENOENT_TEXT = 'No such file or directory'
+EINVAL_TEXT = 'Invalid argument'
+PROBE_JOIN = '\x1f'  # the scan joins the lines of a multi-line probe output with ASCII US
 
 
 class FlashError(Exception):
@@ -308,13 +323,400 @@ def config_digest(cfg):
     return hashlib.sha256(canonical(sec)).hexdigest()
 
 
+# --- mount scan (revision 3): one complete view per mount namespace, with integrity evidence ---------
+# The scan runs through `adb exec-out` (raw bytes: no pty, no CR/LF translation, no exit status), so
+# completion and integrity are proven by the bytes alone. POSIX sh using cat, ls, printf, readlink,
+# stat, sha256sum, mkdir and rm (toybox applets in TWRP); no pipeline and no glob (set -f).
+#  * Emission: every output goes through o() (printf) or `cat` with `|| exit 97`: a failed or partial
+#    write ends the script at once, so no later record - and never the final sentinel - is written.
+#    The failing record itself can be torn (a tool that writes in pieces may lose one piece and still
+#    write a later one into a non-blocking pipe); the parser rejects it, and the sentinel is a printf
+#    of its own that runs only after `A01-S done <nonce>` was written successfully.
+#    stderr is discarded for the whole script (exec 2>/dev/null) and captured only where it is evidence.
+#  * Inventory: `ls -1A PROC/` lists the processes; for each, the mount namespace (readlink ns/mnt) of
+#    the process and of every thread in task/. A process whose namespace cannot be read is judged by
+#    the revision 2 evidence (A01-X keys, classify_unreadable_task); a thread only by ENOENT on its
+#    /proc entry (gone); a failed task listing only by ENOENT on the process entry.
+#  * Views: for each namespace not yet covered, the task's mountinfo is copied to a private file,
+#    measured (stat size, line count, sha256sum, self-parented "/" entry) and emitted between
+#    `A01-M P T begin NS SIZE LINES SHA FULL` and `A01-M P T end RC =NS-AFTER`. A namespace counts as
+#    covered (C) only after a view with the self-parented "/" entry whose task stayed in it.
+#  * Linux 4.9 show_mountinfo prints a mount only when its path is reachable from the reading task's
+#    root (seq_path_root -> SEQ_SKIP); the namespace root mount (mnt_parent == itself) is reachable
+#    only from itself, so its entry appears exactly when the task's root is the namespace root - and
+#    then every attached mount of the namespace is printed. A chrooted task's view is restricted
+#    (possibly empty, with status 0) and never counts as coverage.
+_MOUNT_SCAN = (
+    "exec 2>/dev/null; set -f; LC_ALL=C; export LC_ALL; R='@ROOT@'; W='@WORK@'; "
+    "NL=$(printf '\\nx'); NL=${NL%x}; US=$(printf '\\037'); IFS=$NL; C=; "
+    "o() { printf \"$@\" || exit 97; }; "
+    # w TAG HEAD VALUE: one record; a value spanning lines is replaced by '!' (rejected by the host).
+    "w() { case $3 in *\"$NL\"*) o '%s %s !\\n' \"$1\" \"$2\";; *) o '%s %s =%s\\n' \"$1\" \"$2\" \"$3\";; esac; }; "
+    "e() { w A01-X \"$1 $2 $3\" \"$4\"; }; "
+    # j TEXT: J = TEXT with its lines joined by US.
+    "j() { J=; S=$1; while :; do case $S in *\"$NL\"*) A=${S%%\"$NL\"*}; J=$J$A$US; S=${S#*\"$NL\"};; "
+    "*) J=$J$S; return 0;; esac; done; }; "
+    # probes of a process without a readable namespace: O stdout, U stdout joined, E stderr only.
+    "O() { k=$1; shift; x=$(\"$@\"); e $n $k $? \"$x\"; }; "
+    "U() { k=$1; shift; x=$(\"$@\"); r=$?; j \"$x\"; e $n $k $r \"$J\"; }; "
+    "E() { k=$1; shift; x=$(\"$@\" 2>&1 >/dev/null); e $n $k $? \"$x\"; }; "
+    # v PID TID DIR NS: one view.
+    "v() { if cat \"$3/mountinfo\" >\"$W/m\" && s=$(stat -c %s \"$W/m\") && h=$(sha256sum <\"$W/m\"); then :; "
+    "else o 'A01-M %s %s fail\\n' \"$1\" \"$2\"; return 0; fi; h=${h%% *}; k=0; f=0; IFS=' '; "
+    "while read -r a b c d m x; do k=$((k+1)); [ \"$a\" = \"$b\" ] && [ \"$m\" = / ] && f=1; done <\"$W/m\"; "
+    "IFS=$NL; o 'A01-M %s %s begin %s %s %s %s %s\\n' \"$1\" \"$2\" \"$4\" \"$s\" \"$k\" \"$h\" \"$f\"; "
+    "cat \"$W/m\" || exit 97; y=$(readlink \"$3/ns/mnt\"); r=$?; w A01-M \"$1 $2 end $r\" \"$y\"; "
+    "[ $f = 1 ] && [ $r = 0 ] && [ \"$y\" = \"$4\" ] && C=\"$C $4\"; return 0; }; "
+    "q() { case \"$C \" in *\" $4 \"*) ;; *) v \"$@\";; esac; }; "
+    "mkdir \"$W\" || exit 96; trap 'rm -rf \"$W\"' EXIT; trap 'exit 98' HUP INT TERM PIPE; "
+    "L=$(ls -1A \"$R/\"); r=$?; o 'A01-S list %s\\n' \"$r\"; "
+    "P=; for n in $L; do case $n in *[!0-9]*) ;; *) P=\"$P $n\";; esac; done; o 'A01-S pids%s\\n' \"$P\"; "
+    "for n in $L; do case $n in *[!0-9]*) continue;; esac; p=$R/$n; "
+    "y=$(readlink \"$p/ns/mnt\"); r=$?; w A01-P \"$n ns $r\" \"$y\"; "
+    "if [ $r != 0 ]; then m=$(cat \"$p/mountinfo\"); e $n read1 $? ${#m}; E exist1 ls -1d \"$p/\"; "
+    "E err cat \"$p/mountinfo\"; O stat1 cat \"$p/stat\"; U status cat \"$p/status\"; U task ls -1A \"$p/task\"; "
+    "E mnt cat \"$p/ns/mnt\"; E root cat \"$p/root\"; U fd ls -1A \"$p/fd\"; O stat2 cat \"$p/stat\"; "
+    "E end ls -1d \"$p/\"; continue; fi; "
+    "q $n $n \"$p\" \"$y\"; T=$(ls -1A \"$p/task\"); r=$?; j \"$T\"; w A01-P \"$n task $r\" \"$J\"; "
+    "if [ $r != 0 ]; then x=$(ls -1d \"$p/\" 2>&1 >/dev/null); w A01-P \"$n gone $?\" \"$x\"; continue; fi; "
+    "for t in $T; do [ \"$t\" = \"$n\" ] && continue; d=$p/task/$t; y=$(readlink \"$d/ns/mnt\"); r=$?; "
+    "w A01-T \"$n $t ns $r\" \"$y\"; if [ $r != 0 ]; then x=$(ls -1d \"$d/\" 2>&1 >/dev/null); "
+    "w A01-T \"$n $t gone $?\" \"$x\"; continue; fi; q $n $t \"$d\" \"$y\"; done; done; "
+    "o 'A01-S done %s\\n' '@NONCE@'; o 'A01-END-OK\\n'"
+)
+SCAN_MAX_SCRIPT = 4000  # stays below the 4096-byte service limit of legacy adbd
+RE_NS = re.compile(r'mnt:\[[0-9]+\]')
+RE_NONCE = re.compile(r'[0-9a-f]{16}')
+
+
+def mount_scan_script(proc='/proc', work=None, nonce='0' * 16):
+    """Shell scan of every mount namespace in use (see the comment above _MOUNT_SCAN).
+
+    Output (raw bytes), in order; parse_mount_scan() enforces this grammar exactly:
+      A01-S list <rc>                    exit status of `ls -1A <proc>/` (must be 0)
+      A01-S pids <pid> ...               every numeric entry of that listing, in order
+      per pid, in that order:
+        A01-P <pid> ns <rc> =<mnt:[N]>   readlink <proc>/<pid>/ns/mnt
+        rc != 0: A01-X <pid> <key> <rc> =<value> for every key of EXITED_PROBE_KEYS, in order
+        rc == 0: [view <pid> <pid>] A01-P <pid> task <rc> =<tids joined by US>
+                 task rc != 0: A01-P <pid> gone <rc> =<ls -1d error>
+                 per tid != pid: A01-T <pid> <tid> ns <rc> =<mnt:[N]>,
+                   then A01-T <pid> <tid> gone <rc> =<ls -1d error> (rc != 0) or [view <pid> <tid>]
+      view (only for a namespace not yet covered): `A01-M P T fail`, or
+        `A01-M P T begin <ns> <size> <lines> <sha256> <0|1>`, exactly <size> bytes of mountinfo,
+        `A01-M P T end <rc> =<ns after the read>`
+      A01-S done <nonce>
+      A01-END-OK                         then end of output
+    """
+    work = work or f'/tmp/a01-scan-{nonce}'
+    require(RE_PROC_ROOT.fullmatch(proc), 'bad proc root')
+    require(RE_NONCE.fullmatch(nonce), 'bad scan nonce')
+    require(RE_PROC_ROOT.fullmatch(work) and work.endswith(f'/a01-scan-{nonce}'), 'bad scan work directory')
+    return _MOUNT_SCAN.replace('@ROOT@', proc).replace('@WORK@', work).replace('@NONCE@', nonce)
+
+
+_FD_SCAN = (
+    "exec 2>/dev/null; set -f; LC_ALL=C; export LC_ALL; R='@ROOT@'; c=0; "
+    "o() { printf \"$@\" || exit 97; c=$((c+1)); }; "
+    # Skip a failed probe only when ls confirms that its task or descriptor has disappeared.
+    "g() { x=$(ls -1d \"$1\" 2>&1 >/dev/null); r=$?; "
+    "if { [ \"$r\" = 1 ] && [ \"$x\" = \"ls: $1: No such file or directory\" ]; } || "
+    "{ [ \"$r\" = 2 ] && [ \"$x\" = \"ls: cannot access '$1': No such file or directory\" ]; }; then return 0; fi; "
+    "o 'A01-ERR %s\\n' \"$1\"; }; "
+    "L=$(ls -1A \"$R/\") || exit 97; "
+    "for i in $L; do case $i in *[!0-9]*) continue;; esac; p=$R/$i; "
+    "T=$(ls -1A \"$p/task\") || { g \"$p/\"; continue; }; "
+    "for i in $T; do case $i in *[!0-9]*) exit 97;; esac; t=$p/task/$i; "
+    "F=$(ls -1A \"$t/fd\") || { g \"$t/\"; continue; }; "
+    "for n in $F; do case $n in *[!0-9]*) exit 97;; esac; f=$t/fd/$n; "
+    "x=$(readlink \"$f\") || { g \"$f\"; continue; }; "
+    # The procfs link resolves the open object even if its original name was removed.
+    "case $x in mnt:*) o '%s\\n' \"$x\";; *) d=$(stat -L -c '%f %t:%T' \"$f\") || { g \"$f\"; continue; }; "
+    "o 'A01-D %s\\n' \"$d\";; esac; done; done; done; printf 'A01-F %s\\n' \"$c\""
+)
+
+
+def fd_scan_script(proc='/proc'):
+    """Mount namespace and descriptor metadata records for each task, followed by a line count."""
+    require(RE_PROC_ROOT.fullmatch(proc), 'bad proc root')
+    return _FD_SCAN.replace('@ROOT@', proc)
+
+
+def parse_mountinfo(data, where):
+    """[(mount id, parent id, devno, root, mount point, fstype)] of mountinfo bytes ending with LF."""
+    out = []
+    for raw in data.split(b'\n')[:-1]:
+        f = raw.split(b' ')
+        sep = f.index(b'-', 6) if b'-' in f[6:] else -1
+        require(sep >= 6 and len(f) - sep > 3 and f[0].isdigit() and f[1].isdigit()
+                and re.fullmatch(rb'[0-9]+:[0-9]+', f[2]), f'{where}: unparsable mountinfo line {raw[:100]!r}')
+        out.append((int(f[0]), int(f[1]), f[2].decode(), f[3], f[4], f[sep + 1]))
+    return out
+
+
+def parse_mount_scan(out, nonce, proc='/proc'):
+    """Validate the raw output of mount_scan_script(proc, ..., nonce) and judge namespace coverage.
+
+    Every record must be where the grammar puts it (pids and tids in listed order; a view exactly
+    where the scan, which this parser replays, had to read one); a view's bytes must match its size,
+    line count and SHA-256 and end with LF; the output must end with `A01-S done <nonce>` and
+    `A01-END-OK`. Any deviation - absent, truncated, duplicated, displaced, unknown or inconsistent
+    records, CR bytes, invalid UTF-8 outside view data - raises FlashError.
+
+    Coverage: required = the namespace of every process and thread read, plus every namespace an
+    nsfs mount in any verified view refers to; covered = namespaces with a complete view (self-
+    parented "/" entry, unique ids, every parent present, task still in the namespace after the read).
+    Every required namespace must be covered. Returns {'devs', 'covered', 'required', 'exited', 'views'}.
+    """
+    require(isinstance(out, (bytes, bytearray)), 'mount scan output is not raw bytes')
+    require(RE_NONCE.fullmatch(nonce or ''), 'bad scan nonce')
+    out, pos = bytes(out), 0
+    devs, covered, shell_cov, required, exited, views = set(), set(), set(), {}, [], []
+
+    def line(what):
+        nonlocal pos
+        end = out.find(b'\n', pos)
+        require(end >= 0, f'mount scan output truncated (expected {what})')
+        try:
+            text = out[pos:end].decode('utf-8')
+        except UnicodeDecodeError:
+            raise FlashError(f'mount scan: invalid text where {what} was expected') from None
+        pos = end + 1
+        return text
+
+    def take(pattern, what):
+        text = line(what)
+        m = re.fullmatch(pattern, text)
+        require(m, f'mount scan: expected {what}, got {text[:100]!r}')
+        return m.groups()
+
+    def value(v):
+        return None if v == '!' else v[1:]
+
+    def need(ns, source):
+        required.setdefault(ns, []).append(source)
+
+    def gone_proof(rc, text, path):
+        return tool_failed(int(rc), value(text), 'ls', path, ENOENT_TEXT)
+
+    def view(pid, tid, ns):
+        nonlocal pos
+        if ns in shell_cov:
+            return
+        head = line(f'the view of {pid}/{tid}')
+        if head == f'A01-M {pid} {tid} fail':
+            views.append({'pid': pid, 'tid': tid, 'ns': ns, 'result': 'unreadable'})
+            return
+        m = re.fullmatch(rf'A01-M {pid} {tid} begin (\S+) ([0-9]+) ([0-9]+) ([0-9a-f]{{64}}) ([01])', head)
+        require(m, f'mount scan: expected the view of {pid}/{tid}, got {head[:100]!r}')
+        vns, size, nlines, digest, flag = m.groups()
+        require(vns == ns, f'view of {pid}/{tid} is labeled {vns}, its task is in {ns}')
+        data = out[pos:pos + int(size)]
+        require(len(data) == int(size), f'view of {pid}/{tid} truncated ({len(data)} of {size} bytes)')
+        pos += int(size)
+        rc, after = take(rf'A01-M {pid} {tid} end ([0-9]+) (!|=.*)', f'the end of the view of {pid}/{tid}')
+        where = f'view of {pid}/{tid}'
+        require(hashlib.sha256(data).hexdigest() == digest, f'{where}: SHA-256 differs from the bytes received')
+        got = data.count(b'\n')
+        require(got == int(nlines), f'{where}: {got} lines received, {nlines} declared')
+        require(not data or data.endswith(b'\n'), f'{where}: data does not end with a line feed')
+        entries = parse_mountinfo(data, where)
+        roots = [e for e in entries if e[0] == e[1]]
+        require(any(e[4] == b'/' for e in roots) == (flag == '1'), f'{where}: completeness flag contradicts its data')
+        devs.update(e[2] for e in entries)
+        for e in entries:
+            if e[5] == b'nsfs' and RE_NS.fullmatch(e[3].decode('ascii', 'replace')):
+                need(e[3].decode(), f'nsfs mount {e[4].decode("utf-8", "replace")} seen by {pid}/{tid}')
+        stayed = rc == '0' and value(after) == ns
+        ids = [e[0] for e in entries]
+        full = (flag == '1' and stayed and len(set(ids)) == len(ids) and len(roots) == 1
+                and all(e[1] in set(ids) for e in entries))
+        if flag == '1' and stayed:
+            require(full, f'{where}: claims the namespace root but is not one complete mount tree')
+            shell_cov.add(ns)
+            covered.add(ns)
+        views.append({'pid': pid, 'tid': tid, 'ns': ns, 'bytes': int(size), 'lines': int(nlines),
+                      'result': 'complete' if full else 'restricted'})
+
+    rc, = take(r'A01-S list ([0-9]+)', 'the process list status')
+    require(rc == '0', f'the process list of {proc} could not be read (status {rc})')
+    listed, = take(r'A01-S pids((?: [0-9]+)*)', 'the process list')
+    pids = listed.split()
+    require(len(set(pids)) == len(pids), 'mount scan with an unparsable process list (repeated pid)')
+    for pid in pids:
+        rc, ns = take(rf'A01-P {pid} ns ([0-9]+) (!|=.*)', f'the namespace of process {pid}')
+        if rc != '0':
+            ev = {}
+            for key in EXITED_PROBE_KEYS:
+                krc, kval = take(rf'A01-X {pid} {key} ([0-9]+) (!|=.*)', f'probe {key} of process {pid}')
+                ev[key] = (int(krc), value(kval))
+            exited.append(classify_unreadable_task(pid, ev, proc))
+            continue
+        ns = value(ns)
+        require(ns is not None and RE_NS.fullmatch(ns), f'process {pid}: unparsable mount namespace {ns!r}')
+        need(ns, f'process {pid}')
+        view(pid, pid, ns)
+        rc, tids = take(rf'A01-P {pid} task ([0-9]+) (!|=.*)', f'the task list of process {pid}')
+        if rc != '0':
+            grc, gtext = take(rf'A01-P {pid} gone ([0-9]+) (!|=.*)', f'the existence check of process {pid}')
+            require(gone_proof(grc, gtext, f'{proc}/{pid}/'),
+                    f'process {pid}: its threads could not be listed and it is not proven gone '
+                    f'(status {rc}; existence check {grc}, {value(gtext)!r})')
+            continue
+        tids = value(tids)
+        require(tids is not None, f'process {pid}: unparsable task list')
+        tids = tids.split(PROBE_JOIN)
+        require(all(t.isdigit() for t in tids) and len(set(tids)) == len(tids) and pid in tids,
+                f'process {pid}: unparsable task list {tids[:8]}')
+        for tid in tids:
+            if tid == pid:
+                continue
+            trc, tns = take(rf'A01-T {pid} {tid} ns ([0-9]+) (!|=.*)', f'the namespace of thread {tid} of {pid}')
+            if trc != '0':
+                grc, gtext = take(rf'A01-T {pid} {tid} gone ([0-9]+) (!|=.*)', f'the existence check of thread {tid}')
+                require(gone_proof(grc, gtext, f'{proc}/{pid}/task/{tid}/'),
+                        f'thread {tid} of process {pid}: its mount namespace could not be read and it is not '
+                        f'proven gone (existence check {grc}, {value(gtext)!r})')
+                continue
+            tns = value(tns)
+            require(tns is not None and RE_NS.fullmatch(tns), f'thread {tid} of {pid}: unparsable mount namespace {tns!r}')
+            need(tns, f'thread {tid} of process {pid}')
+            view(pid, tid, tns)
+    take(rf'A01-S done {nonce}', 'the end of the scan (with this run\'s nonce)')
+    take(r'A01-END-OK', 'the sentinel')
+    require(pos == len(out), f'mount scan: {len(out) - pos} bytes after the sentinel')
+    missing = {ns: src for ns, src in required.items() if ns not in covered}
+    require(not missing, 'mount namespaces without a complete view (restricted, empty or unreadable views '
+                         'do not count; nothing proceeds): '
+            + '; '.join(f'{ns} ({", ".join(src[:3])}{", ..." if len(src) > 3 else ""})' for ns, src in sorted(missing.items())))
+    require(covered and devs, 'no complete mount view was listed; the scan cannot be trusted')
+    return {'devs': devs, 'covered': covered, 'required': required, 'exited': exited, 'views': views}
+
+
+def parse_proc_stat(text):
+    """pid, comm, state, ppid and starttime of a /proc/<pid>/stat line (comm may hold spaces), or None."""
+    text = text.strip()
+    start, end = text.find(' ('), text.rfind(')')
+    if start < 1 or end < start:
+        return None
+    pid, rest = text[:start], text[end + 1:].split()
+    if not pid.isdigit() or len(rest) < 20 or not rest[19].isdigit():
+        return None
+    return {'pid': pid, 'comm': text[start + 2:end], 'state': rest[0], 'ppid': rest[1], 'starttime': rest[19]}
+
+
+def tool_failed(rc, text, tool, path, strerror):
+    """True only for the documented failure of cat/ls on `path` with `strerror`: the exact one-line
+    message `tool: PATH: ERR` with exit status 1 (toybox, busybox, GNU cat), or GNU ls's
+    `ls: cannot access 'PATH': ERR` with exit status 2. Any other status (126/127: not executable or
+    not found, 128+n: signal) or text is not that failure."""
+    forms = [(1, f'{tool}: {path}: {strerror}')]
+    if tool == 'ls':
+        forms.append((2, f"ls: cannot access '{path}': {strerror}"))
+    return (rc, text) in forms
+
+
+def classify_unreadable_task(pid, ev, proc='/proc'):
+    """Decide whether a process whose mountinfo could not be read may be left out of the mount scan.
+
+    ev maps every EXITED_PROBE_KEYS key to (exit status, output); output is None when it spanned
+    several lines. Linux 4.9 (fs/proc_namespace.c mounts_open_common) answers EINVAL when the task
+    has no nsproxy or no longer exists. do_exit() drops files (exit_files), fs (exit_fs) and the
+    namespaces (exit_task_namespaces) before exit_notify() makes the task a zombie, so a zombie has
+    none of them; a zombie thread-group leader can still have live threads, which do. Opening
+    /proc/<pid>/ns/mnt or /proc/<pid>/root fails with ENOENT exactly when the namespace or the fs
+    is gone (ns_get_path, get_task_root) and with EACCES when access is refused or the task is gone
+    (proc_ns_get_link, proc_pid_get_link). A process is left out only when:
+      * `ls -1d <proc>/<pid>/` failed with ENOENT after the probe ('vanished'), or
+      * the /proc entry exists before and after the probe; both stat reads succeed, name the pid,
+        show state Z and the same start time (no pid reuse); both mountinfo reads failed, without
+        output, the second with exactly EINVAL; status reads State Z, Tgid = Pid = pid, Threads 1;
+        task/ lists only the pid; ns/mnt and root fail with exactly ENOENT; fd/ lists empty - every
+        command exiting with the status that its evidence requires: 0 for every listing and read,
+        the documented error status (tool_failed) for every expected failure
+        ('zombie-without-mount-namespace').
+    Anything else, including incomplete, multi-line or unparsable evidence, raises FlashError.
+    """
+    missing = [k for k in EXITED_PROBE_KEYS if k not in ev]
+    require(not missing, f'process {pid}: incomplete probe {missing}; the namespace scan is inconclusive')
+    base, mountinfo = f'{proc}/{pid}', f'{proc}/{pid}/mountinfo'
+
+    def inconclusive(reason):
+        return FlashError(f'process {pid}: mountinfo unreadable and {reason}; the namespace scan is '
+                          'inconclusive, so nothing proceeds (run it again once the process is gone)')
+
+    def existence(key):
+        rc, text = ev[key]
+        if rc == 0 and text == '':
+            return 'present'
+        if tool_failed(rc, text, 'ls', f'{base}/', ENOENT_TEXT):
+            return 'gone'
+        raise inconclusive(f'its existence check ({key}) failed: status {rc}, {text!r}')
+
+    before, after = existence('exist1'), existence('end')
+    if after == 'gone':
+        return {'pid': int(pid), 'class': 'vanished',
+                'evidence': {'stage': 'before-probe' if before == 'gone' else 'during-probe',
+                             'mountinfo_status': ev['read1'][0], 'end': ev['end'][1]}}
+    if before == 'gone':
+        raise inconclusive('its /proc entry was gone and then present again (pid reused)')
+
+    def ok_output(key):
+        rc, text = ev[key]
+        if rc != 0 or text is None:
+            raise inconclusive(f'the {key} probe did not succeed (status {rc}, {text!r})')
+        return text
+
+    s1, s2 = parse_proc_stat(ok_output('stat1')), parse_proc_stat(ok_output('stat2'))
+    if s1 is None or s2 is None:
+        raise inconclusive('its stat could not be parsed before and after the probe')
+    if s1['pid'] != pid or s2['pid'] != pid:
+        raise inconclusive('its stat names another pid')
+    if s1['starttime'] != s2['starttime']:
+        raise inconclusive('the pid was reused during the probe')
+    if (s1['state'], s2['state']) != ('Z', 'Z'):
+        raise inconclusive(f"it is not a zombie (state {s1['state']} then {s2['state']})")
+    rc, text = ev['read1']
+    if rc != 1 or text != '0':
+        raise inconclusive(f'its first mountinfo read was not an empty failure (status {rc}, {text!r} bytes)')
+    rc, err = ev['err']
+    if not tool_failed(rc, err, 'cat', mountinfo, EINVAL_TEXT):
+        raise inconclusive(f'the mountinfo error is not exactly EINVAL (status {rc}, {err!r})')
+    fields = {}
+    for line in ok_output('status').split(PROBE_JOIN):
+        key, sep, value = line.partition(':')
+        if sep:
+            fields.setdefault(key, []).append(value.strip())
+    for key, want in (('State', None), ('Tgid', [pid]), ('Pid', [pid]), ('Threads', ['1'])):
+        got = fields.get(key, [])
+        if len(got) != 1 or (want is not None and got != want):
+            raise inconclusive(f'its status {key} is {got} (thread group not empty or not this pid)')
+    if fields['State'][0].split()[:1] != ['Z']:
+        raise inconclusive(f"its status State is {fields['State'][0]!r}")
+    if ok_output('task').split(PROBE_JOIN) != [pid]:
+        raise inconclusive(f"its task list is {ev['task'][1]!r}")
+    for key, path, what in (('mnt', f'{base}/ns/mnt', 'mount namespace'), ('root', f'{base}/root', 'root directory')):
+        rc, text = ev[key]
+        if not tool_failed(rc, text, 'cat', path, ENOENT_TEXT):
+            raise inconclusive(f'its {what} is not proven absent (status {rc}, {text!r}; only ENOENT proves it)')
+    if ok_output('fd') != '':
+        raise inconclusive(f"its descriptor table is not listed as empty ({ev['fd'][1]!r})")
+    return {'pid': int(pid), 'class': 'zombie-without-mount-namespace',
+            'evidence': {'comm': s1['comm'], 'ppid': int(s1['ppid']), 'state': 'Z', 'starttime': int(s1['starttime']),
+                         'mountinfo_error': err, 'threads': 1, 'tasks': [int(pid)], 'ns_mnt': 'ENOENT',
+                         'root': 'ENOENT', 'fds': 0}}
+
+
 # --- device -----------------------------------------------------------------------------------------
 class AdbDevice:
     """TWRP device reached through adb. Every remote failure raises FlashError."""
+    proc_root = '/proc'
+    scan_work_root = '/tmp'  # TWRP tmpfs; the scan's private directory is created and removed there
 
     def __init__(self, adb, serial):
         require(RE_SERIAL.fullmatch(serial or ''), 'invalid adb serial')
         self.adb, self.serial = adb, serial
+        self.exited_tasks, self.mount_namespaces, self.fd_namespaces = [], set(), set()
 
     def _run(self, args, timeout, stdin=None):
         try:
@@ -330,13 +732,20 @@ class AdbDevice:
         return self._run(['shell', command], timeout).decode(errors='replace').strip()
 
     def sh_listing(self, script, timeout=120):
-        """Run a listing that must end with the sentinel; return its lines without it."""
-        lines = [l.rstrip('\r') for l in self.sh(f'{script}; echo {SENTINEL}', timeout).splitlines()]
-        require(lines and lines[-1].strip() == SENTINEL, 'remote listing did not complete')
-        body = [l for l in lines[:-1] if l.strip()]
+        """Run a listing that must end with its exit status 0 and the sentinel; return its lines
+        without them. A script that stops (exit) prints neither, so the listing is rejected."""
+        lines = [l.rstrip('\r') for l in self.sh(f'{script}\necho "A01-RC $?"; echo {SENTINEL}', timeout).splitlines()]
+        require(len(lines) >= 2 and lines[-1].strip() == SENTINEL, 'remote listing did not complete')
+        require(lines[-2] == 'A01-RC 0', f'remote listing failed ({lines[-2][:40]!r})')
+        body = [l for l in lines[:-2] if l.strip()]
         errs = [l for l in body if l.startswith('A01-ERR ')]
         require(not errs, f'remote listing could not read: {errs[:3]}')
         return body
+
+    def exec_out(self, script, timeout=120):
+        """Raw stdout bytes of a remote script (adb exec-out: no pty, no CR/LF translation). adb does
+        not report the remote exit status here, so the caller must prove completion from the bytes."""
+        return self._run(['exec-out', script], timeout)
 
     def state(self):
         return self._run(['get-state'], 30).decode().strip()
@@ -380,16 +789,19 @@ class AdbDevice:
         return data
 
     def mount_devnos(self):
-        """major:minor of every mount in every mount namespace (field 3 of mountinfo)."""
-        body = self.sh_listing('for f in /proc/[0-9]*/mountinfo; do cat "$f" 2>/dev/null || '
-                               '{ [ -e "$f" ] && echo "A01-ERR $f"; }; done', 120)
-        devs = set()
-        for line in body:
-            fields = line.split()
-            require(len(fields) >= 3 and re.fullmatch(r'\d+:\d+', fields[2]), f'unparsable mountinfo line {line[:80]!r}')
-            devs.add(fields[2])
-        require(devs, 'no mount was listed; the scan cannot be trusted')
-        return devs
+        """major:minor of every mount in every mount namespace in use (field 3 of mountinfo), from the
+        raw bytes of mount_scan_script judged by parse_mount_scan (integrity and coverage).
+
+        Processes left out because they vanished or exited without a mount namespace are kept in
+        self.exited_tasks (with their evidence) for the preflight report; the namespaces covered by a
+        complete view in self.mount_namespaces. Both stay empty when the scan fails.
+        """
+        self.exited_tasks, self.mount_namespaces = [], set()
+        nonce = secrets.token_hex(8)
+        work = f'{self.scan_work_root}/a01-scan-{nonce}'
+        scan = parse_mount_scan(self.exec_out(mount_scan_script(self.proc_root, work, nonce), 120), nonce, self.proc_root)
+        self.exited_tasks, self.mount_namespaces = scan['exited'], set(scan['covered'])
+        return scan['devs']
 
     def holders(self, block):
         require(RE_BLOCK.fullmatch(block), 'bad block path')
@@ -398,7 +810,7 @@ class AdbDevice:
     def dm_devices(self):
         """{dm-N: {'name':..., 'devno':..., 'holders': [...], 'slaves': [...]}}"""
         out = {}
-        for path in self.sh_listing('for d in /sys/block/dm-*; do [ -e "$d" ] && echo "$d"; done; true', 30):
+        for path in self.sh_listing('for d in /sys/block/dm-*; do [ -e "$d" ] || continue; echo "$d" || exit 97; done', 30):
             name = path.rsplit('/', 1)[1]
             require(re.fullmatch(r'dm-\d+', name), f'bad dm entry {path}')
             out[name] = {'name': self.sh(f'cat {path}/dm/name', 30), 'devno': self.sh(f'cat {path}/dev', 30),
@@ -407,19 +819,25 @@ class AdbDevice:
         return out
 
     def open_devnos(self):
-        """major:minor of every block device held open by any process."""
-        body = self.sh_listing('for p in /proc/[0-9]*; do for f in "$p"/fd/*; do [ -e "$p" ] || continue; '
-                               't=$(readlink "$f" 2>/dev/null) || { [ -e "$p" ] && [ -L "$f" ] && echo "A01-ERR $f"; continue; }; '
-                               'case "$t" in /dev/*) echo "$t";; esac; done; done', 120)
-        devs = set()
-        for target in sorted(set(body)):
-            require(re.fullmatch(r'/dev/[A-Za-z0-9_./:-]+( \(deleted\))?', target), f'unexpected descriptor target {target!r}')
-            target = target.split(' ')[0]
-            info = self.sh(f'if [ -b "{target}" ]; then stat -L -c "%t:%T" "{target}"; else echo none; fi', 30)
-            if info != 'none':
-                require(re.fullmatch(r'[0-9a-f]+:[0-9a-f]+', info), f'bad stat output {info!r}')
-                hi, lo = info.split(':')
+        """major:minor of every block device held open by any thread (every task's descriptor table),
+        and in self.fd_namespaces every mount namespace held open by a descriptor (nsfs, `mnt:[N]`).
+        A task or descriptor table that cannot be listed is skipped only when it is gone (ENOENT);
+        every emission is checked and the line count is verified (A01-F)."""
+        self.fd_namespaces = set()
+        body = self.sh_listing(fd_scan_script(self.proc_root), 120)
+        require(body and re.fullmatch(r'A01-F [0-9]+', body[-1]), 'descriptor scan did not reach its end')
+        require(int(body[-1][6:]) == len(body) - 1, 'descriptor scan output lost or gained lines')
+        devs, spaces = set(), set()
+        for target in sorted(set(body[:-1])):
+            if RE_NS.fullmatch(target):
+                spaces.add(target)
+                continue
+            match = re.fullmatch(r'A01-D ([0-9a-f]{1,8}) ([0-9a-f]{1,8}):([0-9a-f]{1,8})', target)
+            require(match, f'unexpected descriptor target {target!r}')
+            mode, hi, lo = match.groups()
+            if stat.S_ISBLK(int(mode, 16)):
                 devs.add(f'{int(hi, 16)}:{int(lo, 16)}')
+        self.fd_namespaces = spaces
         return devs
 
     def lpdump(self, block, slot):
@@ -553,6 +971,7 @@ class PairFlasher:
         self.journal_path = self.state_dir / 'journal.json'
         self.preflight_path = self.state_dir / 'preflight.json'
         self.lock_root = lock_root
+        self.last_occupancy = None
 
     def locked(self):
         return HostLock(self.serial, self.lock_root)
@@ -615,11 +1034,16 @@ class PairFlasher:
             if base & set(info['slaves']):
                 watched[f"{dm}:{info['name']}"] = info['devno']
         mounted = self.dev.mount_devnos()
+        # Processes the mount scan left out (vanished, or exited without a mount namespace), with evidence.
+        self.last_occupancy = {'exited_tasks': list(self.dev.exited_tasks)}
         busy = sorted(n for n, d in watched.items() if d in mounted)
         require(not busy, f'{busy} mounted; unmount them in TWRP first')
         opened = self.dev.open_devnos()
         held = sorted(n for n, d in watched.items() if d in opened)
         require(not held, f'a process holds {held} open')
+        # A mount namespace kept alive only by a descriptor (nsfs) has no task to read it through.
+        loose = sorted(set(self.dev.fd_namespaces) - set(self.dev.mount_namespaces))
+        require(not loose, f'mount namespaces held by open descriptors were not inspected: {loose}')
 
     def snapshot(self):
         self.identity()
@@ -783,7 +1207,7 @@ class PairFlasher:
                     'allowed_parts': list(allowed_parts(self.cfg)), 'identity': self.cfg['identity'],
                     'pair_digest': pair_digest(self.cfg['pairs'][target]), 'reservation': reservation,
                     'state': self.classify(snap['boot'], snap['super']), 'steps': steps, 'recover': recover,
-                    'snapshot': snap}
+                    'snapshot': snap, 'occupancy': self.last_occupancy}
             report = dict(body, digest=hashlib.sha256(canonical(body)).hexdigest())
             write_durable(self.preflight_path, (json.dumps(report, indent=2) + '\n').encode())
             return report

@@ -1,6 +1,7 @@
 """Simulated TWRP device and fixture for the offline flash_pair tests (no real device involved)."""
 import hashlib
 import json
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -15,8 +16,17 @@ PROTECTED = ['efs', 'persist', 'dtbo']
 GEOMETRY = {'boot': (BLOCKS['boot'], BOOT), 'super': (BLOCKS['super'], SUPER)}
 
 
+INIT_NS = 'mnt:[4026531840]'
+
+
 def sha(b):
     return hashlib.sha256(bytes(b)).hexdigest()
+
+
+def with_nonce(out, script):
+    """The canned scan bytes with @NONCE@ replaced by the nonce embedded in this scan's script."""
+    nonce = re.search(r'a01-scan-([0-9a-f]{16})', script).group(1)
+    return out.replace(b'@NONCE@', nonce.encode())
 
 
 class Interrupted(fp.FlashError):
@@ -42,6 +52,12 @@ class FakeDevice:
         self.adb_down = False
         self.writes, self.reboots, self.staged = [], 0, []
         self.opened_for_write, self.drops = [], 0
+        # Mount scan: by default the set above (one namespace, covered); with scan_bytes, the real
+        # AdbDevice.mount_devnos / parse_mount_scan judge those raw bytes (revision 3 protocol; the
+        # placeholder @NONCE@ is replaced by the nonce of each scan, as the remote script would do).
+        self.exited_tasks, self.scan_bytes, self.scan_proc_root = [], None, '/proc'
+        self.mount_namespaces, self.fd_namespaces = set(), set()
+        self.fd_spaces = set()  # mount namespaces held by open descriptors (nsfs), reported by open_devnos
 
     def _alive(self):
         if self.adb_down:
@@ -63,8 +79,22 @@ class FakeDevice:
         return sha(self.parts[block])
 
     def read(self, block, skip, count): return bytes(self.parts[block][skip * 512:(skip + count) * 512])
-    def mount_devnos(self): self._alive(); return set(self.mounts)
-    def open_devnos(self): return set(self.opened)
+    def mount_devnos(self):
+        self._alive()
+        if self.scan_bytes is None:
+            self.exited_tasks, self.mount_namespaces = [], {INIT_NS}
+            return set(self.mounts)
+        real = fp.AdbDevice('adb', 'SER123')
+        real.proc_root = self.scan_proc_root
+        real.exec_out = lambda script, timeout=0: with_nonce(self.scan_bytes, script)
+        try:
+            return real.mount_devnos()
+        finally:
+            self.exited_tasks, self.mount_namespaces = real.exited_tasks, real.mount_namespaces
+
+    def open_devnos(self):
+        self.fd_namespaces = set(self.fd_spaces)
+        return set(self.opened)
     def holders(self, block): return list(self.holders_of.get(block, []))
     def dm_devices(self): return {k: dict(v) for k, v in self.dms.items()}
     def lpdump(self, block, slot): return 'super: 2048 .. 4096: vendor (8 sectors)\n'
