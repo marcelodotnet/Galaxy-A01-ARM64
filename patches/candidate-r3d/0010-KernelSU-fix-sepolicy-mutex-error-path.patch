@@ -1,0 +1,45 @@
+Subject: KernelSU: release sel_mutex in handle_sepolicy only when it was acquired
+
+Apply after candidate-r3c/0008 (a01q v0.3.0 off-ds-full-r3d).
+On the Linux < 5.10 path (this 4.9 kernel), a copy_from_user() failure jumped to out_free,
+which called ksu_unlock_sel_mutex_legacy() although sel_mutex is taken only later (after the
+policydb kcalloc). That released a mutex this task did not hold (possibly held by another task).
+sel_mutex_held records the acquisition; out_free unlocks only when it is set, exactly once.
+Lock order (sel_mutex, then the policy rwlock inside), atomic batch installation and the
+returned error codes are unchanged.
+
+diff --git a/KernelSU/kernel/selinux/rules.c b/KernelSU/kernel/selinux/rules.c
+--- a/KernelSU/kernel/selinux/rules.c
++++ b/KernelSU/kernel/selinux/rules.c
+@@ -660,6 +660,13 @@
+     int ret = 0;
+     int success_cmd_count = 0;
+     u32 cmd_index = 0;
++#if LINUX_VERSION_CODE < KERNEL_VERSION(5, 10, 0) && !defined(KSU_COMPAT_HAS_POLICY_MUTEX)
++    /*
++     * a01q v0.3.0 r3d: sel_mutex is taken only after the payload copy and the policydb
++     * allocation; the shared exit (out_free) releases it only if this call acquired it.
++     */
++    bool sel_mutex_held = false;
++#endif
+ 
+     if (!user_data || !data_len)
+         return -EINVAL;
+@@ -715,6 +722,7 @@
+     db = newpolicydb;
+ 
+     ksu_lock_sel_mutex_legacy();
++    sel_mutex_held = true;
+ 
+     len = ksu_dup_policydb(policydb_ptr, db);
+ 
+@@ -804,7 +812,8 @@
+ out_free:
+     vfree(payload);
+ #if LINUX_VERSION_CODE < KERNEL_VERSION(5, 10, 0) && !defined(KSU_COMPAT_HAS_POLICY_MUTEX)
+-    ksu_unlock_sel_mutex_legacy();
++    if (sel_mutex_held)
++        ksu_unlock_sel_mutex_legacy();
+ #endif
+ 
+     return ret;

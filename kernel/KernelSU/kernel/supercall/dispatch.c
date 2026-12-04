@@ -1220,7 +1220,7 @@ static const struct ksu_ioctl_cmd_map ksu_ioctl_handlers[] = {
         .cmd = KSU_IOCTL_REPORT_EVENT, 
         .name = "REPORT_EVENT", 
         .handler = do_report_event, 
-        .perm_check = only_root 
+        .perm_check = is_unrestricted_root
     },
     { 
         .cmd = KSU_IOCTL_SET_SEPOLICY, 
@@ -1298,7 +1298,7 @@ static const struct ksu_ioctl_cmd_map ksu_ioctl_handlers[] = {
         .cmd = KSU_IOCTL_SET_FEATURE, 
         .name = "SET_FEATURE", 
         .handler = do_set_feature, 
-        .perm_check = manager_or_root 
+        .perm_check = may_administer_ksu
     },
     { 
         .cmd = KSU_IOCTL_GET_WRAPPER_FD,
@@ -1317,13 +1317,13 @@ static const struct ksu_ioctl_cmd_map ksu_ioctl_handlers[] = {
         .cmd = KSU_IOCTL_NUKE_EXT4_SYSFS,
         .name = "NUKE_EXT4_SYSFS",
         .handler = do_nuke_ext4_sysfs,
-        .perm_check = manager_or_root 
+        .perm_check = may_administer_ksu
     },
     { 
         .cmd = KSU_IOCTL_MANAGE_TRY_UMOUNT,
         .name = "MANAGE_TRY_UMOUNT",
         .handler = manage_try_umount,
-        .perm_check = manager_or_root 
+        .perm_check = may_administer_ksu
     },
     { 
         .cmd = KSU_IOCTL_SET_INIT_PGRP, 
@@ -1335,7 +1335,7 @@ static const struct ksu_ioctl_cmd_map ksu_ioctl_handlers[] = {
         .cmd = KSU_IOCTL_GET_SULOG_FD,
         .name = "GET_SULOG_FD",
         .handler = do_get_sulog_fd,
-        .perm_check = only_root
+        .perm_check = is_unrestricted_root
     },
     { 
         .cmd = KSU_IOCTL_DISABLE_ESCAPE_TO_ROOT, 
@@ -1361,7 +1361,7 @@ static const struct ksu_ioctl_cmd_map ksu_ioctl_handlers[] = {
         .cmd = KSU_IOCTL_DYNAMIC_MANAGER,
         .name = "SET_DYNAMIC_MANAGER",
         .handler = do_dynamic_manager,
-        .perm_check = only_root 
+        .perm_check = is_unrestricted_root
     },
     { 
         .cmd = KSU_IOCTL_GET_MANAGERS, 
@@ -1397,7 +1397,9 @@ long ksu_supercall_handle_ioctl(const struct file *filp, unsigned int cmd, void 
             // Check permission first
             if (ksu_ioctl_handlers[i].perm_check && !ksu_ioctl_handlers[i].perm_check() &&
                 !(ksu_ioctl_handlers[i].allow_su_session && ksu_is_su_session_fd(filp))) {
-                pr_warn("ksu ioctl: permission denied for cmd=0x%x uid=%d\n", cmd, ksu_get_uid_t(current_uid()));
+                /* a01q v0.3.0 r3d: rate-limited; only the command and the uid are logged. */
+                pr_warn_ratelimited("ksu ioctl: permission denied for cmd=0x%x uid=%d\n", cmd,
+                                    ksu_get_uid_t(current_uid()));
                 return -EPERM;
             }
             // Execute handler

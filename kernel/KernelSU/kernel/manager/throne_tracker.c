@@ -19,6 +19,8 @@
 #include "manager/throne_tracker.h"
 #include "compat/kernel_compat.h"
 #include "feature/dynamic_manager.h"
+#include "policy/app_profile.h"
+#include <linux/thread_info.h>
 
 #define SYSTEM_PACKAGES_LIST_PATH "/data/system/packages.list"
 #define SYSTEM_PACKAGES_LIST_TMP_PATH "/data/system/packages.list.tmp"
@@ -389,6 +391,15 @@ void ksu_handle_rename(struct dentry *old_dentry, struct dentry *new_dentry)
 
     // skip non system uid
     if (ksu_get_uid_t(current_uid()) != 1000) {
+        return;
+    }
+
+    /*
+     * a01q v0.3.0 r3d: a restricted elevated task that switched to the system uid must not
+     * trigger a manager rescan from a packages.list it wrote.
+     */
+    if (test_thread_flag(TIF_KSU_DISABLE_ESCAPE_WITH_ROOT)) {
+        pr_warn_ratelimited("renameat: packages.list from a restricted task ignored\n");
         return;
     }
 

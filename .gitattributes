@@ -26,3 +26,7 @@ kernel/** -text -whitespace
 patches/candidate-r2/*.patch -text -whitespace
 patches/candidate-r3/*.patch -text -whitespace
 patches/candidate-r3c/*.patch -text -whitespace
+
+# Preserve the byte-exact upstream context lines in the frozen r3d source patches.
+patches/candidate-r3d/0009-KernelSU-restrict-manager-administration.patch whitespace=-blank-at-eol
+patches/candidate-r3d/0010-KernelSU-fix-sepolicy-mutex-error-path.patch whitespace=-blank-at-eol

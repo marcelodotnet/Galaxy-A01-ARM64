@@ -660,6 +660,13 @@ int handle_sepolicy(void __user *user_data, u64 data_len)
     int ret = 0;
     int success_cmd_count = 0;
     u32 cmd_index = 0;
+#if LINUX_VERSION_CODE < KERNEL_VERSION(5, 10, 0) && !defined(KSU_COMPAT_HAS_POLICY_MUTEX)
+    /*
+     * a01q v0.3.0 r3d: sel_mutex is taken only after the payload copy and the policydb
+     * allocation; the shared exit (out_free) releases it only if this call acquired it.
+     */
+    bool sel_mutex_held = false;
+#endif
 
     if (!user_data || !data_len)
         return -EINVAL;
@@ -715,6 +722,7 @@ int handle_sepolicy(void __user *user_data, u64 data_len)
     db = newpolicydb;
 
     ksu_lock_sel_mutex_legacy();
+    sel_mutex_held = true;
 
     len = ksu_dup_policydb(policydb_ptr, db);
 
@@ -804,7 +812,8 @@ out_unlock:
 out_free:
     vfree(payload);
 #if LINUX_VERSION_CODE < KERNEL_VERSION(5, 10, 0) && !defined(KSU_COMPAT_HAS_POLICY_MUTEX)
-    ksu_unlock_sel_mutex_legacy();
+    if (sel_mutex_held)
+        ksu_unlock_sel_mutex_legacy();
 #endif
 
     return ret;

@@ -165,6 +165,7 @@ int escape_with_root_profile(void)
     struct task_struct *t;
     struct root_profile *profile = NULL;
     struct user_struct *new_user;
+    bool restricted;
 
     cred = prepare_creds();
     if (!cred) {
@@ -254,13 +255,27 @@ int escape_with_root_profile(void)
     if (ret)
         goto out_abort_creds;
 
+    /*
+     * a01q v0.3.0 r3d: anything other than the full root profile (uid 0, the full capability
+     * set, the ksu domain) is a restricted elevation. Its task and children may not elevate
+     * again (e.g. setuid() to an allowed uid, then su) nor act as the manager or as a KernelSU
+     * administrator (supercall/perm.c).
+     */
+    {
+        kernel_cap_t full = CAP_FULL_SET;
+
+        restricted = profile->uid != 0 || !cap_issubset(full, cred->cap_permitted) || !is_task_ksu_domain(cred);
+    }
+
     commit_creds(cred);
 
     disable_seccomp();
 
-    if (profile->flags & FLAG_KSU_NO_NEW_PRIVS) {
+    if ((profile->flags & FLAG_KSU_NO_NEW_PRIVS) || restricted) {
         set_thread_flag(TIF_KSU_DISABLE_ESCAPE_WITH_ROOT);
     }
+    if (restricted)
+        pr_info("restricted root profile: further elevation and KernelSU administration disabled\n");
 
 #ifdef CONFIG_KSU_TRACEPOINT_HOOK
     for_each_thread (p, t) {

@@ -13,6 +13,10 @@ bool may_administer_sepolicy(void);
 bool manager_or_root(void);
 bool always_allow(void);
 bool allowed_for_su(void);
+/* a01q v0.3.0 r3d */
+bool is_authenticated_manager(void);
+bool is_unrestricted_root(void);
+bool may_administer_ksu(void);
 
 long ksu_supercall_handle_ioctl(const struct file *filp, unsigned int cmd, void __user *argp);
 void ksu_supercall_dump_commands(void);

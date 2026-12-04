@@ -1,0 +1,242 @@
+Subject: KernelSU: restrict manager administration to the authenticated manager or full root
+
+Apply after candidate-r3c/0008 (a01q v0.3.0 off-ds-full-r3d).
+- New predicates (supercall/perm.c):
+  is_authenticated_manager() = signature-registered manager appid AND not a restricted task;
+  is_unrestricted_root()     = uid/euid/suid/fsuid 0, ksu domain, full capability set
+                               (effective and permitted), not a restricted task;
+  may_administer_ksu()       = is_authenticated_manager() || is_unrestricted_root().
+  only_manager() now means is_authenticated_manager().
+- Administrative commands no longer accept uid 0 alone:
+  SET_DYNAMIC_MANAGER (set, set-synchronous, get, wipe), REPORT_EVENT, GET_SULOG_FD
+  -> is_unrestricted_root; SET_FEATURE, MANAGE_TRY_UMOUNT, NUKE_EXT4_SYSFS -> may_administer_ksu.
+  SET_SEPOLICY keeps may_administer_sepolicy (0008). Queries are unchanged.
+- escape_with_root_profile(): every elevation other than the full root profile (uid 0, full
+  capability set, ksu domain) sets TIF_KSU_DISABLE_ESCAPE_WITH_ROOT on the task. The flag is
+  inherited by children and kept across setuid()/execve(): the task cannot elevate again (setuid
+  to an allowed uid, then su), cannot act as the manager after setuid to the manager uid, and
+  cannot administer KernelSU.
+- The packages.list rename hook ignores restricted tasks (no manager rescan from a file they wrote).
+- Permission denials are logged rate-limited, with only the command and the uid.
+
+diff --git a/KernelSU/kernel/manager/throne_tracker.c b/KernelSU/kernel/manager/throne_tracker.c
+--- a/KernelSU/kernel/manager/throne_tracker.c
++++ b/KernelSU/kernel/manager/throne_tracker.c
+@@ -19,6 +19,8 @@
+ #include "manager/throne_tracker.h"
+ #include "compat/kernel_compat.h"
+ #include "feature/dynamic_manager.h"
++#include "policy/app_profile.h"
++#include <linux/thread_info.h>
+ 
+ #define SYSTEM_PACKAGES_LIST_PATH "/data/system/packages.list"
+ #define SYSTEM_PACKAGES_LIST_TMP_PATH "/data/system/packages.list.tmp"
+@@ -392,6 +394,15 @@
+         return;
+     }
+ 
++    /*
++     * a01q v0.3.0 r3d: a restricted elevated task that switched to the system uid must not
++     * trigger a manager rescan from a packages.list it wrote.
++     */
++    if (test_thread_flag(TIF_KSU_DISABLE_ESCAPE_WITH_ROOT)) {
++        pr_warn_ratelimited("renameat: packages.list from a restricted task ignored\n");
++        return;
++    }
++
+     if (!old_dentry || !new_dentry) {
+         return;
+     }
+diff --git a/KernelSU/kernel/policy/app_profile.c b/KernelSU/kernel/policy/app_profile.c
+--- a/KernelSU/kernel/policy/app_profile.c
++++ b/KernelSU/kernel/policy/app_profile.c
+@@ -165,6 +165,7 @@
+     struct task_struct *t;
+     struct root_profile *profile = NULL;
+     struct user_struct *new_user;
++    bool restricted;
+ 
+     cred = prepare_creds();
+     if (!cred) {
+@@ -254,13 +255,27 @@
+     if (ret)
+         goto out_abort_creds;
+ 
++    /*
++     * a01q v0.3.0 r3d: anything other than the full root profile (uid 0, the full capability
++     * set, the ksu domain) is a restricted elevation. Its task and children may not elevate
++     * again (e.g. setuid() to an allowed uid, then su) nor act as the manager or as a KernelSU
++     * administrator (supercall/perm.c).
++     */
++    {
++        kernel_cap_t full = CAP_FULL_SET;
++
++        restricted = profile->uid != 0 || !cap_issubset(full, cred->cap_permitted) || !is_task_ksu_domain(cred);
++    }
++
+     commit_creds(cred);
+ 
+     disable_seccomp();
+ 
+-    if (profile->flags & FLAG_KSU_NO_NEW_PRIVS) {
++    if ((profile->flags & FLAG_KSU_NO_NEW_PRIVS) || restricted) {
+         set_thread_flag(TIF_KSU_DISABLE_ESCAPE_WITH_ROOT);
+     }
++    if (restricted)
++        pr_info("restricted root profile: further elevation and KernelSU administration disabled\n");
+ 
+ #ifdef CONFIG_KSU_TRACEPOINT_HOOK
+     for_each_thread (p, t) {
+diff --git a/KernelSU/kernel/supercall/dispatch.c b/KernelSU/kernel/supercall/dispatch.c
+--- a/KernelSU/kernel/supercall/dispatch.c
++++ b/KernelSU/kernel/supercall/dispatch.c
+@@ -1220,7 +1220,7 @@
+         .cmd = KSU_IOCTL_REPORT_EVENT, 
+         .name = "REPORT_EVENT", 
+         .handler = do_report_event, 
+-        .perm_check = only_root 
++        .perm_check = is_unrestricted_root
+     },
+     { 
+         .cmd = KSU_IOCTL_SET_SEPOLICY, 
+@@ -1298,7 +1298,7 @@
+         .cmd = KSU_IOCTL_SET_FEATURE, 
+         .name = "SET_FEATURE", 
+         .handler = do_set_feature, 
+-        .perm_check = manager_or_root 
++        .perm_check = may_administer_ksu
+     },
+     { 
+         .cmd = KSU_IOCTL_GET_WRAPPER_FD,
+@@ -1317,13 +1317,13 @@
+         .cmd = KSU_IOCTL_NUKE_EXT4_SYSFS,
+         .name = "NUKE_EXT4_SYSFS",
+         .handler = do_nuke_ext4_sysfs,
+-        .perm_check = manager_or_root 
++        .perm_check = may_administer_ksu
+     },
+     { 
+         .cmd = KSU_IOCTL_MANAGE_TRY_UMOUNT,
+         .name = "MANAGE_TRY_UMOUNT",
+         .handler = manage_try_umount,
+-        .perm_check = manager_or_root 
++        .perm_check = may_administer_ksu
+     },
+     { 
+         .cmd = KSU_IOCTL_SET_INIT_PGRP, 
+@@ -1335,7 +1335,7 @@
+         .cmd = KSU_IOCTL_GET_SULOG_FD,
+         .name = "GET_SULOG_FD",
+         .handler = do_get_sulog_fd,
+-        .perm_check = only_root
++        .perm_check = is_unrestricted_root
+     },
+     { 
+         .cmd = KSU_IOCTL_DISABLE_ESCAPE_TO_ROOT, 
+@@ -1361,7 +1361,7 @@
+         .cmd = KSU_IOCTL_DYNAMIC_MANAGER,
+         .name = "SET_DYNAMIC_MANAGER",
+         .handler = do_dynamic_manager,
+-        .perm_check = only_root 
++        .perm_check = is_unrestricted_root
+     },
+     { 
+         .cmd = KSU_IOCTL_GET_MANAGERS, 
+@@ -1397,7 +1397,9 @@
+             // Check permission first
+             if (ksu_ioctl_handlers[i].perm_check && !ksu_ioctl_handlers[i].perm_check() &&
+                 !(ksu_ioctl_handlers[i].allow_su_session && ksu_is_su_session_fd(filp))) {
+-                pr_warn("ksu ioctl: permission denied for cmd=0x%x uid=%d\n", cmd, ksu_get_uid_t(current_uid()));
++                /* a01q v0.3.0 r3d: rate-limited; only the command and the uid are logged. */
++                pr_warn_ratelimited("ksu ioctl: permission denied for cmd=0x%x uid=%d\n", cmd,
++                                    ksu_get_uid_t(current_uid()));
+                 return -EPERM;
+             }
+             // Execute handler
+diff --git a/KernelSU/kernel/supercall/internal.h b/KernelSU/kernel/supercall/internal.h
+--- a/KernelSU/kernel/supercall/internal.h
++++ b/KernelSU/kernel/supercall/internal.h
+@@ -13,6 +13,10 @@
+ bool manager_or_root(void);
+ bool always_allow(void);
+ bool allowed_for_su(void);
++/* a01q v0.3.0 r3d */
++bool is_authenticated_manager(void);
++bool is_unrestricted_root(void);
++bool may_administer_ksu(void);
+ 
+ long ksu_supercall_handle_ioctl(const struct file *filp, unsigned int cmd, void __user *argp);
+ void ksu_supercall_dump_commands(void);
+diff --git a/KernelSU/kernel/supercall/perm.c b/KernelSU/kernel/supercall/perm.c
+--- a/KernelSU/kernel/supercall/perm.c
++++ b/KernelSU/kernel/supercall/perm.c
+@@ -6,13 +6,68 @@
+ 
+ #include "compat/kernel_compat.h"
+ #include "selinux/selinux.h"
++#include "policy/app_profile.h"
+ #include <linux/capability.h>
++#include <linux/cred.h>
++#include <linux/sched.h>
++#include <linux/thread_info.h>
+ 
+-bool only_manager(void)
++/*
++ * a01q v0.3.0 r3d: KernelSU administration is separate from the plain root grant.
++ *
++ * A task carrying TIF_KSU_DISABLE_ESCAPE_WITH_ROOT descends from a restricted elevation
++ * (escape_with_root_profile() sets it for every profile other than the full root profile) or
++ * gave up elevation itself (DISABLE_ESCAPE_TO_ROOT). The flag is inherited by children and
++ * survives setuid() and execve(), so such a task can neither act as the manager after switching
++ * to the manager uid nor as a KernelSU administrator.
++ */
++static bool ksu_task_is_restricted(void)
++{
++    return test_thread_flag(TIF_KSU_DISABLE_ESCAPE_WITH_ROOT);
++}
++
++/*
++ * The manager: an appid registered by the throne tracker after the APK signature check
++ * (is_manager()), used by a task that is not a restricted elevated task.
++ */
++bool is_authenticated_manager(void)
+ {
++    if (ksu_task_is_restricted())
++        return false;
+     return is_manager();
+ }
+ 
++/*
++ * The full root grant: uid, euid, suid and fsuid 0, the ksu domain, the full capability set
++ * (effective and permitted) and no restricted ancestry. A restricted App Profile with uid 0
++ * fails at least one of these conditions.
++ */
++bool is_unrestricted_root(void)
++{
++    const struct cred *cred = current_cred();
++    kernel_cap_t full = CAP_FULL_SET;
++
++    if (ksu_get_uid_t(cred->uid) != 0 || ksu_get_uid_t(cred->euid) != 0 || ksu_get_uid_t(cred->suid) != 0 ||
++        ksu_get_uid_t(cred->fsuid) != 0)
++        return false;
++    if (ksu_task_is_restricted())
++        return false;
++    if (!is_task_ksu_domain(cred))
++        return false;
++    return cap_issubset(full, cred->cap_effective) && cap_issubset(full, cred->cap_permitted);
++}
++
++/* State-changing KernelSU administration: the authenticated manager or the full root grant. */
++bool may_administer_ksu(void)
++{
++    return is_authenticated_manager() || is_unrestricted_root();
++}
++
++bool only_manager(void)
++{
++    return is_authenticated_manager();
++}
++
+ bool only_root(void)
+ {
+     return ksu_get_uid_t(current_uid()) == 0;
