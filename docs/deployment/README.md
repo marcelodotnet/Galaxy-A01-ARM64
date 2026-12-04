@@ -1,6 +1,6 @@
 # r3c reference deployment and recovery
 
-The frozen r3c boot is a development candidate, validated offline. A real TWRP transport proof, runtime validation and separate authorization are pending. This procedure is a reference for the SM-A015M/DS on the CWI3 bootloader and requires a privately verified v0.2.0 installation and backups.
+The [r3d Development Snapshot](../development-history/v0.3.0-r3d.md) records a verified boot-only installation on the reference unit and partial runtime validation. The frozen r3c instructions below are retained as historical context. The r3d templates are [deployment](../../config/flash-pair-r3d-deploy.example.json), [preferred recovery](../../config/flash-pair-r3d-rollback.example.json), and [A2-to-A recovery](../../config/flash-pair-r3d-emergency.example.json). Real recovery to A remains untested. This procedure is a reference for the SM-A015M/DS on the CWI3 bootloader and requires a privately verified v0.2.0 installation and backups.
 
 ## Pair identity and scope
 
@@ -23,3 +23,9 @@ Use a private copy of the appropriate configuration and fill in the real ADB exe
 - Record boot status, SELinux, module initialization, Wi-Fi client, calls, hotspot, FBE/CE, root authorization and cgroup lifecycle before homologation. Physical RF/SAR and hotspot during voice calls remain open. See the [findings register](../development-history/04-findings-and-limitations.md).
 
 A conditional technical GO from offline review supplies evidence for a separate decision about deployment. This snapshot carries no image, private configuration or runtime homologation.
+
+## r3d authorization window
+
+The installer checks expiry when it claims the one-use authorization. A transaction successfully claimed before expiry continues through the mandatory checks before its physical write. Acquisition does not renew or duplicate the authorization. The r3d deployment observed this distinction. Keep the original configuration, state directory and journal together.
+
+The copies under scripts/r3d, scripts/r3d-varredura1 and scripts/r3d-varredura2 are historical regression controls. The operational source for the r3d snapshot is [scripts/flash_pair.py](../../scripts/flash_pair.py), with the hash recorded in the evidence manifest.

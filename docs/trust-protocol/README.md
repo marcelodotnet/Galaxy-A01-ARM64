@@ -2,7 +2,7 @@
 
 Galaxy Trust Protocol (GTP) is planned for identity, integrity, authenticity and compatibility verification between components. It is independent of the ROM and root implementation. This document defines intended responsibilities, not an implemented protocol, deployed signing infrastructure or an attestation claim.
 
-Use established cryptographic formats and protocols with reviewed canonicalization, algorithm policy and verifier implementations. Format selection, trust provisioning and wire encoding remain design decisions to be qualified before implementation.
+Use established cryptographic formats and protocols with reviewed canonicalization, algorithm policy and verifier implementations. Format selection, trust provisioning and wire encoding remain design decisions to be qualified before implementation. Galaxy Security & Trust (GST), planned for v0.5.0, coordinates GTP and the independent GSC component under the official [roadmap](../../ROADMAP.md).
 
 ## Signed manifest plan
 
@@ -45,6 +45,12 @@ The protocol must not alter FRP, spoof certification or bypass platform protecti
 
 Implementation is planned under [GSC stage S3](../security-core/README.md#security-stages-s0s7), with keys and signed release infrastructure covered by S2. The [GSM](../server-manager/README.md) capability report may consume a verified decision but cannot treat a version string or a root provider as proof of trust.
 
-Qualify every supported ROM/kernel/vendor/privilege-provider combination independently. Preserve versioned adapter contracts and explicit unsupported results. No GTP implementation or milestone in this plan authorizes modifications to the installed v0.2.0 reference or deployment of the offline r3c candidate.
+Qualify every supported ROM/kernel/vendor/privilege-provider combination independently. Preserve versioned adapter contracts and explicit unsupported results. The [r3d evidence record](../development-history/v0.3.0-r3d.md) records the B3 deployment with the v0.2.0 super preserved. Implementation, trust provisioning and deployment of any later component require their own authorization and evidence.
 
 See the [roadmap](../../ROADMAP.md) and [development chronology](../development-history/README.md) for scope and historical evidence.
+
+The [GCB plan](../clean-boot/README.md) may consume future authenticated compatibility and qualification decisions. A shorter boot or changed warning display supplies no new root-of-trust evidence.
+
+## Planejamento em português
+
+GTP permanece um componente independente dentro de Galaxy Security & Trust, previsto para a v0.5.0. O plano cobre manifestos assinados, autenticação, integridade, compatibilidade e revogação. A integração com GSM e GCB exige verificadores e contratos homologados. A r3d mantém limitações AVB e de root registradas, sem comprovação de atestação de hardware.

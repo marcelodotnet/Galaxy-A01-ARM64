@@ -6,11 +6,13 @@ Projeto de pesquisa e engenharia para o Samsung Galaxy A01 SM-A015M/DS (`a01q`, 
 
 ## Estado do projeto
 
-**A v0.3.0-r3c é um snapshot de desenvolvimento.** Validada offline · Experimental · Ainda sem validação no aparelho · Sem qualificação para produção. A árvore pública contém o kernel DS Full e o instalador exclusivo de boot. A revisão de segurança r3d está em desenvolvimento. A v0.3.0 final depende de homologação funcional.
+**A v0.3.0-r3d é um Development Snapshot com homologação parcial.** O boot B3 DS Full iniciou o Android 14 ARM64 com Enforcing, FBE/DE/CE, 28 módulos Samsung carregados, Wi-Fi cliente e Adreno 505. O readback da implantação exclusiva de boot confirmou o candidato e a preservação da super v0.2.0. A r3c permanece preservada no histórico. Consulte as [evidências da r3d](docs/development-history/v0.3.0-r3d.md).
 
-**A v0.2.0 executa crDroid 10.13 ARM64 no Galaxy A01 com homologação parcial.** A integração do NikGapps Core permite login Google e uso da Play Store. As verificações no aparelho confirmaram SELinux Enforcing, FBE com CE desbloqueado, Wi-Fi em 2,4 GHz e renderização na Adreno 505. O kernel stock continua em uso com uma mitigação temporária da compactação de apps.
+A primeira inicialização disponibilizou ADB em 52,7 s e completou o boot em 71,0 s, medidos após a desconexão do ADB recovery. A observação chegou a 46 min 43 s de uptime. A compactação permanece desativada. Áudio, microfone, câmeras, sensores, telefonia, Bluetooth, hotspot, RF/SAR, estabilidade sob carga e recuperação ainda exigem homologação. A segurança do BakaSU, o isolamento de contêineres e o comportamento do FRP também permanecem pendentes.
 
-A Play Store informa que o aparelho não é certificado. Telefonia com SIM, cobertura completa de hardware, comportamento do FRP e estabilidade em uso permanecem em aberto. O [relatório da v0.2.0](docs/v0.2.0-hardware-gapps.md) detalha a instalação e o alcance dos testes. O [relatório da v0.1.0](docs/arm64-bring-up-v0.1.0.md) registra o primeiro boot ARM64 a partir da base stock com Android de 32 bits.
+**A v0.2.0 é a referência histórica funcional com Google Play e homologação parcial.** NikGapps Core permitiu login Google e uso da Play Store. A super foi preservada na implantação B3. A Play Store reportou aparelho não certificado. O [registro da v0.2.0](docs/v0.2.0-hardware-gapps.md) detalha o alcance dos testes. O [registro da v0.1.0](docs/arm64-bring-up-v0.1.0.md) preserva o primeiro boot ARM64.
+
+O [roadmap](ROADMAP.md) organiza Microserver Integration na v0.4.0, Galaxy Security & Trust na v0.5.0, [Clean Boot & Power](docs/clean-boot/README.md) na v0.6.0, Performance & Portability na v0.7.0 e Galaxy Server Manager na v0.8.0, antes do Release Candidate e da versão estável.
 
 ## Guia do repositório
 
@@ -21,9 +23,10 @@ A Play Store informa que o aparelho não é certificado. Telefonia com SIM, cobe
 | [Galaxy Server Manager](docs/server-manager/README.md) | Arquitetura proposta, portabilidade e critérios de homologação |
 | [Contribuição](CONTRIBUTING.md) e [segurança](SECURITY.md) | Verificações locais, convenção de commits, revisão de publicação e relatos privados |
 | [Verificações do repositório](scripts/check_repository.py) e [testes](tests/test_check_repository.py) | Verificações offline de metadados de versão e conteúdo do repositório |
-| [Fontes do kernel e entradas de build](docs/kernel/README.md) | Árvore congelada r3c, patches, toolchain e limites de reprodução |
+| [Fontes do kernel e entradas de build](docs/kernel/README.md) | Fontes DS Full, patches, toolchain e limites de reprodução |
 | [Histórico de engenharia](docs/development-history/README.md) e [implantação](docs/deployment/README.md) | Evidências, achados, gravação exclusiva de boot e recuperação |
 | [Galaxy Security Core](docs/security-core/README.md) e [Galaxy Trust Protocol](docs/trust-protocol/README.md) | Planejamento de hardening, identidade e compatibilidade |
+| [Galaxy Clean Boot](docs/clean-boot/README.md) | Planejamento de instrumentação, desempenho de boot e energia para a v0.6.0 |
 | [GitHub Actions](.github/workflows/ci.yml) | CI para pushes, pull requests e tags de versão |
 | [Licença MIT](LICENSE) e [política de licenciamento](LICENSING.md) | Material original, licenças upstream e limites de redistribuição |
 

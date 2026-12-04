@@ -8,7 +8,7 @@ This sanitized history distinguishes the working installation from offline snaps
 | v0.1.0 | Initial crDroid 10.13 ARM64 bring-up with stock kernel |
 | v0.2.0 | Installed functional baseline with NikGapps Core; partial qualification; compaction disabled |
 | v0.3.0-r3c | **Development Snapshot / Offline Validated / Experimental / Not yet validated on-device / Not ready for production** |
-| v0.3.0-r3d | Separate development in progress; excluded here |
+| v0.3.0-r3d | **Development Snapshot** with verified boot-only deployment and partial runtime qualification |
 | v0.3.0 final | Future functional qualification, not established by this snapshot |
 
 ## Reading order
@@ -28,3 +28,8 @@ The [v0.1.0 bring-up record](../arm64-bring-up-v0.1.0.md) and [v0.2.0 runtime/GA
 The local dossier comprises RELATORIO-v0.3.0, RESOLUCAO-CODEX-v0.3.0-r2/r3/r3c, deployment/module matrices and manifests. The original independent review was on 2 December 2026; the targeted r3b/r3c follow-up was on 3 December. The r3b findings were supplied in the operator's conversation, not a separately retained report file. This history does not invent an archived report or republish private logs.
 
 Private device identities, accounts, EFS/NV, backups, partition images, firmware, Google APKs and signing material are excluded. Payload hashes preserve traceability, not redistribution rights. Static and simulated results do not establish a successful boot.
+
+## Current development snapshot
+
+- [v0.3.0-r3d source, installer history and runtime evidence](v0.3.0-r3d.md).
+- [Galaxy Clean Boot planning and benchmark baseline](../clean-boot/README.md).

@@ -2,6 +2,85 @@
 
 The project targets the Samsung Galaxy A01 SM-A015M/DS. Milestones describe evidence required to advance. See the [technical context](CONTEXTO_PROJETO.md) for the stock baseline and detailed acceptance matrix.
 
+## Official version sequence
+
+| Version | Name | State and evidence |
+| --- | --- | --- |
+| v0.0.1 | Project Foundation | Published repository, bilingual documentation, licensing and offline checks. |
+| v0.1.0 | ARM64 Bring-up | First ARM64 boot and one normal reboot observed. Hardware and recovery coverage remain itemized. |
+| v0.2.0 | Google Play & Stability | Functional Google sign-in and Play Store, partial hardware qualification and temporary compaction mitigation. |
+| v0.3.0 | DS Full | The r3c historical snapshot remains traceable. The r3d Development Snapshot records one B3 boot and partial runtime evidence. Final qualification remains open. |
+| v0.4.0 | Microserver Integration | Planned Linux runtime and lightweight services. |
+| v0.5.0 | Galaxy Security & Trust — GST | Planned consolidation of independent GSC and GTP components and S0–S7 evidence. |
+| v0.6.0 | Clean Boot & Power | Planned GCB and power/reliability integration. |
+| v0.7.0 | Performance & Portability | Planned measured optimization and qualification of additional platform combinations. |
+| v0.8.0 | Galaxy Server Manager — GSM | Planned final major integration before the Release Candidate. |
+| v0.9.0 | Release Candidate | Planned integrated qualification and authorized experimental distribution. |
+| v1.0.0 | Stable Release | Planned qualified ARM64 smartphone and integrated microserver with native GSM. |
+
+Version names describe the approved sequence. Each future phase remains planning until its evidence record establishes implementation. Fundamental security applies throughout the sequence.
+
+## Version scope and exit criteria
+
+### v0.3.0 — DS Full
+
+The [r3d evidence record](docs/development-history/v0.3.0-r3d.md) records the authorized boot-only deployment, full readback and first Android boot while preserving the v0.2.0 super. ARM64, Enforcing, FBE/DE/CE, 28/28 Samsung modules, client Wi-Fi and Adreno 505 rendering were observed. Keep compaction disabled. Complete hardware, RF/SAR, root security, runtime isolation, stability and recovery qualification before declaring the final v0.3.0 qualified.
+
+### v0.4.0 — Microserver Integration
+
+Qualify Droidspaces, Alpine Linux AArch64, OpenRC, BusyBox, SSH/SFTP, VPN and lightweight network services, with a Linux desktop on demand. Docker is optional and requires a separate versioned compatibility test on Linux 4.9 and the actual cgroup setup. Measure isolation, startup/shutdown, service restart, networking and memory budgets. Target constrained lightweight services and retain the smartphone role. NAS and heavy hosting remain outside the central workload goals.
+
+### v0.5.0 — Galaxy Security & Trust — GST
+
+GST groups [Galaxy Security Core](docs/security-core/README.md) and [Galaxy Trust Protocol](docs/trust-protocol/README.md), preserving their independent responsibilities and versions. Consolidate hardening, isolation, privilege control, encryption, credentials, caller authentication, signed manifests, integrity, auditing and revocation. Preserve [S0–S7](docs/security-core/README.md#security-stages-s0s7). Fundamental protections and operation-specific authorization apply to every version before this integration milestone.
+
+### v0.6.0 — Clean Boot & Power
+
+Unify [Galaxy Clean Boot](docs/clean-boot/README.md) with power and reliability. Plan GCB Clean Boot, GCB Fast Boot, GCB Smart Boot and GCB Benchmark alongside ACC, AutoBoot, charge limiting, energy management, thermal safeguards, bounded service recovery, watchdog behavior and recovery after loss of power. Each hardware control and recovery action needs evidence for the actual device.
+
+| Milestone | Planned evidence |
+| --- | --- |
+| GCB-00 | Instrumentation and a baseline with explicit internal and external time origins. |
+| GCB-01 | Investigate the two Samsung warnings and their visual presentation while reporting the actual security state accurately. |
+| GCB-02 | Investigate the bootloader wait independently of Android and kernel optimization. |
+| GCB-03 | Measure and optimize kernel initialization. |
+| GCB-04 | Measure and optimize Android Init and framework startup. |
+| GCB-05 | Evaluate ART, AOT and Dexpreopt with reproducible inputs and preserved compatibility. |
+| GCB-06 | Measure CPU, eMMC and I/O effects. |
+| GCB-07 | Qualify intelligent service startup and CE/DE dependencies. |
+| GCB-08 | Personalize the boot animation while preserving the Samsung logo. |
+| GCB-09 | Benchmark and qualify the resulting startup and recovery behavior. |
+
+The exploratory target is a 25%–40% reduction from a comparable measured boot baseline. It is a target pending implementation and measurement. Investigate visual removal of the unlocked-bootloader and unofficial-software warnings while keeping security-state reporting accurate and preserving recovery. Bootloader research is an independent track and does not block other performance investigations.
+
+The r3d preliminary baseline records ADB available at 52.7 s and `sys.boot_completed=1` at 71.0 s after the recovery ADB disconnect. Kernel uptime at those observations was 33.95 s and 52.0 s. Android event timestamps provide additional startup markers. Preserve each time origin and measurement conditions when comparing results. See the [benchmark plan](docs/clean-boot/BENCHMARK.md).
+
+### v0.7.0 — Performance & Portability
+
+Measure memory, CPU, storage, energy and Linux service behavior before optimization. Use modular adapters for ROMs, kernel families and privilege providers. Qualify every exact device/ROM/vendor/kernel/provider combination independently. Preserve smartphone functions and the safety constraints in the [GSM architecture](docs/server-manager/README.md).
+
+### v0.8.0 — Galaxy Server Manager — GSM
+
+Integrate the native ROM application as the last major stage before the Release Candidate. The planned system package has no conventional Android uninstall option. Preserve the Galaxy Server Core daemon, versioned Binder/AIDL contract, CLI, adapters, monitoring, auditing, permission management and integration of qualified components. The app retains its own version and dynamically detects capabilities. Preserve [G0–G5](docs/server-manager/README.md#acceptance-criteria-g0g5).
+
+### v0.9.0 — Release Candidate
+
+Qualify the integrated system through regression, security, stability, hardware, recovery and distribution checks. Experimental distribution requires explicit authorization and licensing review of the exact artifacts.
+
+### v1.0.0 — Stable Release
+
+A qualified ARM64 smartphone and integrated microserver with native GSM, documented functionality, maintenance and recovery procedures, and authorized stable distribution.
+
+## Histórico e sequência em português
+
+A sequência aprovada é v0.0.1 Project Foundation, v0.1.0 ARM64 Bring-up, v0.2.0 Google Play & Stability, v0.3.0 DS Full, v0.4.0 Microserver Integration, v0.5.0 Galaxy Security & Trust, v0.6.0 Clean Boot & Power, v0.7.0 Performance & Portability, v0.8.0 Galaxy Server Manager, v0.9.0 Release Candidate e v1.0.0 Stable Release. As fases futuras são planejamento. A r3d publica evidências parciais do primeiro boot, preservando a r3c histórica. G0–G5 e S0–S7 continuam sendo os critérios de evidência. A meta exploratória de reduzir o boot em 25%–40% exige comparação com condições e bases temporais equivalentes.
+
+## Historical evidence
+
+### Historical milestone criteria from r3c
+
+The following table preserves the r3c planning and acceptance record. Its deployment status describes that historical snapshot. The official sequence and current r3d evidence above govern the present state.
+
 | Milestone | Status | Exit criteria |
 | --- | --- | --- |
 | Repository foundation (v0.0.1) | Implemented | Bilingual documentation, licensing, reproducible repository checks, and review of the exact files intended for publication |
@@ -17,7 +96,7 @@ The project targets the Samsung Galaxy A01 SM-A015M/DS. Milestones describe evid
 | Linux desktop and sustained operation | Pending | Test on-demand graphics and input, screen-off services, memory, recovery after power loss, thermal behavior, and network isolation |
 | Galaxy Server Manager | Specification | Qualify the Galaxy A01 reference profile through G0–G5 as applicable, with Wi-Fi required, then qualify additional ROM, kernel, and root-provider combinations independently |
 
-## Historical evidence
+### Earlier bring-up observations
 
 The following paragraphs preserve earlier observations, including previously planned 24-hour testing. They do not establish current release waiting requirements. See the canonical [development chronology](docs/development-history/README.md) for the consolidated sequence and evidence.
 
@@ -35,7 +114,7 @@ Start with the Galaxy A01 SM-A015M/DS as the reference platform. The app will de
 
 ## Planned architecture and qualification
 
-All work below is planning unless a linked evidence record explicitly confirms implementation. The installed v0.2.0 remains the partially homologated reference; the r3c snapshot is an offline candidate, not a production kernel or a runtime-qualified replacement. Keep compaction disabled. A conditional technical GO does not authorize installation.
+All work below is planning unless a linked evidence record confirms implementation. The current B3 r3d runs with the preserved v0.2.0 super and has partial runtime evidence. The r3c snapshot remains historical. Keep compaction disabled and distinguish compiled support, exposed interfaces and functionally qualified behavior. Installation requires its own explicit authorization.
 
 | Workstream | Next evidence and boundaries |
 | --- | --- |
@@ -43,7 +122,7 @@ All work below is planning unless a linked evidence record explicitly confirms i
 | Galaxy Server Manager (GSM) | Native ROM-integrated app, privileged Galaxy Server Core daemon, CLI, Binder/AIDL, modular adapters, task control and audited authorization. Follow the [functional and technical plan](docs/server-manager/README.md). |
 | Linux services | Droidspaces, Alpine AArch64, OpenRC and BusyBox; qualify isolation, SSH/SFTP, VPN and lightweight network services before enabling profiles. |
 | Optional runtime and power | Evaluate Docker, on-demand desktop, ACC and AutoBoot independently. Preserve FBE and thermal/electrical protections; require proof before offering charging bypass. |
-| Galaxy Security Core (GSC) | Follow [S0–S7](docs/security-core/README.md), covering hardening, cryptography, key custody, signed releases, secrets, isolation and verified-boot investigation. |
+| Galaxy Security & Trust (GST) | Coordinate independent GSC and GTP components. Follow [S0–S7](docs/security-core/README.md), covering hardening, cryptography, key custody, signed releases, secrets, isolation and verified-boot investigation. |
 | Galaxy Trust Protocol (GTP) | Plan signed manifests, component authentication, artifact integrity, compatibility and revocation through [GTP](docs/trust-protocol/README.md). |
 | Portability | Capability profiles and replaceable ROM, kernel, privilege, runtime, init, network, hardware, energy, boot, Docker and desktop adapters. Qualify each exact combination; version the app independently. |
 

@@ -1,8 +1,8 @@
 # Galaxy A01 ARM64 — relatório de contexto técnico
 
-- **Data de referência** — diagnóstico histórico em 27/11/2026; reinstalação e validação em 01/12/2026.
-- **Estado** — v0.2.0 funcional com homologação parcial no Galaxy A01 de referência. O crDroid 10.13 ARM64 usa kernel stock e integra NikGapps Core. O primeiro boot ARM64 da v0.1.0 ocorreu em 01/12/2026. Os artefatos funcionais e registros detalhados ficam em armazenamento privado.
-- **Snapshot público** — v0.3.0-r3c (03/12/2026), DS Full validado offline, experimental e sem uso no aparelho. A r3d está em desenvolvimento e a v0.3.0 final depende de homologação funcional.
+- **Data de referência** — diagnóstico histórico em 27/11/2026, reinstalação em 01/12/2026 e primeiro boot B3 com validação parcial em 03/12/2026.
+- **Estado** — B3 DS Full r3d em execução com a super v0.2.0 preservada, crDroid 10.13 ARM64 e NikGapps Core. A homologação permanece parcial. O primeiro boot ARM64 da v0.1.0 ocorreu em 01/12/2026. Os artefatos funcionais e registros detalhados ficam em armazenamento privado.
+- **Snapshot público** — v0.3.0-r3d (03/12/2026), Development Snapshot com primeiro boot B3 e evidências parciais de runtime. A r3c histórica permanece rastreável. A v0.3.0 final exige completar a homologação funcional e de segurança.
 - **Finalidade** — contexto técnico público e sanitizado para desenvolvimento incremental.
 - **Escopo** — Samsung Galaxy A01 SM-A015M/DS, smartphone + minicomputador Linux + microservidor.
 
@@ -16,7 +16,9 @@ O Android original é de 32 bits, embora o processador e o kernel sejam de 64 bi
 
 **Ponto de retomada.** A v0.1.0 reiniciava por kernel panic a cada ~21 minutos porque a compactação de apps do Android 14 recorre a `/proc/<pid>/reclaim` no kernel 4.9. Na v0.2.0, a mitigação temporária `activity_manager/use_compaction=false` permaneceu ativa após a instalação. A gravação exclusiva da `super` passou pelo readback integral e pela comparação das partições protegidas antes do reboot. Login Google, Play Store, FBE com CE desbloqueado, Wi-Fi em 2,4 GHz, Adreno 505 e SELinux Enforcing foram observados. A Play Store informa aparelho não certificado. Telefonia com SIMs, homologação de FRP e estabilidade em uso seguem em aberto. Consulte os registros da [v0.1.0](docs/arm64-bring-up-v0.1.0.md) e da [v0.2.0](docs/v0.2.0-hardware-gapps.md).
 
-**Trilha do kernel.** O [histórico técnico](docs/development-history/README.md) cobre a correção do reclaim, a preservação da ABI dos módulos assinados e os limites de RF/SAR, cgroups e root. A r3c altera apenas o boot no plano de implantação, preservando a super da v0.2.0. Continuam pendentes a prova de transporte real, o teste de boot e a homologação no aparelho. A compactação permanece desativada. O acompanhamento em uso continua sem um prazo mínimo fixo para publicação.
+**Trilha do kernel.** O [histórico técnico](docs/development-history/README.md) cobre reclaim, ABI dos módulos assinados e limites de RF/SAR, cgroups e root. A implantação autorizada do B3 r3d gravou exclusivamente boot, com readback integral e preservação da super v0.2.0 e das partições verificadas. O [registro da r3d](docs/development-history/v0.3.0-r3d.md) distingue capacidades compiladas, interfaces expostas e funções homologadas. O Android iniciou com Enforcing, FBE/DE/CE, 28/28 módulos Live, Wi-Fi cliente e Adreno 505. A observação chegou a 46 min 43 s de uptime. A compactação permanece desativada com configuração persistente. Homologação física, root, contêineres, RF/SAR e recuperação real seguem pendentes.
+
+**Planejamento aprovado.** O [roadmap](ROADMAP.md) estabelece v0.4.0 Microserver Integration, v0.5.0 Galaxy Security & Trust (GST), v0.6.0 [Clean Boot & Power](docs/clean-boot/README.md), v0.7.0 Performance & Portability, v0.8.0 GSM, v0.9.0 Release Candidate e v1.0.0 Stable Release. GST coordena GSC e GTP como componentes independentes. A segurança fundamental e os critérios S0–S7 permanecem aplicáveis a todas as fases.
 
 ## 2. Requisitos e decisões
 
@@ -70,7 +72,7 @@ Dados obtidos do diagnóstico ADB inicial, antes do desbloqueio, e dos logs subs
 | Partições dinâmicas | `true` |
 | SELinux stock | `Enforcing` |
 | Recovery no último registro | TWRP `3.7.0_12-smiley` |
-| Último estado validado | v0.2.0 com crDroid 10.13 ARM64, boot completo, SELinux Enforcing, FBE/CE e Play Store funcional |
+| Último estado validado | B3 DS Full r3d com super v0.2.0, Android ARM64, Enforcing, FBE/DE/CE, 28 módulos e homologação parcial |
 
 **Interpretação:** `armv8l` é a visão do ambiente de 32 bits e não contradiz `CONFIG_ARM64=y`. O kernel é ARM64; o userspace Android stock é ARM32. Um Android ARM64 exige compatibilidade de HALs, linker, VNDK, SELinux, init, módulos e firmware. A disponibilidade de uma GSI ARM64 não comprova compatibilidade com o A01.
 
@@ -421,13 +423,13 @@ O repositório oficial é [marcelodotnet/Galaxy-A01-ARM64](https://github.com/ma
 - Revisar o diff, o índice e os commits candidatos antes de publicar. A [política de segurança](SECURITY.md) rege a divulgação e o tratamento de informações privadas.
 - Separar produção de artefatos e aplicação no aparelho. Mudanças de risco exigem verificação prévia, confirmação específica e simulação quando viável.
 
-`VERSION` identifica o snapshot público 0.3.0-r3c. O [changelog](CHANGELOG.md) registra os marcos versionados e suas datas. A [licença MIT](LICENSE) cobre o material original. A [política de licenciamento](LICENSING.md) explica a preservação das licenças upstream e as restrições de redistribuição.
+`VERSION` identifica o Development Snapshot 0.3.0-r3d. O [changelog](CHANGELOG.md) registra os marcos versionados e suas datas. A [licença MIT](LICENSE) cobre o material original. A [política de licenciamento](LICENSING.md) explica a preservação das licenças upstream e as restrições de redistribuição.
 
 ## 11. Ordem de retomada
 
 ### Próxima etapa — hardware e estabilidade
 
-A v0.2.0 completou o boot e confirmou as funções descritas no [registro de validação](docs/v0.2.0-hardware-gapps.md). Em futuras rodadas autorizadas, observar estabilidade no uso normal e verificar chamadas, dados por SIM e os demais itens físicos em aberto. Preservar a mitigação temporária do kernel enquanto ela for necessária. Tratar avisos de GPU, FBE, FRP e certificação como diagnósticos separados das funções já observadas.
+A r3d completou o primeiro boot B3 com a super v0.2.0 preservada. O [registro da r3d](docs/development-history/v0.3.0-r3d.md) complementa a [baseline v0.2.0](docs/v0.2.0-hardware-gapps.md). Em futuras rodadas autorizadas, observar estabilidade no uso normal e verificar chamadas, dados por SIM e os demais itens físicos em aberto. Preservar a mitigação temporária do kernel enquanto ela for necessária. Tratar avisos de GPU, FBE, FRP e certificação como diagnósticos separados das funções já observadas.
 
 ### Antes de qualquer trabalho que altere o aparelho
 
@@ -446,11 +448,15 @@ Confirmar disponibilidade e integridade do firmware de recuperação, geometria 
 | 6 | Imagens ARM64 coerentes e dimensionamento | Boot/super gravados e readback verificado; userdata/metadata limpos; vbmeta ativo preservado. Operador aceitou risco de bateria inconclusiva. Runtime ICE/TEE e hardware pendentes. |
 | 7 | Boot Android ARM64 e teste de hardware | Primeiro boot completo, Adreno 505 e um reboot normal verificados. Telefonia, hardware detalhado e estabilidade prolongada pendentes. |
 | 8 | crDroid/GApps e escolha de interface | v0.2.0 com NikGapps Core instalada e readback confirmado. Login, Play Store e instalação de app verificados. Homologação parcial. |
-| 9 | Kernel personalizado, root, Droidspaces | Pendente; validar progressivamente |
+| 9 | Kernel personalizado, root, Droidspaces | B3 r3d iniciou com evidências parciais. Root, isolamento e uso do Droidspaces pendentes. |
 | 10 | Alpine AArch64, SSH e serviços básicos | Pendente |
 | 11 | Desktop, X11, periféricos e perfis | Pendente |
 | 12 | Energia, AutoBoot, estabilidade e segurança | Pendente |
 | 13 | Galaxy Server Manager e documentação de manutenção | Especificação proposta. Implementação e gates G0–G5 pendentes. |
+
+A tabela acima preserva as fases históricas. A sequência oficial de versões está no [roadmap](ROADMAP.md). A integração de microservidor cabe à v0.4.0, GST à v0.5.0, GCB/energia à v0.6.0 e GSM à v0.8.0. Os gates G0–G5 e S0–S7 acompanham evidências por combinação.
+
+A baseline inicial GCB registra ADB em 52,7 s e boot completo em 71,0 s após a desconexão do ADB recovery. Os uptimes do kernel nessas leituras foram 33,95 s e 52,0 s. Eventos internos do Android têm sua própria origem temporal. O [plano de benchmark](docs/clean-boot/BENCHMARK.md) exige preservar essas diferenças. A meta exploratória de redução de 25%–40% aguarda implementação e comparação controlada.
 
 Não usar percentual arbitrário como prova de progresso. A complexidade e o esforço restantes não são proporcionais ao número de etapas.
 

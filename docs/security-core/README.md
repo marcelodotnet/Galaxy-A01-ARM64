@@ -1,6 +1,6 @@
 # Galaxy Security Core
 
-Galaxy Security Core (GSC) is a planned independent component integrating security, cryptography, key management, integrity and auditing across kernel, ROM and services. No GSC daemon, key hierarchy, signing infrastructure or hardware-backed guarantee is implemented by this specification. It does not expand the current deployment scope.
+Galaxy Security Core (GSC) is a planned independent component integrating security, cryptography, key management, integrity and auditing across kernel, ROM and services. No GSC daemon, key hierarchy, signing infrastructure or hardware-backed guarantee is implemented by this specification. It does not expand the current deployment scope. The official [roadmap](../../ROADMAP.md) groups GSC and the independent [Galaxy Trust Protocol](../trust-protocol/README.md) under Galaxy Security & Trust (GST), planned for v0.5.0. Fundamental protection requirements apply in every version before and after that integration milestone.
 
 ## Threat model and integration
 
@@ -57,7 +57,7 @@ Test resource limits, namespace transitions, device controls, service credential
 
 ## Security stages S0–S7
 
-These stages are independent planning tracks. No ROM release version or completion date is assigned.
+These stages remain independent evidence tracks. The v0.5.0 GST milestone consolidates their integration, while fundamental controls apply throughout development. A ROM version alone cannot establish completion of S0–S7.
 
 | Stage | Planned evidence |
 | --- | --- |
@@ -73,3 +73,9 @@ These stages are independent planning tracks. No ROM release version or completi
 ## Related documents
 
 The [GSM specification](../server-manager/README.md) describes the app, privileged Galaxy Server Core daemon, adapters and G0–G5 gates. GSC is a separate planned security component and must not be conflated with that server daemon. [GTP](../trust-protocol/README.md) defines the planned trust protocol. See the [roadmap](../../ROADMAP.md), [development chronology](../development-history/README.md), [licensing](../../LICENSING.md) and [responsible disclosure policy](../../SECURITY.md).
+
+[Clean Boot & Power](../clean-boot/README.md) must consume the qualified protection state for startup and energy actions. Its visual-warning research must report the actual unlocked/AVB state accurately, retain FBE and recovery, and preserve hardware safeguards. The [r3d runtime record](../development-history/v0.3.0-r3d.md) records the flags-3 VBMeta reference, kernel orange report and divergent Android properties.
+
+## Planejamento em português
+
+Galaxy Security & Trust (GST) consolida GSC e GTP na v0.5.0 como componentes independentes. GSC conserva os critérios S0–S7, hardening, isolamento, privilégios, criptografia, credenciais e auditoria. GTP trata autenticação de manifestos, integridade, compatibilidade e revogação. A segurança fundamental permanece obrigatória em todas as versões. Os critérios dependem de evidências e continuam abertos quando os testes estão pendentes.

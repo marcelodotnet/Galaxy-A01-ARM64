@@ -1,6 +1,6 @@
 # Galaxy Server Manager
 
-Galaxy Server Manager is the planned ARM64 application for administering the project's light micro-server from the Android touchscreen and an administrative CLI. The Galaxy A01 SM-A015M/DS is the reference platform. This specification records the architecture and acceptance criteria. Application, daemon and adapter implementation remain pending.
+Galaxy Server Manager is the planned ARM64 application for administering the project's light micro-server from the Android touchscreen and an administrative CLI. The Galaxy A01 SM-A015M/DS is the reference platform. This specification records the architecture and acceptance criteria. Application, daemon and adapter implementation remain pending. The official [roadmap](../../ROADMAP.md) schedules GSM as v0.8.0, the last major integration before the Release Candidate. App versioning remains independent of the ROM.
 
 The phone must retain its smartphone functions. Wi-Fi is mandatory for the project and must support reliable client connectivity before the server role is accepted. Services should continue while the screen is off and should have a documented recovery path after Android or a service restarts.
 
@@ -122,8 +122,14 @@ The gates below organize future evidence. Passing a gate requires a record of th
 
 Wi-Fi belongs to G2 for function, G3 for sustained connectivity and G4 for server traffic. Any added radio mode requires its own functional and RF assessment. These gates do not assign certification or test results to the current implementation.
 
-The platform evidence for the v0.2.0 baseline is recorded in the [hardware and Google Apps validation record](../v0.2.0-hardware-gapps.md). The [technical context](../../CONTEXTO_PROJETO.md) records the reference device and recovery constraints.
+The platform evidence for the v0.2.0 baseline is recorded in the [hardware and Google Apps validation record](../v0.2.0-hardware-gapps.md). The [r3d record](../development-history/v0.3.0-r3d.md) adds partial B3 runtime evidence with that super preserved. Each gate retains its own required tests. The [technical context](../../CONTEXTO_PROJETO.md) records the reference device and recovery constraints.
 
 ## Related plans and chronology
 
-[Galaxy Security Core](../security-core/README.md) owns the planned security integration and S0–S7 stages; [Galaxy Trust Protocol](../trust-protocol/README.md) defines the planned manifest and compatibility trust model. These plans add no deployed daemon, key infrastructure or protocol. The [development chronology](../development-history/README.md) preserves earlier decisions and test history.
+Galaxy Security & Trust (GST), planned for v0.5.0, coordinates two independent components. [Galaxy Security Core](../security-core/README.md) owns the planned security integration and S0–S7 stages. [Galaxy Trust Protocol](../trust-protocol/README.md) defines the planned manifest and compatibility trust model. These plans add no deployed daemon, key infrastructure or protocol. The [development chronology](../development-history/README.md) preserves earlier decisions and test history.
+
+[Clean Boot & Power](../clean-boot/README.md), planned for v0.6.0, provides the startup and energy evidence consumed by BootAdapter, InitAdapter and EnergyAdapter. GCB Smart Boot must preserve DE/CE boundaries and explicit authorization before restarting or enabling services.
+
+## Planejamento em português
+
+O GSM é a etapa de integração v0.8.0, após Microserver Integration, GST, Clean Boot & Power e Performance & Portability. O aplicativo nativo integrado à ROM mantém Galaxy Server Core, Binder/AIDL, CLI, adaptadores e detecção dinâmica de capacidades. O versionamento próprio e os gates G0–G5 continuam independentes da numeração da ROM. A r3d fornece evidências parciais do B3. As funções de administração aguardam implementação e homologação por combinação.

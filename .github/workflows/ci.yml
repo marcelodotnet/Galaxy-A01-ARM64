@@ -14,7 +14,7 @@ permissions:
 jobs:
   repository:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -33,19 +33,35 @@ jobs:
       - name: Run offline tests
         run: python3 -B -m unittest discover -s tests -v
 
-      - name: Check installer invariants with optimized Python
-        run: |
-          python3 -B -O -m unittest discover -s tests -p test_flash_pair.py
-          python3 -B -OO -m unittest discover -s tests -p test_flash_pair.py
-
       - name: Check kernel source invariants without building or using a device
         run: |
           bash -n scripts/build_kernel_r3c.sh
+          bash -n scripts/build_kernel_r3d.sh
           python3 -B tests/kabi/cgroup_ext_regression.py kernel
           python3 -B tests/kabi/bakasu_static_checks.py kernel
+          python3 -B tests/kabi/bakasu_r3d_static_checks.py kernel --config profiles/a01q/r3d.config
+          python3 -B tests/kabi/bakasu_r3d_harness.py kernel/KernelSU/kernel
 
       - name: Validate pull request title
         if: github.event_name == 'pull_request'
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: python3 scripts/check_repository.py --commit-header="$PR_TITLE"
+
+  optimized-installer:
+    name: Installer Python ${{ matrix.optimize }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        optimize: [-O, -OO]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Check installer invariants
+        env:
+          PYTHON_OPTIMIZE_FLAG: ${{ matrix.optimize }}
+        run: python3 -B "$PYTHON_OPTIMIZE_FLAG" -m unittest discover -s tests -p test_flash_pair.py

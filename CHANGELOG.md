@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [0.3.0-r3d] - 2026-12-03
+
+Development Snapshot · Boot-only deployment verified on the reference device · Partial runtime qualification.
+
+- Publish the exact B3 source delta and patches 0009–0010, register reproducible build evidence, and preserve upstream licensing limits.
+- Publish the final three-stage installer correction, namespace and descriptor coverage checks, mutation tests, and sanitized TWRP and readback evidence.
+- Record the first complete r3d boot, stock audio version warning, runtime limits and Galaxy Clean Boot baseline.
+- Adopt the project roadmap through v1.0.0, including Microserver Integration, Galaxy Security & Trust, Clean Boot & Power, Performance & Portability and Galaxy Server Manager.
+
 ## [0.3.0-r3c] - 2026-12-03
 
 Development Snapshot · Offline Validated · Experimental · Not yet validated on-device · Not ready for production.

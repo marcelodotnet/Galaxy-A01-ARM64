@@ -1,6 +1,6 @@
-# A01Q DS Full r3c kernel
+# A01Q DS Full r3d kernel
 
-Linux 4.9.227, ARM64, Samsung Galaxy A01 SM-A015M/DS. This development snapshot contains the frozen source and remains experimental. The installed reference is v0.2.0 with the stock kernel. See the [review evidence](../development-history/03-r3c-validation.md), [known issues](../development-history/04-findings-and-limitations.md) and [deployment scope](../deployment/README.md).
+Linux 4.9.227, ARM64, Samsung Galaxy A01 SM-A015M/DS. This development snapshot contains the frozen source and remains experimental. The B3 r3d boot runs on the reference device with the v0.2.0 super preserved. See the [r3d review and runtime evidence](../development-history/v0.3.0-r3d.md), [historical r3c validation](../development-history/03-r3c-validation.md), [known issues](../development-history/04-findings-and-limitations.md) and [deployment scope](../deployment/README.md).
 
 ## Source provenance
 
@@ -13,23 +13,25 @@ The source base is the [Samsung Open Source Release Center SM-A015F/G Android 12
 | CWG1/CWH2 incremental source | A015FXXS6CWG1_kernel.tar.gz, SHA-256 880f089b23ec3960598f3916820add5efb5344a893c6870fd70a31a9307a48b4, local revision ecc6dbe7036d174ee77efe81f5004f424f97febf |
 | A01Q project patch base | v030/candidate 90f684e9c94005992b0529ff7a89a20cb5bcacb9 |
 | Reclaim fix already in base | 3ebb755e92bc528cc8928b2400b4d4450423bbc2, passes the initialized reclaim parameter in the whole-mm path |
-| BakaSU kernel plus shared UAPI | [239e1e8871b8fcd51a6e5b3002e0ba522fdd99fb](https://github.com/Baka-SU/BakaSU/tree/239e1e8871b8fcd51a6e5b3002e0ba522fdd99fb), plus frozen patches 0003, 0004, 0006 and 0008 |
+| BakaSU kernel plus shared UAPI | [239e1e8871b8fcd51a6e5b3002e0ba522fdd99fb](https://github.com/Baka-SU/BakaSU/tree/239e1e8871b8fcd51a6e5b3002e0ba522fdd99fb), plus frozen patches 0003, 0004, 0006 and 0008–0010 |
 
-The tree under [kernel/](../../kernel/) already contains [0001–0004](../../patches/candidate-r2/), [0005–0006](../../patches/candidate-r3/) and [0007–0008](../../patches/candidate-r3c/). The patch files record the exact change series. Applying them again to this tree is unnecessary. The project imported the checked source tree and patch series without importing upstream Git objects or submodules. See [Licensing](../../LICENSING.md) for scope and notices.
+The tree under [kernel/](../../kernel/) already contains [0001–0004](../../patches/candidate-r2/), [0005–0006](../../patches/candidate-r3/) [0007–0008](../../patches/candidate-r3c/) and [0009–0010](../../patches/candidate-r3d/). The patch files record the exact change series. Applying them again to this tree is unnecessary. The project imported the checked source tree and patch series without importing upstream Git objects or submodules. See [Licensing](../../LICENSING.md) for scope and notices.
 
 The [Samsung defconfig](../../kernel/arch/arm64/configs/a01q_eur_open_defconfig), [project kernel fragments](../../kernel/arch/arm64/configs/) and [r2/r3 kABI fragments](../../profiles/a01q/) trace the configuration lineage. The [effective r3c config](../../profiles/a01q/r3c.config) comes from the frozen build. Its signing input paths were cleared and must be supplied at build time. Checked requirements include MODVERSIONS, MODULE_SIG_FORCE, stock trust and disabled forced loading.
 
 ## Local build and pack
 
+The current r3d source adds [patches 0009 and 0010](../../patches/candidate-r3d/) on top of the frozen r3c baseline. The [r3d profile](../../profiles/a01q/r3d.config), [build adapter](../../scripts/build_kernel_r3d.sh) and [evidence manifest](r3d-evidence.json) pin the updated source configuration and recorded outputs. The old r3c adapter is retained for use on the historical r3c tree.
+
 Use Linux or WSL on a Linux filesystem. Install kernel build prerequisites, including Bash, GNU Make, host GCC, Python 3.11+, binutils, OpenSSL and its development headers, flex, bison and libelf. Obtain the AOSP clang and GCC cross-toolchain revisions pinned in [TOOLCHAIN.lock](../../profiles/a01q/TOOLCHAIN.lock). The repository carries the lock and the build harness. It expects locally acquired verified toolchains, whose regular-file contents it verifies against the pinned tree hashes, and a locally extracted Samsung module verification certificate. The private module signing PEM stays outside Git. The harness checks that the supplied public certificate is embedded in the finished image. Verify that it is the one corresponding to the stock signed modules before treating a rebuilt kernel as a candidate.
 
-The [local-input manifest](../../profiles/a01q/local-inputs.json) records withheld firmware and host tools with exact names and digests. For r3c, restore 13 FocalTech includes, the Goodix DSP ISP payload and the historical DTC from a lawfully obtained, reconstructed source tree. They are required inputs to the r3c build recipe. Use a private checkout for the build and obtain pending inputs from their applicable upstream sources. The restoration script fails if a digest differs. Unused legacy firmware and the other two host tools are recorded for traceability.
+The [local-input manifest](../../profiles/a01q/local-inputs.json) records withheld firmware and host tools with exact names and digests. For r3c and r3d, restore 13 FocalTech includes, the Goodix DSP ISP payload and the historical DTC from a lawfully obtained, reconstructed source tree. They are required inputs to both build recipes. Use a private checkout for the build and obtain pending inputs from their applicable upstream sources. The restoration script fails if a digest differs. Unused legacy firmware and the other two host tools are recorded for traceability.
 
 From the root of that private checkout:
 
 ~~~bash
 python3 scripts/restore_kernel_inputs.py kernel --from-tree /private/authorized-kernel-inputs
-bash scripts/build_kernel_r3c.sh /private/new-output /private/toolchain \
+bash scripts/build_kernel_r3d.sh /private/new-output /private/toolchain \
   /private/stock-module-cert.pem /private/local-signing.pem
 ~~~
 

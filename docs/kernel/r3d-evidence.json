@@ -1,0 +1,84 @@
+{
+  "version": "0.3.0-r3d",
+  "classification": "Development Snapshot",
+  "baseline_commit": "6b730b99e5714476fe5a0b709a9b18029374b174",
+  "kernel_ref": "90f684e9c",
+  "bakasu_ref": "239e1e8871b8fcd51a6e5b3002e0ba522fdd99fb",
+  "build_banner_timestamp": "Wed Dec  2 11:49:17 UTC 2026",
+  "source_date_epoch": 1796222957,
+  "artifacts_local_only": {
+    "boot.img": {
+      "sha256": "2e09ca0f1732605bbb26e4f5815bb38670f09a36ad194604b7faf469d755fd21",
+      "matches_second_build": true
+    },
+    "arch/arm64/boot/Image.gz": {
+      "sha256": "b63d619621f44fab90d4a6c8632d48ecf87bc47de330ef90b0dad31b0488ac1c",
+      "matches_second_build": true
+    },
+    "vmlinux": {
+      "sha256": "1d9b092e2eb372e5385102c6d657624be90e3fdf31b1c4a5d35f76b2054fb9a3",
+      "matches_second_build": true
+    },
+    "arch/arm64/boot/Image": {
+      "sha256": "6e3563433f3fe075e5466a43a92af85c0c863e2d8b09326defd4da707cb8f63b",
+      "matches_second_build": true
+    },
+    "Module.symvers": {
+      "sha256": "650a35c74cc55c8ac8cf87e16890689330dfc81c7f68076ae891cd9034578d31",
+      "matches_second_build": true
+    },
+    ".config": {
+      "sha256": "1c57699304f029ab2d96027e1ef0e477bf6d83315c493401bda5bd7def566805",
+      "matches_second_build": true
+    },
+    "System.map": {
+      "sha256": "7f557403f772ad8f3c2f04a533076d86ba307b38bc3c80e04f468c958293f58e",
+      "matches_second_build": true
+    }
+  },
+  "boot_bytes": 67108864,
+  "shared_super_sha256": "b8a15295e1105a8c44e79c9af1e9d3f90a937621f4887239010a450e7711af09",
+  "installer_sha256": "ecb120b23dd3ac522702eb89cbd8d8763dd77e520dcbd27c0d2930c6d320dbd4",
+  "installer_history_sha256": {
+    "baseline_r3c": "c6935e0512dd393f4973877579958d722d65596f1f71fcfedd32a845487e8f16",
+    "scan_1": "65f2c03038158d0906d98dcdd9f79369ac0e5071fa759be263070b7bde985d5d",
+    "scan_2": "5c449aff8e8f4bcb41dc1ecfcfe7f50e03d7ada2e18a0cad390337f998200c14",
+    "scan_3_final": "ecb120b23dd3ac522702eb89cbd8d8763dd77e520dcbd27c0d2930c6d320dbd4"
+  },
+  "source_patches_sha256": {
+    "patches/candidate-r3d/0009-KernelSU-restrict-manager-administration.patch": "8802a29d273a1cf80f6d1c7a8ae0e5b31afadcd44a693b897a44390cb5e92df0",
+    "patches/candidate-r3d/0010-KernelSU-fix-sepolicy-mutex-error-path.patch": "13dfaa1aa9a4d5770b23b344d74fd551933730b64e54356754091b959c189b36"
+  },
+  "public_config_sha256": "c3c19ac5dd158df4cbbc6c2590af968269baede1aeb8a14114be5db476d6d7ea",
+  "stock_modules": {
+    "live": 28,
+    "imported_kernel_crc_entries_matching": 1942,
+    "module_signatures_enforced": true,
+    "modversions_enabled": true
+  },
+  "installer_observations": {
+    "policy": "boot-only",
+    "schema": 3,
+    "planned_partitions": [
+      "boot"
+    ],
+    "transport_bytes_to_dev_null": 67108864,
+    "transport_exit_code": 0,
+    "transport_writes": [],
+    "readback_matches": true,
+    "protected_partitions_compared": 16,
+    "mutation_cases_rejected": 69
+  },
+  "runtime_observations": {
+    "android_release": 14,
+    "architecture": "aarch64",
+    "selinux": "Enforcing",
+    "ce_available": true,
+    "boot_completed": true,
+    "adb_seconds_after_recovery_detach": 52.7,
+    "complete_seconds_after_recovery_detach": 71.0,
+    "last_sample_uptime_seconds": 2803.49,
+    "use_compaction": false,
+    "device_config_sync_disabled": "persistent"
+  }
+}
